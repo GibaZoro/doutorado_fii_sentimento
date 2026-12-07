@@ -1,0 +1,32 @@
+CD07b duplicatas 1.0.0 - calcular (lote: comparar)
+Entrada: data/text_corpus/staging/cd07b_textos_v5 (meta 032f5479400e, parquet 12ff99e52bda)
+Paginas no corpus: 41.298; sem texto (fora da comparacao): 19; fora da janela: 1.017; sem data: 0
+Candidatos do LSH: 22.921; maior balde: 67; pares com Jaccard >= 0,3: 16.240
+Chance de um par virar candidato (LSH 32 x 4): J 0,3: 0,229; J 0,4: 0,564; J 0,5: 0,873; J 0,6: 0,988; J 0,7: 1,000; J 0,8: 1,000
+Escopo principal: 37.601 paginas
+  limiar 0,5: 2.103 quase duplicatas (5,59%); mesma fonte da original 1231, outra fonte 872; dias ate a original: mediana 6,96, p90 276,04, maximo 1968,9
+    pares no mesmo instante com J >= 0,5: 55 (55 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,5: 692
+    por fonte: fiis 518, nordesteinvesting 497, suno 461, acionista 219, infomoney 156, orionresearch 55, clubefiinews 37, borainvestir 36, moneytimes 36, bpmoney 26, fundsexplorer 13, monitordomercado 13, clicagoias 7, empiricus 6, investnews 6, statusinvest 5, exame 3, forbes 3, guiadoinvestidor 3, capitalist 1, investidor10 1, nordinvestimentos 1
+  limiar 0,7: 1.079 quase duplicatas (2,87%); mesma fonte da original 419, outra fonte 660; dias ate a original: mediana 0,63, p90 75,93, maximo 1968,9
+    pares no mesmo instante com J >= 0,7: 53 (53 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,7: 169
+    por fonte: nordesteinvesting 484, fiis 135, acionista 125, suno 101, infomoney 98, borainvestir 27, bpmoney 24, orionresearch 21, moneytimes 17, clubefiinews 14, fundsexplorer 12, monitordomercado 5, empiricus 4, investnews 3, exame 2, guiadoinvestidor 2, capitalist 1, clicagoias 1, forbes 1, nordinvestimentos 1, statusinvest 1
+Escopo secundario: 1.067 paginas
+  limiar 0,5: 141 quase duplicatas (13,21%); mesma fonte da original 141, outra fonte 0; dias ate a original: mediana 0,43, p90 70,25, maximo 154,7
+    pares no mesmo instante com J >= 0,5: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,5: 2
+    por fonte: daytradebrasil 141
+  limiar 0,7: 103 quase duplicatas (9,65%); mesma fonte da original 103, outra fonte 0; dias ate a original: mediana 0,21, p90 13,99, maximo 49,0
+    pares no mesmo instante com J >= 0,7: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,7: 1
+    por fonte: daytradebrasil 103
+Escopo video: 2.630 paginas
+  limiar 0,5: 471 quase duplicatas (17,91%); mesma fonte da original 471, outra fonte 0; dias ate a original: mediana 8,68, p90 74,37, maximo 244,4
+    pares no mesmo instante com J >= 0,5: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,5: 3
+    por fonte: daytradebrasil 471
+  limiar 0,7: 380 quase duplicatas (14,45%); mesma fonte da original 380, outra fonte 0; dias ate a original: mediana 2,16, p90 43,31, maximo 195,9
+    pares no mesmo instante com J >= 0,7: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,7: 13
+    por fonte: daytradebrasil 380

@@ -1,0 +1,7 @@
+"verificacao","aprovada","detalhe"
+"mesmas_paginas","1","42315 v3; 42315 v4"
+"texto_v4_e_v3_menos_as_linhas_removidas","1","0 paginas com diferenca"
+"aviso_legal_e_cotacoes_ficam","1","0 linhas protegidas removidas"
+"condicao3_so_com_repeticao","1","0 linhas sem repeticao"
+"trava_ate_um_terco_por_fonte","1","nenhuma fonte acima de 1/3"
+"sha256_e_tamanho_do_texto_v4","1","0 paginas com sha256 ou tamanho errado; 0 paginas sem remocao com sha256 diferente do da v3"

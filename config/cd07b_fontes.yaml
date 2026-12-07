@@ -1,0 +1,1076 @@
+# CD07b - fontes da fase 1 (indice de manchetes). Revisao 1.1.0, 29/11/2026 (versao_config 5).
+# Proposta aprovada: PROPOSTA_CD07b_coleta_portais_v2.md ("aprovado", 20/11/2026 16h45).
+# Revisao 1.0.1 aprovada: PROPOSTA_CD07b_rev101_ajustes_fase1.md ("ok", 26/11/2026 18h41), com F1a e F2a.
+# Revisao 1.1.0 aprovada: PROPOSTA_CD07b_rev110_fontes_lista_v1.md ("ok", 28/11/2026 10h15), com N1a, N2a e V-A4a.
+# As 3 primeiras fontes sao as da versao 2, sem mudanca. As 19 seguintes sao as incluidas na lista de fontes v1
+# (registry/cd07b_descoberta_v1/cd07b_lista_fontes_v1.yaml, congelada em 28/11/2026), na ordem da contagem C7.
+# Versao 4 (28/11/2026): as 22 da versao 3 sem mudanca e as 4 que entraram na lista v1.1 (rodada unica da D1a e G1a):
+# clicagoias, acionista, statusinvest e investidor10. Nelas, 'lista_v1' traz a contagem C7 da lista v1.1. No statusinvest,
+# o indice de noticias foi declarado no robots.txt em www.statusinvest.com.br, mas os arquivos ficam em statusinvest.com.br:
+# o indice e os arquivos post-sitemap ficam listados no host sem www (os que nao existirem dao 404 e ficam no relato).
+# Versao 5 (29/11/2026, H1a aprovada com "ok" as 0h53): so muda o filtro 'filhos' do acionista, que passa a
+# escolher os 23 arquivos de sitemap que ficaram sem resposta no indice v3 (12, 67, 69, 79, 80 e 83 a 100;
+# parada por 10 timeouts seguidos). Repeticao unica, so por falha tecnica (logica da F3 do r4). Saida em
+# registry/cd07b_indice_v3_rep; o indice v3 fica como esta. As outras 25 fontes nao mudam.
+#
+# contato: e-mail que vai na identificacao do coletor (user-agent). OBRIGATORIO e escolhido pelo usuario.
+#          Enquanto estiver vazio, o script nao faz nenhum pedido aos sites.
+# intervalo_min_s: pausa minima entre pedidos ao mesmo dominio. Se o robots.txt pedir mais (Crawl-delay),
+#                  vale o maior valor.
+# Para cada fonte:
+#   apis, tipo wp_posts_tag (1.0.1): lista de posts de UMA tag pela API publica do WordPress (F1a); "tag_id" e
+#              "tag_slug" sao conferidos antes de ler. "padrao_artigo" so marca os links fora do padrao (nao exclui).
+#   apis, tipo wp_posts_termos (1.1.0, N1a): posts das tags e categorias de FII listadas em "termos", com os ids
+#              que o diagnostico r4 usou na contagem C7 (diagnosticos/cd07b_r4_v1/diag_r4_capturas.csv). Cada id e
+#              conferido (mesmo slug) antes da leitura; um id ausente ou com slug diferente fica de fora e e relatado.
+#              Tags e categorias vao em pedidos separados, so na janela do painel (after/before); os posts se juntam
+#              pela URL.
+#   apis, tipo wp_posts_tipo (1.1.0, N2a): todos os itens de um tipo de post ("rota" da API) na janela; so entram
+#              no indice os que tem termo de FII ou ticker no titulo ou no endereco (o mesmo predicado da C7 e da F6).
+#   listagens: paginas de tag ou secao de FIIs, mantidas como conferencia da API (V-N9b). "escopo" e o seletor CSS
+#              da lista principal: so os links dentro dele contam (menu, barra lateral e rodape ficam de fora); se o
+#              seletor nao achar nada, a coleta do portal para. "pagina" e o modelo da pagina N; "padrao_paginas"
+#              acha os numeros de pagina nos links; "padrao_artigo" diz quais links sao noticias; "min_hifens"
+#              descarta enderecos curtos demais para serem noticia (secoes, categorias).
+#   sitemaps:  indices de sitemap ou um urlset. "filhos" escolhe os sitemaps de posts; "filhos_mensais" (grupos de
+#              ano e mes) escolhe os sitemaps mensais, so os da janela do painel (F2a); relevancia "fii" guarda so
+#              enderecos com ticker ou termo de FII. No nordinvestimentos, web stories ficam de fora (como no R12).
+#   lista_v1:  contagem C7 da lista v1, se ela e exata ou estimativa e, quando houver, o IC95% de Wilson; serve a
+#              conferencia V-A4 (so relatada, V-A4a).
+#   exemplos_sim / exemplos_nao: enderecos reais conferidos (20/11, 26/11 e, nas fontes novas, os do diagnostico r4
+#              de 27/11/2026); o --self-test verifica que o padrao aceita os primeiros e recusa os segundos.
+
+versao_config: 5
+contato: "<e-mail removido>"
+intervalo_min_s: 5
+
+fontes:
+  - id: suno
+    dominio: www.suno.com.br
+    ativo: true
+    apis:
+      - nome: api_tag_fundos_imobiliarios_fiis
+        tipo: wp_posts_tag
+        base: "https://www.suno.com.br/noticias/wp-json/wp/v2/"
+        tag_id: 315
+        tag_slug: fundos-imobiliarios-fiis
+        por_pagina: 100
+        tema_fii: true
+        padrao_artigo: '^https://www\.suno\.com\.br/noticias/(?!tags/|page/|autor/|autores/|categoria/|categorias/|colunistas?/)[a-z0-9-]+/$'
+        min_hifens: 3
+    listagens:
+      - nome: tag_fundos_imobiliarios_fiis
+        url: "https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/"
+        pagina: "{url}page/{n}/"
+        padrao_paginas: '/noticias/tags/fundos-imobiliarios-fiis/page/(\d+)/'
+        escopo: "div.cardsPage__listCard"
+        padrao_artigo: '^https://www\.suno\.com\.br/noticias/(?!tags/|page/|autor/|autores/|categoria/|categorias/|colunistas?/)[a-z0-9-]+/$'
+        min_hifens: 3
+        tema_fii: true
+        max_paginas: 2000
+        exemplos_sim:
+          - "https://www.suno.com.br/noticias/trxf11-simulacao-renda-mensal-500/"
+          - "https://www.suno.com.br/noticias/cnes11-sem-dividendos-novembro-quarto-mes-seguido/"
+          - "https://www.suno.com.br/noticias/hglg11-compra-fatia-imovel-itupeva-aluguel-2027/"
+        exemplos_nao:
+          - "https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/"
+          - "https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/page/2/"
+    sitemaps:
+      - nome: noticias
+        url: "https://www.suno.com.br/noticias/sitemap_index.xml"
+        filhos: '(?:post|noticia|noticias|news)-sitemap\d*\.xml'
+        padrao_artigo: '^https://www\.suno\.com\.br/noticias/(?!tags/|page/|autor/|autores/|categoria/|categorias/|colunistas?/)[a-z0-9-]+/$'
+        min_hifens: 3
+        relevancia: fii
+
+  - id: infomoney
+    dominio: www.infomoney.com.br
+    ativo: true
+    apis:
+      - nome: api_tag_fundos_imobiliarios
+        tipo: wp_posts_tag
+        base: "https://www.infomoney.com.br/wp-json/wp/v2/"
+        tag_id: 615
+        tag_slug: fundos-imobiliarios
+        por_pagina: 100
+        tema_fii: true
+        padrao_artigo: '^https://www\.infomoney\.com\.br/(?!tudo-sobre/|autor/|page/|colunistas/|guias/|cotacoes/|ferramentas/)(?:[a-z0-9-]+/){1,2}[a-z0-9-]+/$'
+        min_hifens: 3
+    # Sem listagem HTML: a pagina "tudo sobre fundos imobiliarios" e um guia com 7 cartoes, o resto carrega por
+    # JavaScript e a pagina 2 repete os mesmos cartoes (diagnostico de 26/11/2026). A lista da tag vem da API.
+    listagens: []
+    sitemaps:
+      - nome: posts_mensais
+        url: "https://www.infomoney.com.br/sitemap_index.xml"
+        filhos_mensais: 'msm-post-sitemap-(\d{4})-(\d{2})\.xml'
+        so_janela: true
+        padrao_artigo: '^https://www\.infomoney\.com\.br/(?!tudo-sobre/|autor/|page/|colunistas/|guias/|cotacoes/|ferramentas/)(?:[a-z0-9-]+/){1,2}[a-z0-9-]+/$'
+        min_hifens: 3
+        relevancia: fii
+        exemplos_sim:
+          - "https://www.infomoney.com.br/onde-investir/estrangeiros-volume-negociado-fiis-b3/"
+          - "https://www.infomoney.com.br/onde-investir/fii-pmll11-negocia-venda-de-participacao-em-shopping-no-recife-por-r-45-milhoes/"
+        exemplos_nao:
+          - "https://www.infomoney.com.br/tudo-sobre/fundos-imobiliarios/"
+          - "https://www.infomoney.com.br/onde-investir/"
+
+  - id: moneytimes
+    dominio: www.moneytimes.com.br
+    ativo: true
+    apis:
+      - nome: api_tag_fundos_imobiliarios
+        tipo: wp_posts_tag
+        base: "https://www.moneytimes.com.br/wp-json/wp/v2/"
+        tag_id: 129168
+        tag_slug: fundos-imobiliarios
+        por_pagina: 100
+        tema_fii: true
+        padrao_artigo: '^https://www\.moneytimes\.com\.br/(?!tag/|page/|autor/|categoria/|category/|wp-|tempo-real-|central-de-|plantao-de-noticias)[a-z0-9-]+/$'
+        min_hifens: 3
+    listagens:
+      - nome: tag_fundos_imobiliarios
+        url: "https://www.moneytimes.com.br/tag/fundos-imobiliarios/"
+        pagina: "{url}page/{n}/"
+        padrao_paginas: '/tag/fundos-imobiliarios/page/(\d+)/'
+        escopo: "main .news-list"
+        padrao_artigo: '^https://www\.moneytimes\.com\.br/(?!tag/|page/|autor/|categoria/|category/|wp-|tempo-real-|central-de-|plantao-de-noticias)[a-z0-9-]+/$'
+        min_hifens: 3
+        tema_fii: true
+        max_paginas: 2000
+        exemplos_sim:
+          - "https://www.moneytimes.com.br/maior-fii-de-energia-renovavel-vai-recomprar-ate-10-das-proprias-cotas-veja-o-porque-igdl/"
+          - "https://www.moneytimes.com.br/fii-encerra-disputa-judicial-e-tera-impacto-negativo-de-r-265-por-cota-ifix-se-recupera-jcav/"
+          - "https://www.moneytimes.com.br/fundo-imobiliario-quer-negociar-ativos-ligados-a-propria-gestora-e-convoca-cotistas-para-decidir-igdl/"
+        exemplos_nao:
+          - "https://www.moneytimes.com.br/tag/fundos-imobiliarios/"
+          - "https://www.moneytimes.com.br/tag/fundos-imobiliarios/page/2/"
+          - "https://www.moneytimes.com.br/mercados/"
+          - "https://www.moneytimes.com.br/central-de-fundos-imobiliarios/"
+          - "https://www.moneytimes.com.br/tempo-real-26-11-2026-davs/"
+          - "https://www.moneytimes.com.br/plantao-de-noticias-da-b3/"
+    # Sem sitemap: em 26/11/2026 o sitemap_index.xml declarado no robots.txt redirecionava (301, Yoast) para a pagina
+    # inicial e o news-sitemap.xml declarado respondia 404 (diagnostico em registros/2026-11-26/diag_cd07b/).
+    sitemaps: []
+
+  - id: fiis
+    dominio: fiis.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 10655
+      contagem: estimativa
+      metodo_c7: estimativa_api_amostra
+      ic95:
+      - 9963
+      - 11214
+    apis:
+    - nome: api_tipo_news
+      tipo: wp_posts_tipo
+      base: https://fiis.com.br/wp-json/wp/v2/
+      rota: news
+      por_pagina: 100
+      padrao_artigo: ^https://fiis\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://fiis.com.br/artigos/declarar-fundos-imobiliarios-2/
+      - https://fiis.com.br/artigos/aluguel-de-fiis-3/
+      exemplos_nao:
+      - https://fiis.com.br/tag/fundos-imobiliarios/
+      - https://fiis.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: daytradebrasil
+    dominio: daytradebrasil.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 2882
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://daytradebrasil.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        categories:
+        - id: 14
+          slug: fundos-imobiliarios
+      padrao_artigo: ^https://daytradebrasil\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://daytradebrasil.com.br/econofiis-a-sua-live-de-economia-com-fundos-imobiliarios/
+      - https://daytradebrasil.com.br/fundos-imobiliarios-em-destaque-na-semana-tire-as-duvidas-de-fiis-com-professor-baroni-12-07-26/
+      exemplos_nao:
+      - https://daytradebrasil.com.br/tag/fundos-imobiliarios/
+      - https://daytradebrasil.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: monitordomercado
+    dominio: monitordomercado.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 2787
+      contagem: estimativa
+      metodo_c7: estimativa_sitemap_amostra_17_de_112
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: posts
+      url: https://monitordomercado.com.br/sitemap_index.xml
+      filhos: sitemap-posttype-post\.\d+\.xml|sitemap-news\.xml
+      padrao_artigo: ^https://monitordomercado\.com\.br/noticias/\d+-[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://monitordomercado.com.br/noticias/55977-cotas-do-fii-quasar-a-comecam-a-ser-negociadas-na-b3/
+      - https://monitordomercado.com.br/noticias/58249-cotas-do-fii-xp-log-comecam-a-ser-negociadas-na-b3/
+      exemplos_nao:
+      - https://monitordomercado.com.br/tag/fundos-imobiliarios/
+      - https://monitordomercado.com.br/categoria/fiis/
+  - id: fundsexplorer
+    dominio: www.fundsexplorer.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 1338
+      contagem: estimativa
+      metodo_c7: estimativa_api_amostra
+      ic95:
+      - 1243
+      - 1422
+    apis:
+    - nome: api_tipo_news
+      tipo: wp_posts_tipo
+      base: https://www.fundsexplorer.com.br/wp-json/wp/v2/
+      rota: news
+      por_pagina: 100
+      padrao_artigo: ^https://www\.fundsexplorer\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://www.fundsexplorer.com.br/funds/kinea-prime-residencial-i-pvt-fundo-de-investimento-imobiliario-de-responsabilidade-limitada
+      - https://www.fundsexplorer.com.br/noticias/ifix-fecha-segunda-feira-em-baixa-de-076
+      exemplos_nao:
+      - https://www.fundsexplorer.com.br/tag/fundos-imobiliarios/
+      - https://www.fundsexplorer.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: orionresearch
+    dominio: orionresearch.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 967
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://orionresearch.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 19
+          slug: ifix
+        - id: 25
+          slug: fiis
+        - id: 39
+          slug: fundo-imobiliario
+        - id: 262
+          slug: fundos-imobiliarios
+        - id: 826
+          slug: indice-de-fundos-imobiliarios
+        - id: 864
+          slug: fiis-de-papel
+        - id: 905
+          slug: fii
+        - id: 906
+          slug: subscricao-de-fiis
+        - id: 911
+          slug: liquidacao-de-fii
+        - id: 914
+          slug: fiis-logisticos
+        - id: 915
+          slug: migracao-de-fiis
+        - id: 919
+          slug: fii-multiestrategia
+        - id: 921
+          slug: investimentos-em-fiis
+        - id: 927
+          slug: fiis-de-tijolo
+        - id: 937
+          slug: fiis-hoje
+        - id: 938
+          slug: dividendos-de-fiis
+        - id: 946
+          slug: cotistas-de-fiis
+        - id: 947
+          slug: patrimonio-dos-fiis
+        - id: 948
+          slug: mercado-de-fiis
+        - id: 950
+          slug: investidores-em-fiis
+        - id: 968
+          slug: fiis-de-shopping
+        - id: 1000
+          slug: fundo-imobiliario-hgbs11
+        - id: 1002
+          slug: vacancia-fiis
+        - id: 1003
+          slug: balanco-de-fiis
+        - id: 1006
+          slug: mercado-de-fundos-imobiliarios
+        - id: 1023
+          slug: fundos-imobiliarios-comerciais
+        - id: 1025
+          slug: fiis-de-lajes
+        - id: 1028
+          slug: fiis-corporativos
+        - id: 1046
+          slug: fiis-de-escritorios
+        - id: 1047
+          slug: fundo-imobiliario-btg-pactual
+        - id: 1049
+          slug: dividend-yield-fii
+        - id: 1051
+          slug: fiis-2026
+        - id: 1052
+          slug: indice-ifix
+        - id: 1054
+          slug: altas-e-baixas-ifix
+        - id: 1057
+          slug: dividendos-fiis
+        - id: 1063
+          slug: proventos-fiis
+        - id: 1067
+          slug: fii-logistico
+        - id: 1071
+          slug: fii-lajes-corporativas
+        - id: 1085
+          slug: fiis-e-fiagros
+        - id: 1093
+          slug: carteira-de-fiis
+        - id: 1122
+          slug: data-de-corte-fiis
+        - id: 1123
+          slug: ifix-hoje
+        - id: 1207
+          slug: fiis-de-shoppings
+        - id: 1241
+          slug: fiis-de-varejo
+        - id: 1306
+          slug: dividendos-fii
+        - id: 1307
+          slug: vacancia-fii
+        - id: 1310
+          slug: age-fii
+        - id: 1312
+          slug: governanca-fii
+        - id: 1320
+          slug: fiis-de-lajes-corporativas
+        - id: 1329
+          slug: fiis-brasil
+        - id: 1330
+          slug: fundo-imobiliario-ggrc11
+        - id: 1331
+          slug: investimento-em-fiis
+        - id: 1332
+          slug: renda-passiva-fiis
+        - id: 1334
+          slug: fundo-imobiliario-trxf11
+        - id: 1336
+          slug: fiis-hospitalares
+        - id: 1337
+          slug: fundos-imobiliarios-brasil
+        - id: 1340
+          slug: fii-game11
+        - id: 1356
+          slug: proventos-fii
+        - id: 1366
+          slug: fiis-b3
+        - id: 1380
+          slug: fusao-de-fiis
+        - id: 1384
+          slug: pvp-fundos-imobiliarios
+        - id: 1390
+          slug: fii-ggrc11
+        - id: 1405
+          slug: fii-xpml11
+        - id: 1407
+          slug: fii-rbva11
+        - id: 1414
+          slug: fii-alzr11
+        - id: 1452
+          slug: fii-experience
+        - id: 1528
+          slug: fiis-de-logistica
+        - id: 1531
+          slug: gabriel-porto-fiis
+        - id: 1533
+          slug: analise-de-fiis
+        - id: 1536
+          slug: melhores-fiis-para-2026
+        - id: 1612
+          slug: fiis-maio-2026
+        - id: 1613
+          slug: dividendos-fundos-imobiliarios
+        - id: 1614
+          slug: calendario-fiis
+        - id: 1616
+          slug: fiis-agroindustriais
+        - id: 1658
+          slug: fiis-credito-imobiliario
+        - id: 1661
+          slug: cotistas-fiis
+        - id: 1684
+          slug: fundo-imobiliario-de-papel
+        - id: 1786
+          slug: fundos-imobiliarios-2026
+        - id: 1788
+          slug: fii-junho-2026
+        - id: 1790
+          slug: fundos-imobiliarios-hoje
+        - id: 1796
+          slug: fii-snci11
+        - id: 1808
+          slug: fiis-junho-2026
+        - id: 1840
+          slug: fundos-imobiliarios-2026-2
+        - id: 1842
+          slug: fiis-logistica
+        - id: 1850
+          slug: indice-fundos-imobiliarios
+        - id: 1855
+          slug: fii-mxrf11
+        - id: 1860
+          slug: fii-bbig11
+        - id: 1864
+          slug: fii-tepp11
+        - id: 2018
+          slug: ipo-de-fii
+        - id: 2115
+          slug: fii-de-tijolo
+        - id: 2117
+          slug: fii-de-papel
+        - id: 2154
+          slug: assembleia-fii
+        - id: 2162
+          slug: rendimento-de-fiis
+        - id: 2166
+          slug: fato-relevante-fii
+        - id: 2174
+          slug: rendimentos-de-fiis
+        - id: 2254
+          slug: cotas-de-fiis
+        - id: 2631
+          slug: classificacao-de-fiis
+        - id: 2671
+          slug: incorporacao-de-fundos-imobiliarios
+      padrao_artigo: ^https://orionresearch\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://orionresearch.com.br/noticias/ifix-cai-133-fundos-imobiliarios-pagam-dividendos-semana/
+      - https://orionresearch.com.br/noticias/btci11-dividendos-agosto-cri-cury/
+      exemplos_nao:
+      - https://orionresearch.com.br/tag/fundos-imobiliarios/
+      - https://orionresearch.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: capitalizo
+    dominio: capitalizo.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 779
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://capitalizo.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 98
+          slug: fundos-imobiliarios
+        - id: 189
+          slug: fiis
+        - id: 1352
+          slug: ifix
+        - id: 1448
+          slug: ggr-covepi-renda-fii-ggrc11
+        - id: 2086
+          slug: xp-malls-fii-xpml11
+        - id: 2679
+          slug: fii
+        - id: 3380
+          slug: ranking-dos-fiis-mais-rentaveis
+        - id: 3381
+          slug: ranking-de-fundos-imobiliarios
+        - id: 3690
+          slug: fundo-imobiliario
+        - id: 4065
+          slug: ranking-de-dividendos-de-fundos-imobiliarios
+        - id: 6231
+          slug: viva-de-renda-com-fundos-imobiliarios
+        - id: 7762
+          slug: fundos-imobiliarios-e-a-taxa-selic
+        - id: 10165
+          slug: como-identificar-um-fundo-imobiliario-barato
+        - id: 10166
+          slug: fundo-imobiliarios
+        - id: 11547
+          slug: dividendos-fundos-imobiliarios
+        - id: 13050
+          slug: vale-a-pena-investir-em-fiis
+        - id: 13155
+          slug: como-investir-em-fiis
+        categories:
+        - id: 46
+          slug: fundos-imobiliarios
+      padrao_artigo: ^https://capitalizo\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://capitalizo.com.br/ibovespa-recua-ecopetrol-obtem-registro-da-opa-de-acoes-para-aquisicao-de-controle-da-brava-energia-brav3-acoes-baratas-ou-armadilhas-o-que-voce-tem-na-carteira/
+      - https://capitalizo.com.br/ibovespa-avanca-banco-mercantil-bmeb4-segue-em-alta/
+      exemplos_nao:
+      - https://capitalizo.com.br/tag/fundos-imobiliarios/
+      - https://capitalizo.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: investnews
+    dominio: investnews.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 689
+      contagem: estimativa
+      metodo_c7: estimativa_api_amostra
+      ic95:
+      - 317
+      - 1480
+    apis:
+    - nome: api_tipo_posts
+      tipo: wp_posts_tipo
+      base: https://investnews.com.br/inv-api/wp/v2/
+      rota: posts
+      por_pagina: 100
+      padrao_artigo: ^https://investnews\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://investnews.com.br/negocios/trx-avanca-compras-iguatemi/
+      - https://investnews.com.br/investimentos/lajes-corporativas-aluguel-bate-recorde-em-sp-e-vacancia-pode-cair-a-8-em-2027/
+      exemplos_nao:
+      - https://investnews.com.br/tag/fundos-imobiliarios/
+      - https://investnews.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: nordesteinvesting
+    dominio: nordesteinvesting.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 647
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://nordesteinvesting.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 180
+          slug: fiis
+        - id: 1191
+          slug: ifix
+        categories:
+        - id: 304
+          slug: fii
+      padrao_artigo: ^https://nordesteinvesting\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://nordesteinvesting.com.br/nesta-semana-mxrf11-brco11-e-mais-de-180-fundos-imobiliarios-distribuem-dividendos-confira-quais-sao/
+      - https://nordesteinvesting.com.br/o-ifix-encerrou-o-dia-em-baixa-de-058-recuando-para-3-760-pontos/
+      exemplos_nao:
+      - https://nordesteinvesting.com.br/tag/fundos-imobiliarios/
+      - https://nordesteinvesting.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: exame
+    dominio: exame.com
+    ativo: true
+    lista_v1:
+      n_c7: 615
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://exame.com/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 11728362
+          slug: fundos-imobiliarios
+      padrao_artigo: ^https://exame\.com/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://exame.com/invest/mercados/selic-a-14-como-ficam-seus-investimentos-em-acoes-fundos-e-renda-fixa/
+      - https://exame.com/exame-in/rio-bravo-aposta-em-megafundo-de-r-442-milhoes-para-ganhar-escala-em-fiis/
+      exemplos_nao:
+      - https://exame.com/tag/fundos-imobiliarios/
+      - https://exame.com/page/2/
+    listagens: []
+    sitemaps: []
+  - id: empiricus
+    dominio: www.empiricus.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 548
+      contagem: estimativa
+      metodo_c7: estimativa_sitemap_amostra_20_de_22
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: posts
+      url: https://www.empiricus.com.br/sitemap_index.xml
+      filhos: (?:post|news)-sitemap\d*\.xml
+      padrao_artigo: ^https://www\.empiricus\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)(?!explica/)(?:[a-z0-9-]+/)*[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://www.empiricus.com.br/artigos/investimentos/veja-a-carteira-de-fundos-imobiliarios-recomendados-pela-empiricus-para-fevereiro-fiis-com-16-de-desconto-sao-oportunidades-lbrdcp018/
+      - https://www.empiricus.com.br/artigos/investimentos/este-setor-de-fiis-tem-os-maiores-descontos-da-classe-e-os-dividendos-perto-das-maximas-historicas-veja-recomendacoes-lbrdjr195/
+      exemplos_nao:
+      - https://www.empiricus.com.br/tag/fundos-imobiliarios/
+      - https://www.empiricus.com.br/categoria/fiis/
+  - id: nordinvestimentos
+    dominio: www.nordinvestimentos.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 495
+      contagem: exata
+      metodo_c7: sitemap_exato_urlset
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: posts
+      url: https://www.nordinvestimentos.com.br//blog/sitemap.xml
+      padrao_artigo: ^https://www\.nordinvestimentos\.com\.br/blog/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)(?:videos/)?[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://www.nordinvestimentos.com.br/blog/boletim-semanal-dos-fiis-de-23-de-maio-a-30-de-maio-de-2025/
+      - https://www.nordinvestimentos.com.br/blog/trxb11-venda-imovel-teresina-reducao-alavancagem/
+      exemplos_nao:
+      - https://www.nordinvestimentos.com.br/tag/fundos-imobiliarios/
+      - https://www.nordinvestimentos.com.br/categoria/fiis/
+      - https://www.nordinvestimentos.com.br/blog/web-stories/crise-nos-fundos-imobiliarios-o-que-esta-acontecendo/
+  - id: bpmoney
+    dominio: bpmoney.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 411
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://bpmoney.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 30
+          slug: fii
+        - id: 73
+          slug: fiis
+        - id: 74
+          slug: fundo-imobiliario
+        - id: 75
+          slug: fundos-imobiliarios
+        - id: 1304
+          slug: ifix
+        - id: 9076
+          slug: fundo-imobiliario-2
+        - id: 12663
+          slug: fundos-imobiliarios-2
+        - id: 13539
+          slug: fiis-de-shopping
+      padrao_artigo: ^https://bpmoney\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://bpmoney.com.br/politica/lula-declara-patrimonio-4-7-milhoes-justica-eleitoral-2026/
+      - https://bpmoney.com.br/mercado/fiis-pagam-dividendos-nesta-sexta-7-veja-valores-de-gare11-hsml11-e-outros/
+      exemplos_nao:
+      - https://bpmoney.com.br/tag/fundos-imobiliarios/
+      - https://bpmoney.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: clubefiinews
+    dominio: clubefiinews.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 410
+      contagem: exata
+      metodo_c7: sitemap_exato_urlset
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: posts
+      url: https://clubefiinews.com.br/sitemap.xml
+      padrao_artigo: ^https://(?:www\.)?clubefiinews\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)(?:[a-z0-9-]+/)+[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://www.clubefiinews.com.br/mercado/dividendos-da-semana-incluem-alzr11-cpsh11-e-mais-fiis
+      - https://www.clubefiinews.com.br/mercado/com-expectativa-de-selic-estavel-analistas-veem-espaco-para-valorizacao-seletiva-entre-os-fiis
+      exemplos_nao:
+      - https://www.clubefiinews.com.br/tag/fundos-imobiliarios/
+      - https://www.clubefiinews.com.br/categoria/fiis/
+  - id: mercadohoje
+    dominio: mercadohoje.uai.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 303
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://mercadohoje.uai.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 786
+          slug: fii
+        - id: 1000
+          slug: ifix
+        - id: 1861
+          slug: fiis
+        - id: 2390
+          slug: fundos-imobiliarios
+        - id: 28137
+          slug: dividendos-fundos-imobiliarios
+        - id: 28138
+          slug: ifix-hoje
+        - id: 28139
+          slug: fundos-imobiliarios-hoje
+        - id: 28140
+          slug: desempenho-dos-fiis-hoje
+        - id: 28141
+          slug: cotacao-fiis-hoje
+        - id: 28237
+          slug: via-shopping-fii-trx
+        - id: 28782
+          slug: fundo-imobiliario-trbl11-logistica
+        categories:
+        - id: 830
+          slug: fii
+      padrao_artigo: ^https://mercadohoje\.uai\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://mercadohoje.uai.com.br/2026/08/10/fundos-imobiliarios-hoje-10-08-2026-veja-as-informacoes-dos-fiis/
+      - https://mercadohoje.uai.com.br/2026/08/07/fundos-imobiliarios-hoje-07-08-2026-veja-as-informacoes-dos-fiis/
+      exemplos_nao:
+      - https://mercadohoje.uai.com.br/tag/fundos-imobiliarios/
+      - https://mercadohoje.uai.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: borainvestir
+    dominio: borainvestir.b3.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 202
+      contagem: exata
+      metodo_c7: sitemap_exato_filhos
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: posts
+      url: https://borainvestir.b3.com.br/sitemap.xml
+      filhos: (?:post|column|news)-sitemap\d*\.xml
+      padrao_artigo: ^https://borainvestir\.b3\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)(?!glossario/)(?:[a-z0-9-]+/)*[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/fundos-investimento/fundos-imobiliarios-fiis-atingem-recorde-triplo-em-janeiro-investidores-custodia-e-adtv/
+      - https://borainvestir.b3.com.br/noticias/dividendos-dos-fiis-confira-a-agenda-dos-fundos-que-pagam-na-segunda-semana-de-agosto/
+      exemplos_nao:
+      - https://borainvestir.b3.com.br/tag/fundos-imobiliarios/
+      - https://borainvestir.b3.com.br/categoria/fiis/
+  - id: guiadoinvestidor
+    dominio: guiadoinvestidor.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 191
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://guiadoinvestidor.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 8394
+          slug: fii
+        - id: 8416
+          slug: fiis
+        - id: 8938
+          slug: fundos-imobiliarios
+      padrao_artigo: ^https://guiadoinvestidor\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://guiadoinvestidor.com.br/mercado/juros-altos-derrubam-fiis-mas-eqi-aumenta-aposta-em-btci11-e-btlg11/
+      - https://guiadoinvestidor.com.br/mercado/fiis-liberam-dividendos-gordos-em-julho-e-fundo-entrega-rendimento-acima-de-4/
+      exemplos_nao:
+      - https://guiadoinvestidor.com.br/tag/fundos-imobiliarios/
+      - https://guiadoinvestidor.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: capitalist
+    dominio: capitalist.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 134
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://capitalist.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 682
+          slug: fundo-de-investimento-imobiliario
+        - id: 700
+          slug: fii
+        - id: 1105
+          slug: fii-urca-ren
+        - id: 1199
+          slug: fiis
+        - id: 1726
+          slug: fundos-imobiliarios
+        - id: 1780
+          slug: fundos-de-investimento-imobiliario
+        - id: 1888
+          slug: ifix
+        - id: 5073
+          slug: fiagro-fii
+        - id: 6214
+          slug: fundo-imobiliario
+        - id: 8236
+          slug: fii-plur-urb
+        - id: 8237
+          slug: fii-plural-renda-urbana
+        - id: 11275
+          slug: fii-btra11
+        - id: 20251
+          slug: fundo-imobiliario-do-credit-suisse
+        - id: 27047
+          slug: fundo-imobiliario-2
+        categories:
+        - id: 19
+          slug: fundos-imobiliarios-fii
+      padrao_artigo: ^https://capitalist\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://capitalist.com.br/lei-do-aluguel-muda-tudo-dono-do-imovel-nao-pode-mais-exigir-duas-garantias-juntas/
+      - https://capitalist.com.br/morar-de-aluguel-da-direito-a-propriedade-entenda-a-regra-dos-5-anos-e-o-que-a-lei-diz-sobre-o-usucapiao/
+      exemplos_nao:
+      - https://capitalist.com.br/tag/fundos-imobiliarios/
+      - https://capitalist.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: forbes
+    dominio: forbes.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 125
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://forbes.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 44425
+          slug: fundos-imobiliarios
+        - id: 60724
+          slug: fundo-imobiliario
+        - id: 83141
+          slug: fii
+        - id: 83142
+          slug: ifix
+        - id: 94299
+          slug: fiis
+      padrao_artigo: ^https://forbes\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://forbes.com.br/forbes-money/forbes-real-estate/2026/08/logg3-vende-galpao-trxf11/
+      - https://forbes.com.br/forbes-money/forbes-real-estate/2026/08/gare11-compra-galpao-carrefour-itapevi/
+      exemplos_nao:
+      - https://forbes.com.br/tag/fundos-imobiliarios/
+      - https://forbes.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: neofeed
+    dominio: neofeed.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 100
+      contagem: exata
+      metodo_c7: api_wp
+    apis:
+    - nome: api_termos_fii
+      tipo: wp_posts_termos
+      base: https://neofeed.com.br/wp-json/wp/v2/
+      por_pagina: 100
+      tema_fii: true
+      termos:
+        tags:
+        - id: 10276
+          slug: fundos-imobiliarios
+        - id: 13722
+          slug: fundo-imobiliario
+        - id: 13723
+          slug: fiis
+        - id: 13732
+          slug: fii-summit
+        - id: 20375
+          slug: fii-priority-summit
+        - id: 21515
+          slug: fii
+        - id: 24646
+          slug: clube-fii
+        categories:
+        - id: 13724
+          slug: apresentado-por-fii-summit
+      padrao_artigo: ^https://neofeed\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_sim:
+      - https://neofeed.com.br/negocios/trxf11-desembolsa-r-14-bilhao-para-entrar-na-faria-lima-do-e-commerce/
+      - https://neofeed.com.br/negocios/maior-que-muito-ipo-fundo-imobiliario-btlg11-levanta-r-18-bilhao-em-cash/
+      exemplos_nao:
+      - https://neofeed.com.br/tag/fundos-imobiliarios/
+      - https://neofeed.com.br/page/2/
+    listagens: []
+    sitemaps: []
+
+  - id: clicagoias
+    dominio: clicagoias.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 184
+      contagem: exata
+      metodo_c7: api_exata (r4c)
+    apis:
+    - nome: api_tipo_posts
+      tipo: wp_posts_tipo
+      base: https://clicagoias.com.br/wp-json/wp/v2/
+      rota: posts
+      por_pagina: 100
+      padrao_artigo: ^https://clicagoias\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[^?#]*[a-z0-9-]+/?$
+      min_hifens: 3
+      exemplos_nao:
+      - https://clicagoias.com.br/tag/fundos-imobiliarios/
+      - https://clicagoias.com.br/page/2/
+    listagens: []
+    sitemaps: []
+  - id: acionista
+    dominio: acionista.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 3253
+      contagem: estimativa
+      metodo_c7: estimativa_sitemap_amostra_15_de_100 (r4)
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: posts
+      url: https://acionista.com.br/sitemap.xml
+      filhos: /post-sitemap(12|67|69|79|80|8[3-9]|9[0-9]|100)\.xml
+      padrao_artigo: ^https://acionista\.com\.br/(?!tag/|tags/|categoria/|categorias/|category/|page/|pagina/|autor/|autores/|author/|wp-content/|wp-json/|web-stories/)[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://acionista.com.br/kinea-kncr11-esta-na-lista-das-mais-solidas-dos-fiis/
+      - https://acionista.com.br/fundos-imobiliarios-precos-atraentes-podem-surpreender-em-2025/
+      exemplos_nao:
+      - https://acionista.com.br/categoria/fundos-imobiliarios/
+      - https://acionista.com.br/tag/fiis/
+  - id: statusinvest
+    dominio: statusinvest.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 9486
+      contagem: estimativa
+      metodo_c7: estimativa_sitemap_amostra_3_de_31 (r4)
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: noticias_indice
+      url: https://statusinvest.com.br/noticias/sitemap_index.xml
+      filhos: post-sitemap\d*\.xml
+      padrao_artigo: ^https://statusinvest\.com\.br/noticias/(?!tag/|categoria/|category/|page/|autor/|author/)[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://statusinvest.com.br/noticias/snff11-distribuicao-072-fev-2026/
+      - https://statusinvest.com.br/noticias/hgru11-paga-095-por-cota-maio-2026/
+      exemplos_nao:
+      - https://statusinvest.com.br/fundos-imobiliarios/hglg11
+      - https://statusinvest.com.br/noticias/categoria/fiis/
+    - nome: noticias_posts
+      url: https://statusinvest.com.br/noticias/post-sitemap.xml
+      padrao_artigo: ^https://statusinvest\.com\.br/noticias/(?!tag/|categoria/|category/|page/|autor/|author/)[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+    - nome: noticias_posts2
+      url: https://statusinvest.com.br/noticias/post-sitemap2.xml
+      padrao_artigo: ^https://statusinvest\.com\.br/noticias/(?!tag/|categoria/|category/|page/|autor/|author/)[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+    - nome: noticias_posts3
+      url: https://statusinvest.com.br/noticias/post-sitemap3.xml
+      padrao_artigo: ^https://statusinvest\.com\.br/noticias/(?!tag/|categoria/|category/|page/|autor/|author/)[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+    - nome: noticias_posts4
+      url: https://statusinvest.com.br/noticias/post-sitemap4.xml
+      padrao_artigo: ^https://statusinvest\.com\.br/noticias/(?!tag/|categoria/|category/|page/|autor/|author/)[a-z0-9-]+/?$
+      min_hifens: 3
+      relevancia: fii
+  - id: investidor10
+    dominio: investidor10.com.br
+    ativo: true
+    lista_v1:
+      n_c7: 1137
+      contagem: exata
+      metodo_c7: sitemap_exato_filhos (r4c)
+    apis: []
+    listagens: []
+    sitemaps:
+    - nome: noticias
+      url: https://investidor10.com.br/noticias/sitemap.xml
+      padrao_artigo: ^https://investidor10\.com\.br/noticias/[a-z0-9-]+-\d+/?$
+      min_hifens: 3
+      relevancia: fii
+      exemplos_sim:
+      - https://investidor10.com.br/noticias/fii-sare11-arranja-inquilino-do-setor-financeiro-e-derruba-vacancia-110067/
+      - https://investidor10.com.br/noticias/snci11-pagara-r-1-00-por-cota-veja-detalhes-105627/
+      exemplos_nao:
+      - https://investidor10.com.br/fiis/hglg11/
+      - https://investidor10.com.br/noticias/
+    - nome: noticias_recentes
+      url: https://investidor10.com.br/sitemap-news.xml
+      padrao_artigo: ^https://investidor10\.com\.br/noticias/[a-z0-9-]+-\d+/?$
+      min_hifens: 3
+      relevancia: fii

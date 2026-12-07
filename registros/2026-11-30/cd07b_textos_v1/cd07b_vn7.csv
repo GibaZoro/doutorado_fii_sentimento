@@ -1,0 +1,7 @@
+"validacao","fonte","item","n","n_ok","proporcao","limiar","aprovada","detalhe"
+"V-N7","","registro_warc_response","42315","42315","1.0","1.0","1",""
+"V-N7","","uri_do_warc_igual_url_final","42315","42315","1.0","1.0","1",""
+"V-N7","","sha256_original_igual_diario","42315","42315","1.0","1.0","1",""
+"V-N7","","sha256_texto_reproduzido","42315","42315","1.0","1.0","1",""
+"V-N7","","extracao_deterministica_amostra","50","50","1.0","1.0","1","semente 20261129"
+"V-N7","","paginas_do_plano_com_situacao","42484","42484","1.0","1.0","1","linhas do diario cortadas por desligamento (pedido refeito na retomada): 0"

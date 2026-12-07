@@ -1,0 +1,46 @@
+CD07b-A - triagem (C1 e C4) das quatro molduras - 27/11/2026
+
+IDENTIFICAÇÃO
+  M1 Common Crawl: 5572 hosts .br nas 14 coletas; 238 com >= 20 URLs (vão à triagem)
+  M2 buscador: 164 hosts em 36 consultas
+  M3 literatura e datasets: 12 hosts
+  M4 CD07a: 7 hosts
+  união: 388 hosts (em 1 moldura: 361; em 2: 22; em 3: 4; nas 4: 1)
+
+TRIAGEM (V-A2: 100% dos hosts com decisão e motivo)
+  excluídos por C1: 236 (dos quais 91 pela regra automática do 'ifix' dentro de outra palavra)
+  excluídos por C4: 32
+  fontes já incluídas: 3
+  vão ao diagnóstico r4: 117
+
+EXCLUSÕES POR MOTIVO
+    91  falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII
+    49  fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII
+    22  veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo)
+    14  só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs
+    13  órgão público ou entidade de classe; páginas sem relação com notícia de FII
+    13  acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII
+    11  só páginas de dados (cotação ou ficha), de serviço estrangeiro
+     8  falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar
+     8  site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial
+     7  rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial
+     6  páginas institucionais, de produto ou de captação (corretora, banco, bolsa), sem seção editorial nas URLs
+     5  repositório ou servidor de arquivos (PDF, apresentações, datasets), sem seção editorial
+     4  subdomínio técnico (homologação, desenvolvimento ou gráfico) de outro host da lista; não é veículo à parte
+     4  fórum ou perguntas e respostas de usuários (com páginas de dados no scanfii)
+     3  falso positivo de termo ('wifii', marcas Sanifix/GE iFIX); nada sobre FII
+     3  ticker casou com nome de arquivo ou pasta do site (clin11.asp, blog11); nada sobre FII
+     3  rede social ou ideias de usuários
+     2  agregador de links de outros veículos; não publica notícias próprias
+     1  o próprio FNET, já usado como fonte oficial de documentos; não é veículo de notícias
+     1  distribuidor de comunicados de imprensa; não é texto editorial
+
+V-A1 (sensibilidade relativa; critério: a união acha as 3 fontes)
+  M1: acha 3 de 3 (suno.com.br, infomoney.com.br, moneytimes.com.br); hosts só dela: 215 na união, 75 entre os que passam na triagem
+  M2: acha 3 de 3 (suno.com.br, infomoney.com.br, moneytimes.com.br); hosts só dela: 141 na união, 15 entre os que passam na triagem
+  M3: acha 3 de 3 (suno.com.br, infomoney.com.br, moneytimes.com.br); hosts só dela: 3 na união, 3 entre os que passam na triagem
+  M4: acha 1 de 3 (infomoney.com.br); hosts só dela: 2 na união, 2 entre os que passam na triagem
+  união: acha 3 de 3 -> aprovada
+
+V-A3 (usuário): 20 exclusões sorteadas com random.Random(20261127 + 1).sample(lista de exclusões em ordem alfabética, 20)
+  tapology.com, colegioanaliafranco.com.br, celebracaoparamentos.com.br, agorarn.com.br, realestate.patria.com, rbrasset.com.br, paulopes.com.br, bndes.gov.br, itatiaia.com.br, parana.pr.gov.br, chart.fundsexplorer.com.br, universoreligioso.com.br, garimpodeouro.com.br, tudojoias.com.br, local10.com, barrettmedia.com, creativejoias.com.br, inl.int, rnp.br, santacrisbiju.com.br

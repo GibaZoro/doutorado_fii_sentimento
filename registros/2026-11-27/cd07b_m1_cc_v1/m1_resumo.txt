@@ -1,0 +1,269 @@
+CD07b_M1_v1 1.0.0 - moldura M1 (indice de URLs do Common Crawl) - 2026-11-27T19:46:37+00:00
+duracao: 1.36 h
+
+coletas candidatas (primeira de cada ano, 2013-2026): 14
+orcamento: teto 40.00 GB; medida da mais recente 1.38 GB; cabem 28; escolhidas 14
+
+  CC-MAIN-2026-04: lida 1.38 GB, 5.9 min, 8348 URLs, 1350 hosts
+  CC-MAIN-2025-05: lida 1.55 GB, 4.4 min, 9140 URLs, 1512 hosts
+  CC-MAIN-2024-10: lida 1.26 GB, 4.9 min, 6451 URLs, 1082 hosts
+  CC-MAIN-2023-06: lida 0.39 GB, 6.3 min, 396 URLs, 76 hosts
+  CC-MAIN-2022-05: lida 1.34 GB, 8.3 min, 6114 URLs, 1219 hosts
+  CC-MAIN-2021-04: lida 1.61 GB, 27.9 min, 5213 URLs, 1287 hosts
+  CC-MAIN-2020-05: lida 1.16 GB, 3.7 min, 3848 URLs, 935 hosts
+  CC-MAIN-2019-04: lida 1.10 GB, 4.5 min, 2427 URLs, 794 hosts
+  CC-MAIN-2018-05: lida 1.01 GB, 3.7 min, 1416 URLs, 531 hosts
+  CC-MAIN-2017-04: lida 0.83 GB, 2.1 min, 703 URLs, 215 hosts
+  CC-MAIN-2016-07: lida 0.27 GB, 1.6 min, 104 URLs, 67 hosts
+  CC-MAIN-2015-06: lida 0.09 GB, 3.0 min, 0 URLs, 0 hosts
+  CC-MAIN-2014-10: lida 0.31 GB, 0.8 min, 88 URLs, 63 hosts
+  CC-MAIN-2013-20: lida 0.32 GB, 3.0 min, 169 URLs, 63 hosts
+
+total lido (rede): 12.60 GB
+URLs distintas: 36755
+hosts: 5572; com >= 20 URLs (vao a triagem): 238
+
+V-A1 (so M1): portais de referencia
+  suno.com.br: 816 URLs, 5 coletas
+  infomoney.com.br: 825 URLs, 12 coletas
+  moneytimes.com.br: 595 URLs, 8 coletas
+
+hosts com >= 20 URLs:
+  fiis.com.br: 2013 URLs (778 por termo, 1707 por ticker), 6 coletas
+  clubefii.com.br: 1093 URLs (1093 por termo, 514 por ticker), 6 coletas
+  fundsexplorer.com.br: 999 URLs (33 por termo, 975 por ticker), 8 coletas
+  colegioequipe.g12.br: 846 URLs (846 por termo, 0 por ticker), 7 coletas
+  conteudos.xpi.com.br: 836 URLs (832 por termo, 227 por ticker), 6 coletas
+  infomoney.com.br: 825 URLs (753 por termo, 336 por ticker), 12 coletas
+  suno.com.br: 816 URLs (620 por termo, 573 por ticker), 5 coletas
+  moneytimes.com.br: 595 URLs (470 por termo, 167 por ticker), 8 coletas
+  genialinvestimentos.com.br: 566 URLs (566 por termo, 206 por ticker), 6 coletas
+  tlon.com.br: 479 URLs (479 por termo, 30 por ticker), 7 coletas
+  uqbar.com.br: 454 URLs (429 por termo, 29 por ticker), 4 coletas
+  guardardinheiro.com.br: 445 URLs (445 por termo, 307 por ticker), 4 coletas
+  investidor10.com.br: 361 URLs (353 por termo, 233 por ticker), 5 coletas
+  statusinvest.com.br: 361 URLs (346 por termo, 180 por ticker), 6 coletas
+  fiibrasil.com.br: 284 URLs (277 por termo, 173 por ticker), 2 coletas
+  conecta.suno.com.br: 276 URLs (194 por termo, 97 por ticker), 4 coletas
+  omentorfinanceiro.com.br: 237 URLs (235 por termo, 2 por ticker), 5 coletas
+  yubb.com.br: 201 URLs (201 por termo, 93 por ticker), 4 coletas
+  investnews.com.br: 190 URLs (87 por termo, 123 por ticker), 5 coletas
+  empiricus.com.br: 189 URLs (160 por termo, 86 por ticker), 7 coletas
+  respostas.suno.com.br: 168 URLs (119 por termo, 56 por ticker), 1 coletas
+  respostas.sunoresearch.com.br: 162 URLs (142 por termo, 27 por ticker), 3 coletas
+  etfsbrasil.com.br: 160 URLs (160 por termo, 109 por ticker), 3 coletas
+  viomundo.com.br: 160 URLs (160 por termo, 0 por ticker), 2 coletas
+  joiasbrasil.com.br: 146 URLs (146 por termo, 0 por ticker), 4 coletas
+  analisa.genialinvestimentos.com.br: 140 URLs (138 por termo, 18 por ticker), 4 coletas
+  lvartigosreligiosos.com.br: 139 URLs (139 por termo, 0 por ticker), 6 coletas
+  spacemoney.com.br: 134 URLs (128 por termo, 29 por ticker), 5 coletas
+  terradaprata.com.br: 134 URLs (134 por termo, 0 por ticker), 7 coletas
+  analitica.auvp.com.br: 130 URLs (9 por termo, 124 por ticker), 2 coletas
+  investplus.com.br: 128 URLs (128 por termo, 0 por ticker), 2 coletas
+  brasilct.com.br: 127 URLs (127 por termo, 67 por ticker), 1 coletas
+  artcruz.com.br: 125 URLs (125 por termo, 0 por ticker), 4 coletas
+  paulopes.com.br: 125 URLs (125 por termo, 0 por ticker), 10 coletas
+  ivalor.com.br: 124 URLs (124 por termo, 66 por ticker), 4 coletas
+  lojasantaterezinha.com.br: 124 URLs (124 por termo, 0 por ticker), 3 coletas
+  circulodevalor.com.br: 122 URLs (113 por termo, 25 por ticker), 2 coletas
+  desmistificandofii.com.br: 119 URLs (42 por termo, 77 por ticker), 3 coletas
+  monteblanco.com.br: 119 URLs (119 por termo, 0 por ticker), 6 coletas
+  daytradebrasil.com.br: 112 URLs (109 por termo, 17 por ticker), 3 coletas
+  economia.uol.com.br: 112 URLs (103 por termo, 11 por ticker), 11 coletas
+  trx.com.br: 108 URLs (6 por termo, 102 por ticker), 4 coletas
+  drjoias.com.br: 107 URLs (107 por termo, 0 por ticker), 4 coletas
+  einvestidor.estadao.com.br: 106 URLs (96 por termo, 24 por ticker), 5 coletas
+  gladysreligiosos.com.br: 103 URLs (103 por termo, 0 por ticker), 7 coletas
+  lorenzojoias.com.br: 100 URLs (100 por termo, 0 por ticker), 5 coletas
+  orionresearch.com.br: 100 URLs (11 por termo, 91 por ticker), 1 coletas
+  siila.com.br: 97 URLs (65 por termo, 38 por ticker), 3 coletas
+  ourinvest.com.br: 93 URLs (93 por termo, 0 por ticker), 5 coletas
+  cocarbrasilacessorios.com.br: 92 URLs (92 por termo, 0 por ticker), 5 coletas
+  osmelhoresinvestimentos.com.br: 92 URLs (81 por termo, 77 por ticker), 5 coletas
+  bullrun.com.br: 90 URLs (0 por termo, 90 por ticker), 2 coletas
+  investimentosenoticias.com.br: 89 URLs (89 por termo, 2 por ticker), 6 coletas
+  poupi.com.br: 89 URLs (89 por termo, 52 por ticker), 5 coletas
+  scanfii.com.br: 89 URLs (16 por termo, 83 por ticker), 2 coletas
+  elo7.com.br: 88 URLs (88 por termo, 0 por ticker), 9 coletas
+  romacrucifixos.com.br: 88 URLs (88 por termo, 0 por ticker), 1 coletas
+  cmc.com.br: 87 URLs (87 por termo, 0 por ticker), 3 coletas
+  vaticanus.com.br: 87 URLs (87 por termo, 0 por ticker), 2 coletas
+  bookfair.com.br: 84 URLs (84 por termo, 0 por ticker), 1 coletas
+  sjoartigosreligiosos.com.br: 84 URLs (84 por termo, 0 por ticker), 7 coletas
+  macmagazine.com.br: 83 URLs (83 por termo, 0 por ticker), 5 coletas
+  qhd.com.br: 83 URLs (45 por termo, 44 por ticker), 2 coletas
+  guiadoinvestidor.com.br: 79 URLs (40 por termo, 40 por ticker), 5 coletas
+  fiifacil.com.br: 78 URLs (36 por termo, 46 por ticker), 2 coletas
+  rendafii.com.br: 78 URLs (0 por termo, 78 por ticker), 3 coletas
+  showsite.com.br: 77 URLs (39 por termo, 47 por ticker), 2 coletas
+  comoinvestir.thecap.com.br: 76 URLs (58 por termo, 28 por ticker), 4 coletas
+  clubefiinews.com.br: 74 URLs (17 por termo, 59 por ticker), 2 coletas
+  emporiomoderno.com.br: 74 URLs (74 por termo, 0 por ticker), 6 coletas
+  hubinvestor.com.br: 74 URLs (23 por termo, 59 por ticker), 1 coletas
+  acionista.com.br: 73 URLs (53 por termo, 31 por ticker), 7 coletas
+  artesanatocosta.com.br: 73 URLs (73 por termo, 0 por ticker), 6 coletas
+  fundamentos.capitalizo.com.br: 73 URLs (1 por termo, 72 por ticker), 1 coletas
+  garimpodeouro.com.br: 73 URLs (73 por termo, 0 por ticker), 3 coletas
+  dados.cvm.gov.br: 72 URLs (72 por termo, 0 por ticker), 4 coletas
+  joiasnossasenhora.com.br: 71 URLs (71 por termo, 0 por ticker), 5 coletas
+  mercadohoje.uai.com.br: 70 URLs (60 por termo, 12 por ticker), 3 coletas
+  1bilhao.com.br: 68 URLs (65 por termo, 7 por ticker), 5 coletas
+  novalumen.com.br: 68 URLs (68 por termo, 0 por ticker), 2 coletas
+  inteligenciafinanceira.com.br: 67 URLs (64 por termo, 3 por ticker), 3 coletas
+  avemaria.g12.br: 64 URLs (64 por termo, 0 por ticker), 3 coletas
+  lumencatolica.com.br: 64 URLs (64 por termo, 0 por ticker), 8 coletas
+  anexus.com.br: 63 URLs (20 por termo, 49 por ticker), 1 coletas
+  cordis.com.br: 63 URLs (63 por termo, 0 por ticker), 8 coletas
+  clubedovalor.com.br: 62 URLs (35 por termo, 27 por ticker), 6 coletas
+  nordinvestimentos.com.br: 62 URLs (26 por termo, 42 por ticker), 3 coletas
+  investidordefuturo.com.br: 61 URLs (61 por termo, 0 por ticker), 1 coletas
+  docplayer.com.br: 60 URLs (58 por termo, 7 por ticker), 6 coletas
+  exame.abril.com.br: 60 URLs (50 por termo, 10 por ticker), 7 coletas
+  tc.com.br: 60 URLs (52 por termo, 14 por ticker), 2 coletas
+  investidoresbrasil.com.br: 58 URLs (54 por termo, 7 por ticker), 3 coletas
+  investmax.com.br: 58 URLs (56 por termo, 4 por ticker), 7 coletas
+  renovainvest.com.br: 57 URLs (51 por termo, 16 por ticker), 5 coletas
+  site-novo-homolog.genialinvestimentos.com.br: 57 URLs (57 por termo, 20 por ticker), 1 coletas
+  sunoresearch.com.br: 57 URLs (50 por termo, 8 por ticker), 4 coletas
+  santacrisbiju.com.br: 56 URLs (56 por termo, 0 por ticker), 5 coletas
+  casadamae.com.br: 55 URLs (55 por termo, 0 por ticker), 6 coletas
+  cutelariafiveladeouro.com.br: 55 URLs (55 por termo, 0 por ticker), 2 coletas
+  analistas.com.br: 54 URLs (31 por termo, 40 por ticker), 1 coletas
+  dev.fiis.com.br: 54 URLs (0 por termo, 54 por ticker), 1 coletas
+  economia.estadao.com.br: 52 URLs (52 por termo, 0 por ticker), 6 coletas
+  gloove.com.br: 52 URLs (34 por termo, 20 por ticker), 1 coletas
+  folha.uol.com.br: 51 URLs (51 por termo, 0 por ticker), 7 coletas
+  riobravo.com.br: 51 URLs (50 por termo, 1 por ticker), 5 coletas
+  nei.com.br: 50 URLs (50 por termo, 0 por ticker), 4 coletas
+  jajoias.com.br: 49 URLs (49 por termo, 0 por ticker), 4 coletas
+  site.guiainvest.com.br: 49 URLs (35 por termo, 16 por ticker), 4 coletas
+  luizcarrara.com.br: 48 URLs (48 por termo, 0 por ticker), 7 coletas
+  valor.com.br: 48 URLs (48 por termo, 0 por ticker), 6 coletas
+  waufen.com.br: 48 URLs (48 por termo, 0 por ticker), 7 coletas
+  investimentosnapratica.com.br: 46 URLs (43 por termo, 3 por ticker), 5 coletas
+  planejar.org.br: 46 URLs (46 por termo, 0 por ticker), 6 coletas
+  blog.genialinvestimentos.com.br: 45 URLs (44 por termo, 6 por ticker), 6 coletas
+  casadeartigosreligiosos.com.br: 45 URLs (45 por termo, 0 por ticker), 6 coletas
+  velasnovaluz.com.br: 45 URLs (45 por termo, 0 por ticker), 5 coletas
+  livrarialoyola.com.br: 44 URLs (44 por termo, 0 por ticker), 4 coletas
+  biraartigosreligiosos.com.br: 42 URLs (42 por termo, 0 por ticker), 3 coletas
+  cei.g12.br: 42 URLs (42 por termo, 0 por ticker), 1 coletas
+  morana.com.br: 42 URLs (42 por termo, 0 por ticker), 3 coletas
+  rbrasset.com.br: 42 URLs (25 por termo, 17 por ticker), 6 coletas
+  atitude1.com.br: 40 URLs (25 por termo, 15 por ticker), 2 coletas
+  rodrigocolombo.com.br: 40 URLs (20 por termo, 23 por ticker), 4 coletas
+  imagemfolheados.com.br: 39 URLs (39 por termo, 0 por ticker), 5 coletas
+  lunnajoias.produto.rakuten.com.br: 39 URLs (39 por termo, 0 por ticker), 3 coletas
+  zonalivrelogistica.futurasistemas.com.br: 39 URLs (39 por termo, 0 por ticker), 2 coletas
+  andrebona.com.br: 38 URLs (31 por termo, 9 por ticker), 7 coletas
+  colegioanaliafranco.com.br: 38 URLs (38 por termo, 0 por ticker), 6 coletas
+  imoveis.estadao.com.br: 38 URLs (38 por termo, 2 por ticker), 5 coletas
+  ldpresentes.com.br: 38 URLs (38 por termo, 0 por ticker), 3 coletas
+  loja.sophiefundicao.com.br: 38 URLs (38 por termo, 0 por ticker), 2 coletas
+  virazom.com.br: 38 URLs (0 por termo, 38 por ticker), 4 coletas
+  bancointer.com.br: 37 URLs (37 por termo, 6 por ticker), 3 coletas
+  fisiculturismo.com.br: 37 URLs (37 por termo, 0 por ticker), 10 coletas
+  goldsites.com.br: 37 URLs (26 por termo, 11 por ticker), 2 coletas
+  izifix.com.br: 37 URLs (37 por termo, 0 por ticker), 5 coletas
+  lucandonabolsa.com.br: 37 URLs (11 por termo, 32 por ticker), 3 coletas
+  mercadonews.com.br: 37 URLs (37 por termo, 0 por ticker), 4 coletas
+  milionarioz.com.br: 37 URLs (27 por termo, 15 por ticker), 2 coletas
+  borainvestir.b3.com.br: 36 URLs (36 por termo, 0 por ticker), 3 coletas
+  levanteideias.com.br: 36 URLs (36 por termo, 0 por ticker), 6 coletas
+  crucifx.com.br: 35 URLs (35 por termo, 0 por ticker), 1 coletas
+  csbrj.org.br: 35 URLs (35 por termo, 0 por ticker), 2 coletas
+  migalhas.uol.com.br: 35 URLs (35 por termo, 0 por ticker), 1 coletas
+  parmais.com.br: 35 URLs (35 por termo, 4 por ticker), 6 coletas
+  universoreligioso.com.br: 35 URLs (35 por termo, 0 por ticker), 4 coletas
+  vindvedshop.com.br: 35 URLs (35 por termo, 0 por ticker), 4 coletas
+  bpmoney.com.br: 34 URLs (20 por termo, 21 por ticker), 5 coletas
+  lojaterracotta.com.br: 34 URLs (34 por termo, 0 por ticker), 6 coletas
+  marceneiroexpresso.com.br: 34 URLs (34 por termo, 0 por ticker), 8 coletas
+  nordesteinvesting.com.br: 34 URLs (19 por termo, 18 por ticker), 2 coletas
+  trademarketbrasil.com.br: 34 URLs (34 por termo, 4 por ticker), 4 coletas
+  varos.com.br: 34 URLs (27 por termo, 7 por ticker), 3 coletas
+  faq.netcombo.com.br: 33 URLs (33 por termo, 0 por ticker), 2 coletas
+  master.clear.com.br: 33 URLs (33 por termo, 0 por ticker), 4 coletas
+  portalrenda.com.br: 32 URLs (32 por termo, 2 por ticker), 2 coletas
+  bgrasset.com.br: 31 URLs (15 por termo, 23 por ticker), 2 coletas
+  bndes.gov.br: 31 URLs (31 por termo, 0 por ticker), 6 coletas
+  marketinsider.com.br: 31 URLs (28 por termo, 4 por ticker), 2 coletas
+  produto.mercadolivre.com.br: 31 URLs (31 por termo, 0 por ticker), 8 coletas
+  b3.com.br: 30 URLs (28 por termo, 2 por ticker), 7 coletas
+  capitalizo.com.br: 30 URLs (25 por termo, 7 por ticker), 7 coletas
+  kinea.com.br: 30 URLs (23 por termo, 20 por ticker), 7 coletas
+  lp.suno.com.br: 30 URLs (12 por termo, 18 por ticker), 5 coletas
+  novajerusalempx.com.br: 30 URLs (30 por termo, 0 por ticker), 5 coletas
+  waz.com.br: 30 URLs (30 por termo, 0 por ticker), 5 coletas
+  artesacrarenovacao.com.br: 29 URLs (29 por termo, 0 por ticker), 4 coletas
+  artesacrarenovacao.commercesuite.com.br: 29 URLs (29 por termo, 0 por ticker), 2 coletas
+  dividendosfiis.com.br: 29 URLs (29 por termo, 15 por ticker), 2 coletas
+  investidorinstitucional.com.br: 29 URLs (29 por termo, 0 por ticker), 8 coletas
+  lista.mercadolivre.com.br: 29 URLs (29 por termo, 0 por ticker), 5 coletas
+  pepot.com.br: 29 URLs (29 por termo, 0 por ticker), 4 coletas
+  rdjoias.com.br: 29 URLs (29 por termo, 0 por ticker), 6 coletas
+  ativonabolsa.com.br: 28 URLs (8 por termo, 25 por ticker), 1 coletas
+  canstockphoto.com.br: 28 URLs (28 por termo, 0 por ticker), 9 coletas
+  chart.fundsexplorer.com.br: 28 URLs (0 por termo, 28 por ticker), 1 coletas
+  daniatacado.com.br: 28 URLs (28 por termo, 0 por ticker), 1 coletas
+  necton.com.br: 28 URLs (28 por termo, 0 por ticker), 4 coletas
+  quantumfinance.com.br: 28 URLs (28 por termo, 0 por ticker), 3 coletas
+  aquarius.com.br: 27 URLs (27 por termo, 0 por ticker), 6 coletas
+  caminhoparariqueza.com.br: 27 URLs (26 por termo, 6 por ticker), 3 coletas
+  comfebrasil.com.br: 27 URLs (27 por termo, 0 por ticker), 4 coletas
+  pedramistica.com.br: 27 URLs (27 por termo, 0 por ticker), 7 coletas
+  stgestao.com.br: 27 URLs (25 por termo, 11 por ticker), 3 coletas
+  cleofas.com.br: 26 URLs (26 por termo, 0 por ticker), 8 coletas
+  clerobrasil.com.br: 26 URLs (26 por termo, 0 por ticker), 3 coletas
+  clicagoias.com.br: 26 URLs (22 por termo, 8 por ticker), 1 coletas
+  ehtrend.com.br: 26 URLs (9 por termo, 22 por ticker), 1 coletas
+  fradonne.com.br: 26 URLs (26 por termo, 0 por ticker), 2 coletas
+  aecweb.com.br: 25 URLs (25 por termo, 0 por ticker), 4 coletas
+  lp.sunoresearch.com.br: 25 URLs (18 por termo, 7 por ticker), 2 coletas
+  macmagazine.uol.com.br: 25 URLs (25 por termo, 0 por ticker), 2 coletas
+  neriahjoias.com.br: 25 URLs (25 por termo, 0 por ticker), 4 coletas
+  oespecialista.safra.com.br: 25 URLs (19 por termo, 6 por ticker), 1 coletas
+  petbr.com.br: 25 URLs (0 por termo, 25 por ticker), 1 coletas
+  petbrasil.com.br: 25 URLs (0 por termo, 25 por ticker), 1 coletas
+  tradenews.com.br: 25 URLs (22 por termo, 6 por ticker), 3 coletas
+  ademi.org.br: 24 URLs (19 por termo, 6 por ticker), 2 coletas
+  camilojoalheiros.com.br: 24 URLs (24 por termo, 0 por ticker), 2 coletas
+  celebracaoparamentos.com.br: 24 URLs (24 por termo, 0 por ticker), 2 coletas
+  diversificainvestimentos.com.br: 24 URLs (24 por termo, 0 por ticker), 1 coletas
+  magnatosbijoux.com.br: 24 URLs (24 por termo, 0 por ticker), 2 coletas
+  museudeartesacra.org.br: 24 URLs (24 por termo, 0 por ticker), 5 coletas
+  amgcapital.com.br: 23 URLs (23 por termo, 0 por ticker), 1 coletas
+  bertolaccini.com.br: 23 URLs (23 por termo, 0 por ticker), 2 coletas
+  blog.toroinvestimentos.com.br: 23 URLs (21 por termo, 2 por ticker), 5 coletas
+  cantodapaz.com.br: 23 URLs (23 por termo, 0 por ticker), 4 coletas
+  cmcapital.com.br: 23 URLs (21 por termo, 4 por ticker), 4 coletas
+  datto.com.br: 23 URLs (9 por termo, 15 por ticker), 2 coletas
+  horusacabamentos.com.br: 23 URLs (23 por termo, 0 por ticker), 2 coletas
+  jenios.com.br: 23 URLs (23 por termo, 0 por ticker), 2 coletas
+  lojasrenner.com.br: 23 URLs (23 por termo, 0 por ticker), 4 coletas
+  rosarionet.com.br: 23 URLs (23 por termo, 0 por ticker), 1 coletas
+  valorainvest.com.br: 23 URLs (12 por termo, 17 por ticker), 7 coletas
+  willianrdg.com.br: 23 URLs (23 por termo, 0 por ticker), 7 coletas
+  creativejoias.com.br: 22 URLs (22 por termo, 0 por ticker), 5 coletas
+  febijus.com.br: 22 URLs (22 por termo, 0 por ticker), 2 coletas
+  shopalianca.com.br: 22 URLs (22 por termo, 0 por ticker), 5 coletas
+  sitedesp.com.br: 22 URLs (14 por termo, 12 por ticker), 2 coletas
+  ticker11.com.br: 22 URLs (16 por termo, 7 por ticker), 1 coletas
+  tinna.com.br: 22 URLs (22 por termo, 0 por ticker), 5 coletas
+  treinoemfoco.com.br: 22 URLs (22 por termo, 0 por ticker), 6 coletas
+  tudojoias.com.br: 22 URLs (22 por termo, 0 por ticker), 2 coletas
+  agnusdeiloja.com.br: 21 URLs (21 por termo, 0 por ticker), 3 coletas
+  betanialojacatolica.com.br: 21 URLs (21 por termo, 0 por ticker), 2 coletas
+  capitalist.com.br: 21 URLs (17 por termo, 4 por ticker), 4 coletas
+  casadamaeaparecida.com.br: 21 URLs (21 por termo, 0 por ticker), 1 coletas
+  joiasgold.com.br: 21 URLs (21 por termo, 0 por ticker), 7 coletas
+  pulvitec.com.br: 21 URLs (21 por termo, 0 por ticker), 5 coletas
+  rexperts.com.br: 21 URLs (20 por termo, 1 por ticker), 6 coletas
+  sarajoias.com.br: 21 URLs (21 por termo, 0 por ticker), 7 coletas
+  artcocojoias.com.br: 20 URLs (20 por termo, 0 por ticker), 3 coletas
+  cnnbrasil.com.br: 20 URLs (20 por termo, 0 por ticker), 5 coletas
+  lapideseternas.com.br: 20 URLs (20 por termo, 0 por ticker), 5 coletas
+  maisumextra.com.br: 20 URLs (11 por termo, 12 por ticker), 3 coletas
+  poupardinheiro.com.br: 20 URLs (20 por termo, 4 por ticker), 4 coletas
+  richardjoias.com.br: 20 URLs (20 por termo, 0 por ticker), 4 coletas
+  terramystica.com.br: 20 URLs (20 por termo, 0 por ticker), 4 coletas

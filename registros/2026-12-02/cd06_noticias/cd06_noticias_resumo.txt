@@ -1,0 +1,34 @@
+CD06 frases de noticia 1.0.0 (N1a, N2, N3a, N4, N5, B1)
+Populacao: escopo principal da v5, dentro da janela, com data, sem as 182 paginas candidatas da S5
+  fora: 4714 fora do principal ou da janela; 0 sem data; 182 paginas da S5
+Noticias com texto: 37419 (sem texto: 0)
+Noticias com frase elegivel (narrativa com codigo de um dos 346 FIIs): 30523; frases elegiveis: 164197
+Amostra A: 250 noticias (1 frase cada); B: 50 delas; trocas por texto repetido: 0
+Kit final de B: 200 itens (150 do FNET + 50 noticias)
+Sementes: A 20261203; B 20261204; ordem do kit de B 20261205; ordem do kit de A 20261206
+
+fonte                   pop   eleg  frases  n_A  n_B trocas
+acionista              2638   1977    6476   16    3      0
+borainvestir            159     33      92    0    0      0
+bpmoney                 411    246     932    2    1      0
+capitalist              166     30      89    0    0      0
+clicagoias              184     86      97    1    0      0
+clubefiinews           1345   1073    2300    9    2      0
+empiricus               542    426    2293    4    1      0
+exame                   453     97     273    1    0      0
+fiis                  11148  10504   69374   86   17      0
+forbes                  125     56     208    0    0      0
+fundsexplorer          1455   1411    5958   12    3      0
+guiadoinvestidor        191     90     432    1    0      0
+infomoney              3253   1832    7157   15    3      0
+investidor10            977    821    3428    7    1      0
+investnews              252    119     299    1    0      0
+mercadohoje             305    173     908    1    0      0
+moneytimes             3854   2851    9576   23    5      0
+monitordomercado        229    116     181    1    0      0
+neofeed                 100     49     139    0    0      0
+nordesteinvesting       638    527    2975    4    1      0
+nordinvestimentos       414    311    1221    3    1      0
+orionresearch           967    873    3653    7    1      0
+statusinvest           1431   1357    4952   11    2      0
+suno                   6182   5465   41184   45    9      0

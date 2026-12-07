@@ -1,0 +1,66 @@
+{
+  "contagens": {
+    "frases_elegiveis": 164197,
+    "kit_final_B": 200,
+    "kit_final_B_fnet": 150,
+    "n_A": 250,
+    "n_B": 50,
+    "noticias_com_texto": 37419,
+    "noticias_elegiveis": 30523,
+    "noticias_sem_texto": 0,
+    "trocas": 0
+  },
+  "criado_em_utc": "2026-12-02T22:10:21+00:00",
+  "entradas": {
+    "cd05_script": "695096c00ccf816140fc5fd1b5b3eb89ad7929a6202e01fa22a0dd3e02b7689d",
+    "manifesto_amostras": "e5093eb478b3d531d510f7f114757c0f5fe185ba4fe19410bb326d7bc228d375",
+    "manifesto_casca": "979654baad20415cabf7dcbb1a0f29ab2cf43454bae2ff789009c667b3b16fe5",
+    "manifesto_cd03": "6c471f76de7cf93a364367faffdd1f97271c042da8ad2946ad2f1156bedd357c",
+    "manifesto_v5": "48f79c16af1855d3e90fe2868f5a0e8a8bd213eff87bf1cac4131b080e12cdab",
+    "n_fiis": 346,
+    "paginas_casca": 182
+  },
+  "fora": {
+    "casca": 182,
+    "fora_do_principal_ou_janela": 4714,
+    "sem_data": 0
+  },
+  "outputs_sha256": {
+    "cd06_concordancia_B_chave.csv": "ccbd9244d88a6aafbaed11c9c9154ca1f8f5d8ba4f62aea08c2fbea93a1dea15",
+    "cd06_noticias_chave.csv": "c59738d7678e7426b3a50b21dd7d4b2554453dd71355b0523f17e136bbbb4d2b",
+    "cd06_noticias_estratos.csv": "6fa61b38c81c237da959eb4c172a852a7372faa63ab33847e8431daef1f52410",
+    "cd06_noticias_resumo.txt": "25d5be010d9650f07fc8f22114453b2863f66f3113c8e31fd0b6e872aff8362e",
+    "kit_concordancia_B.csv": "9460f4c5240c3a9f660e5d91a8c01c69c3ca1784ce491e885831eeac00ba3dcf",
+    "kit_noticias_A.csv": "73321811f323b2403e227d3ae734004c427db25207e728e92830a8caa2cea596"
+  },
+  "parametros": {
+    "alocacao": "proporcional, maiores restos",
+    "elegivel": "frase narrativa do CD05 (sem A1) com codigo de FII da cd03_v2",
+    "n_A": 250,
+    "n_B": 50,
+    "peso": "(N_h / n_h) x k_i",
+    "regex_codigo": "(?<![0-9A-Za-z])([A-Z]{4}\\d{2})(?![0-9A-Za-z])",
+    "semente_base": 20261202,
+    "sementes": {
+      "A": 20261203,
+      "B": 20261204,
+      "ordem_kit_A": 20261206,
+      "ordem_kit_B": 20261205
+    }
+  },
+  "proposta": "claude/proposta_cd06_revisao_pacote_b_v1.md; B1 (ok 18h04), diretrizes v2 (ok 18h08), N1a e N3a (ok 18h30), em 02/12/2026",
+  "script": "cd06_noticias.py",
+  "script_sha256": "ab960aac3fee619b31c67b913864b85a244a5cf7417da1f422be5a19d80ab4c7",
+  "so_no_wsl": [
+    "kit_noticias_A.csv",
+    "kit_concordancia_B.csv",
+    "cd06_noticias_chave.csv",
+    "cd06_concordancia_B_chave.csv"
+  ],
+  "vao_para_o_espelho": [
+    "cd06_noticias_estratos.csv",
+    "cd06_noticias_resumo.txt",
+    "cd06_noticias_manifesto.json"
+  ],
+  "versao": "1.0.0"
+}

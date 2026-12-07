@@ -1,0 +1,8 @@
+moldura,host,dominio_cd07a,fontes_cd07a,anos,n_com_termo_fii,n_com_ticker,origem_host
+M4,correio.rac.com.br,rac.com.br,gdelt,2026,1,0,URL da CD07a
+M4,diariodepernambuco.com.br,diariodepernambuco.com.br,ccnews,2026,1,0,dominio da tabela (sem URL guardada)
+M4,diariodonordeste.verdesmares.com.br,diariodonordeste.verdesmares.com.br,ccnews,2026,1,0,dominio da tabela (sem URL guardada)
+M4,einvestidor.estadao.com.br,estadao.com.br,gdelt,2026,1,1,URL da CD07a
+M4,folha.uol.com.br,uol.com.br,gdelt,2017,1,0,URL da CD07a
+M4,infomoney.com.br,infomoney.com.br,gdelt,2025;2026,3,2,URL da CD07a
+M4,valor.globo.com,valor.globo.com,ccnews,2023,2,0,dominio da tabela (sem URL guardada)

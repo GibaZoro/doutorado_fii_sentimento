@@ -1,0 +1,57 @@
+{
+  "versao": "CD07b_A_descoberta_v1",
+  "criado_em": "2026-11-28",
+  "lista": "cd07b_lista_fontes_v1.yaml",
+  "aprovacoes": {
+    "proposta_cd07b_a": "ok, 27/11/2026 14h43",
+    "regras_F4_a_F6": "ok, 27/11/2026 22h40",
+    "regra_F7": "ok, 27/11/2026 23h07",
+    "E1_F8_leitura_F6": "ok, 28/11/2026 10h04"
+  },
+  "entradas": {
+    "diagnosticos/cd07b_r4_v1/cd07b_r4_manifesto.json": "4bba66b926bc1644a70f3bcf69085891072cfe9e47868f5a485eeb846541817d",
+    "diagnosticos/cd07b_r4_v1_repeticao/cd07b_r4_manifesto.json": "025432b478a4546dc140ea788209017e808841122aee6599aa99d040988207cf",
+    "lista_provisoria_v1/LISTA_PROVISORIA_CD07b_A_v1.md": "17823ec96a1c7c87c8d767cc1cbdcc37f6bdbd4fb1d67318ad4dff5167d94a80",
+    "lista_provisoria_v1/cd07b_A_F6_conferencia_v1.csv": "4906c5c01cf9cd3f16ac933b7d2cd548771014ce71dc7afcf51c2159b6bcda6a",
+    "lista_provisoria_v1/cd07b_A_F6_resumo_v1.csv": "3cedf2888ea5f3d42bdd74bd0764e5d964eb1d3766852a03efaf6eb38c0bc4c7",
+    "lista_provisoria_v1/cd07b_A_decisoes_por_host_v1.csv": "720396270871efd2315a410be3a815da2b8311e769a6df92163bc18e97450a63"
+  },
+  "regras": {
+    "criterios": "C1 a C8 da proposta CD07b-A v1.1",
+    "F4": "contagem da API invalida se mais da metade dos itens datados cai fora da janela ou se passa de 3 vezes a soma dos termos de FII",
+    "F5": "dominio antigo vale se leva ao mesmo artigo",
+    "F6": "conferencia das URLs sorteadas por metodo, aceita com pelo menos 24 de 30 (80%); conteudo educativo e paginas de dados nao contam",
+    "F7": "DNS -2 host_inexistente; -3 e -4 dns_sem_resposta",
+    "F8": "DNS -5 dns_sem_endereco",
+    "E1": "os 19 incluidos sao congelados; os 22 aguardam uma unica rodada do diagnostico complementar; sem contagem ao fim, saem como nao recuperados (C6)"
+  },
+  "contagens": {
+    "hosts_diagnosticados": 117,
+    "incluir": 19,
+    "aguardando_classificacao": 22,
+    "excluir": 76,
+    "excluir_por_criterio": {
+      "C7": 39,
+      "C5": 32,
+      "C1": 3,
+      "C2": 1,
+      "duplicado": 1
+    },
+    "C5_por_motivo": {
+      "robots_recusado": 13,
+      "robots_veta": 1,
+      "host_inexistente": 9,
+      "dns_sem_endereco": 4,
+      "dns_sem_resposta": 1,
+      "host_inacessivel": 4
+    },
+    "n_c7_incluidos_soma": 24278
+  },
+  "arquivos": {
+    "cd07b_A_F6_conferencia_v1.csv": "4906c5c01cf9cd3f16ac933b7d2cd548771014ce71dc7afcf51c2159b6bcda6a",
+    "cd07b_A_F6_resumo_v1.csv": "3cedf2888ea5f3d42bdd74bd0764e5d964eb1d3766852a03efaf6eb38c0bc4c7",
+    "cd07b_decisoes_por_host_v1.csv": "d57bc0e61b746bffc1ad3465cb40dbde9b6515179c82d188def8a33ec445bd49",
+    "cd07b_fluxo_v1.md": "7e39e0decf2065a350aa1d63d6b3f49f825773fd304b19c3cf64c8c41a7a8deb",
+    "cd07b_lista_fontes_v1.yaml": "129812d5720c9af82f2428c508a410312ae55193beb08975aba1fe39f1570f03"
+  }
+}

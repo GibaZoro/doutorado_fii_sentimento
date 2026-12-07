@@ -1,0 +1,1322 @@
+# Diário técnico e metodológico — Doutorado_Gilberto
+
+**VERSÃO MESTRE VIGENTE:** **1.3 — fechamento cumulativo de 25/10/2026**, fuso `America/Sao_Paulo`. O texto do fechamento **1.2 (24/10/2026)** abaixo foi preservado integralmente, inclusive seus cabeçalhos e seu ponto de retomada históricos, e **não descreve o estado vigente em 25/10**.  
+**ESTADO VIGENTE EM 25/10:** Windows/WSL2/Ubuntu e Python 3.12.3 preparados; 11 dependências pinadas de Glaciano instaladas e verificadas; cópia Linux e baseline preservados; **02 reexecutado e CSVs idênticos**; **03 reexecutado, divergência documental diagnosticada e correção determinística aplicada/validada**; **04, 05, 06 e 07 não foram reexecutados no Linux após a correção**.  
+**PONTO DE RETOMADA VIGENTE:** a **última** seção deste documento, intitulada **“Ponto de retomada da próxima sessão”**, acrescentada no fechamento de 25/10.  
+**EVIDÊNCIA:** [A] arquivo mestre de 24/10 efetivamente lido para esta atualização; [T] comandos e resultados transcritos nesta conversa; [C] trechos de código/configuração mostrados no terminal; [I] dedução aritmética; [H] histórico preservado; [P] pendente/proposto. **Os manifestos e Parquet de 25/10 não foram anexados para inspeção independente neste fechamento.**
+
+---
+
+**VERSÃO MESTRE ATUAL:** 1.2 — fechamento cumulativo de **24/10/2026**, fuso `America/Sao_Paulo`.  
+**ESTADO REAL NA PAUSA ATUAL:** coleta e transformação 01–02 executadas; 02c (CVM/B3/FNET/documentos/reconciliação) fechado com ressalvas; 03, 04, 05 e 06 executados e concluídos conforme terminal; **07 ainda NÃO executado**.  
+**PONTO DE RETOMADA VIGENTE:** seção final **“Ponto de retomada da próxima sessão”**.  
+**REGRA DE CONTINUIDADE:** as linhas seguintes com “Versão 1.1 — 23/10/2026”, assim como as seções 1–10, são o **registro histórico integral preservado, sem alterações retroativas**. Qualquer indicação de pendência em 23/10 deve ser lida como fotografia daquela data; as seções 11 em diante atualizam o estado, sem apagar a cronologia.  
+**EVIDÊNCIA DE 24/10:** [T] transcrições do terminal nesta conversa; [A] artefatos do patch/diário diretamente inspecionados neste ambiente; [C] código/configuração; [I] cálculo aritmético derivado dos números informados; [P] pendente/proposto. Arquivos JSON/CSV de manifestos **gerados no Windows em 24/10 não foram anexados individualmente para conferência de conteúdo**; nomes e contagens correspondentes são [T], não [M].
+
+---
+
+
+**Versão:** 1.1 — fechamento de 23/10/2026; ponto de retomada previsto para 24/10/2026  
+**Natureza:** documento vivo; registro de proveniência, execução, decisões, incidentes, resultados de auditoria e próximos passos.  
+**Estado da execução real:** script 01 concluído; script 02 concluído com 1 anomalia de unicidade diagnosticada; script 02c executado até CVM e B3; FNET e reconciliação pendentes; script 03 **não executado** nesta execução.  
+**Objetivo de uso:** apoiar a escrita da tese/artigos, a reprodutibilidade computacional e a preparação para arguição. Não substitui os artefatos brutos, os manifestos de execução ou os documentos de decisão científica.
+
+> **Convenção de evidências**  
+> **[M] Manifesto/relatório recebido:** fato comprovado por artefato de execução enviado.  
+> **[T] Terminal/inspeção informados:** saída ou inspeção relatada pelo pesquisador; evidência direta, mas sem arquivo de manifesto específico anexado.  
+> **[C] Código/configuração:** capacidade ou regra confirmada no projeto, mas que não necessariamente foi executada sobre a base completa.  
+> **[P] Planejamento/proposta:** decisão/ação futura ainda não executada ou não validada empiricamente.  
+> **[H] Histórico do projeto:** síntese de decisões e implementações anteriores à atual rodada de coleta; não confundir com resultados de execução atual.
+
+---
+
+## 1. Contexto da pesquisa e separação das contribuições
+
+**Núcleo herdado de Glaciano:** scripts 00–23, usados como fundamento metodológico e operacional. O objetivo do doutorado é obter **reprodutibilidade metodológica**, não obrigatoriamente reproduzir exatamente os valores numéricos da pesquisa original: a data da coleta, atualizações na API, revisões de dados e ambiente computacional podem provocar diferenças, que precisam ser documentadas.
+
+**Contribuição própria do doutorado:** extensões planejadas nos scripts 24–42, contemplando informação textual/sentimento, modelos temporais, seleção metaexplicável, retreinamento finalista, alocação dinâmica, custos, liquidez, risco e regimes de mercado. Não confundir código implementado ou testes sintéticos com resultados empíricos do doutorado.
+
+**Perguntas científicas em níveis diferentes:**
+- Mestrado: quais blocos informacionais melhoram a previsão fora da amostra de retornos dos FIIs?
+- Doutorado: previsões explicáveis e estáveis podem subsidiar alocação dinâmica com resultados econômicos após custos, risco e restrições de liquidez? Qual é o valor incremental dos sinais textuais e das decisões metaexplicáveis?
+
+**Separação do repositório [H/C]:** `src/glaciano/` concentra a base herdada; `src/gilberto/` reúne extensões; scripts operacionais estão em `scripts/`; configurações científicas em `config/`.
+
+### 1.1. Documentos de referência e conflito de recortes temporais
+
+- Documento anterior `Artigo_Gilberto (2).pdf`: descrevia coleta e dados principalmente de **2016–2025**, 514 códigos e quatro blocos informacionais (cotações, demonstrativos, proventos e ativos); tabela com 836.032 registros, incluindo 439.169 de ativos. Este documento corresponde a uma versão anterior, **não** deve ser tratado automaticamente como o artigo final de Glaciano.
+- Documento posterior `Artigo_Glaciano.pdf`: descreve painel semanal de **08/01/2010 a 07/08/2026**, 866 semanas, conforme resultados do artigo recebido.
+- `config/config.yaml` do núcleo legado registra janela analítica de **04/01/2010 a 10/08/2026**. As datas do painel semanal e o limite da configuração não são necessariamente iguais porque o painel é semanal, `W-FRI`.
+
+**Decisão de trabalho [H/C]:** preservar o intervalo analítico congelado do núcleo herdado como referência do experimento principal e identificar separadamente eventual avaliação posterior a agosto de 2026. Confirmar a versão definitiva do artigo de Glaciano antes da redação final e registrar formalmente qualquer modificação do protocolo. A coleta bruta mais ampla não altera por si só o período analítico.
+
+### 1.2. Parâmetros metodológicos já registrados no núcleo [C]
+
+- Frequência do painel: semanal com fechamento em sextas-feiras (`W-FRI`).
+- Janelas walk-forward: treinamento expansivo com mínimo de 260 semanas; validação de 52 semanas; teste de 52 semanas; avanço de 52 semanas; testes sem sobreposição.
+- Embargo entre partições: `h` semanas, conforme horizonte preditivo.
+- Horizonte principal de interesse: 1, 4, 13 e 26 semanas; 12 semanas previsto para sensibilidade.
+- Alvo principal: `retorno_total`; secundário: `retorno_preco`.
+- Pré-processamento ajustado exclusivamente no treino (imputação, winsorização, padronização), segundo configuração herdada.
+- Teste nunca participa da seleção de atributos, hiperparâmetros ou modelos.
+
+**Importante:** estes são parâmetros de configuração/protocolo. **Não** representam comprovação de que o pipeline 03–42 já foi executado com os novos dados.
+
+---
+
+## 2. Histórico da preparação do pipeline [H/C]
+
+1. Recebidos scripts e resultados metodológicos herdados do mestrado de Glaciano; construído o plano de continuação do doutorado a partir do núcleo, sem reiniciar a pesquisa do zero.
+2. Reorganizada a arquitetura em legado (`glaciano`) e extensões (`gilberto`). Desenvolvidos/ajustados scripts adicionais, com execução empírica ainda pendente.
+3. Integrados os scripts 28 e 30 à partição walk-forward definida no 09; adicionadas restrições de maturação dos alvos, embargo, seleção por validação e isolamento do TEST [H]. Testes sintéticos executados na fase de desenvolvimento não substituem teste com a base real.
+4. Identificada incompatibilidade no arquivo de credencial: o exemplo de `config/credenciais.json` e o formato lido pelo script 01 eram diferentes; foi gerada versão do coletor que aceita os formatos apropriados. Credenciais são privadas e **não** devem constar em diários, manifestos compartilhados nem repositórios.
+5. Diagnosticada no processamento real uma duplicação integral na fonte de cotações de RBVA11 em 05/06/2026. Foi preparado ajuste do script 03 para deduplicação estritamente idêntica com auditoria; o script 03 corrigido ainda **não foi executado nesta rodada**.
+
+**Pacotes de código discutidos no histórico, para identificação (arquivos ZIP de trabalho; versões não são resultados de modelagem):**
+- `Doutorado_Gilberto_walkforward_integrado_15_10_2026.zip`
+- `Doutorado_Gilberto_corrigido_credencial_23_10_2026.zip`
+- `Doutorado_Gilberto_ajuste_RBVA11_23_10_2026.zip`
+
+Preservar uma cópia de segurança do projeto local antes de atualizar scripts e **não** sobrescrever pastas reais `data/`, `models/`, `outputs/`, `logs/` ao descompactar versões do código.
+
+---
+
+## 3. Linha do tempo da execução com dados reais
+
+### 3.1. Piloto de coleta via API OkaneBox — 23/10/2026 [T]
+
+**Motivação:** testar autenticação e estrutura dos endpoints antes de coletar os 514 FIIs. Autenticação realizada por e-mail Premium no cabeçalho Bearer, sem registrar aqui o identificador pessoal.
+
+Comando empregado:
+
+```powershell
+python scripts/01_coletar_dados_okanebox.py --limite 3 --data-fim 20261023 --saida data/raw/okanebox_piloto_20261023
+```
+
+**Resultados relatados:** 3 fundos completos, 1.834 registros de cotações, 89 demonstrativos, 77 proventos. Total: 2.000 registros de respostas dos três endpoints. FIIs: ADSH11, AFHF11 e AFHI11.
+
+**Conferência da estrutura aninhada [T]:**
+- ADSH11: 15 ativos e 12 imóveis;
+- AFHF11: 256 ativos e 0 imóveis;
+- AFHI11: 3.062 ativos e 0 imóveis.
+
+**Conclusão limitada:** a requisição de demonstrativos preserva também as listas `ativos` e `imoveis`. Três arquivos JSON por ticker podem gerar cinco blocos tabulares posteriormente; não significa que foram descartados os ativos. Contagens aninhadas são registros, não necessariamente instrumentos únicos. `0 imóveis` na lista não implica necessariamente ausência de exposição imobiliária indireta.
+
+**Evidência adicional:** `01_inventario_coleta__parcial.csv` compartilhado na conversa.
+
+### 3.2. Coleta completa do universo — 23/10/2026 [M]
+
+Comando empregado:
+
+```powershell
+python scripts/01_coletar_dados_okanebox.py --data-fim 20261023 --saida data/raw/okanebox
+```
+
+**Manifesto:** `01_coletar_dados_okanebox__20261023T181628Z.json` (horário de identificação em UTC).  
+**Inventário:** `data/raw/okanebox/01_inventario_coleta.csv`.  
+**Lista de universo:** `data/external/fundosListados-18-02-26.csv`.  
+**Ambiente:** Python 3.10.11.  
+**Período solicitado ao endpoint de cotações:** 01/01/1990 a 23/10/2026.  
+**Autenticação Premium:** validada (`credencial_validada: true`).  
+**Paralelismo:** quatro workers; quatro tentativas por solicitação; sem `--force`.  
+**Duração:** 451,1 segundos (~7 min 31 s).
+
+| Resultado da coleta | Quantidade |
+| --- | ---: |
+| Fundos processados | 514 |
+| Fundos `completo` (três blocos não vazios) | 392 |
+| Fundos `parcial_vazio` | 111 |
+| Fundos `sem_dados` | 11 |
+| Registros de cotações | 439.425 |
+| Registros de demonstrativos | 35.447 |
+| Registros de proventos | 13.873 |
+| Total de registros nas três respostas | 488.745 |
+
+O inventário contabiliza os arquivos coletados com hashes SHA-256 e estados por endpoint. `Completo` refere-se a disponibilidade não vazia dos três endpoints, **não** a elegibilidade científica do FII. Os 122 fundos parcialmente vazios ou sem dados não são necessariamente falhas de rede.
+
+**Problema de identificadores a auditar:** códigos `BGS1` e `SPG2` foram sinalizados porque a lógica de construção de símbolo acrescenta `11` a códigos que não terminam com esse sufixo. Conferir com a lista de origem antes de alterar mapeamento. Não excluir de forma arbitrária.
+
+**Diferença perante coleta histórica:** o artigo anterior descrevia 2016–2025 e menor total dos blocos comparáveis. Não atribuir aumento de registros exclusivamente a melhoria de cobertura; a extração atual inclui datas diferentes e possivelmente revisões da fonte.
+
+**Proveniência:** hash SHA-256 do inventário registrado no manifesto do script 02: `04cdaec28cd21016e579673844c9e365ef2b95c79bf18210441d97ed0d4b6f8b`.
+
+### 3.3. Achatamento, normalização e validação — script 02 — 23/10/2026 [M]
+
+Comando:
+
+```powershell
+python scripts/02_achatar_validar_dados_brutos.py
+```
+
+**Manifesto:** `02_achatar_validar_dados_brutos__20261023T205646Z.json`.  
+**Tempo informado pelo terminal:** 34,6 segundos.  
+**Entradas:** 1.542 arquivos JSON, relativos aos 514 fundos, três JSONs por ticker.  
+**Saídas tabulares:** `data/interim/csv/02_cotacoes.csv`, `02_proventos.csv`, `02_demonstrativos.csv`, `02_ativos.csv`, `02_imoveis.csv` e `02_DICIONARIO_VARIAVEIS.md`.
+
+| Bloco | Linhas | Variáveis de origem no resultado do script |
+| --- | ---: | ---: |
+| Cotações | 439.425 | 8 |
+| Proventos | 13.873 | 8 |
+| Demonstrativos | 35.447 | 41 |
+| Ativos da carteira | 494.150 | 11 |
+| Imóveis | 161.654 | 17 |
+| **Total** | **1.144.549** | **85 definições de variáveis por bloco** |
+
+**Validação:** 24 verificações, 23 aprovadas, uma falha (`duplicata_FII_x_data_pregao`, n=1); zero valores fora dos tipos declarados; nenhuma múltipla versão de ativo/imóvel na mesma data indicada pelo relatório. `02_duplicatas_versao.csv` sem registros. `02_exclusoes_fundos.csv` identifica 11 fundos sem dados, 79 sem preços e 1 sem demonstrativos, além de 423 sem motivo de exclusão nessa etapa. Essas categorias não substituem a elegibilidade operacional do script 05.
+
+**Cobertura de variáveis:** `POBSE` (`OBSERVACOES` dos proventos) totalmente vazia; nove variáveis com preenchimento inferior a 5%, segundo relatório `02_validacao_blocos.csv`. Não imputar nem excluir automaticamente sem justificativa.
+
+**Arquivos de auditoria recebidos:**
+- `outputs/reports/02_validacao_blocos.csv`;
+- `outputs/reports/02_validacao_chaves.csv`;
+- `outputs/reports/02_duplicatas_versao.csv`;
+- `outputs/reports/02_exclusoes_fundos.csv`.
+
+**Nota temporal:** o manifesto do 02 registra janela analítica de 04/01/2010 a 10/08/2026. Nesta etapa, a camada bruta é transformada sem eliminar automaticamente todos os registros fora da janela; recorte metodológico ocorre mais adiante.
+
+### 3.4. Incidente INC-001: duplicata idêntica em RBVA11 — diagnosticado 23/10/2026 [T/C]
+
+**Origem:** relatório `02_validacao_chaves.csv` marcou `FALHA` para uma repetição de `(FII, CDATA)` em cotações.
+
+**Registro envolvido:**
+- FII: `RBVA11`; data de negociação `2026-06-05`;
+- Linhas 328561 e 328562 do CSV (incluindo cabeçalho na numeração reportada);
+- Preço de abertura `9.35`, máximo `9.35`, mínimo `9.26`, médio `9.29`, último `9.31`;
+- Quantidade `229543`; volume financeiro `2133994.42`;
+- Comparação integral dos campos: **idênticos (`True`)**;
+- Dentro da janela analítica: **sim**.
+
+**Risco:** caso ambos os registros fossem somados na agregação diária→semanal, quantidade e volume desse pregão seriam duplicados e a contagem de pregões seria inflada. Não se trata de evidência de dois negócios separados.
+
+**Resolução preparada [C], ainda não validada na execução completa [P]:** ajustar o script 03 para remover somente repetições inteiramente idênticas, antes da agregação; preservar CSV e JSON originais; registrar ocorrências no relatório `03_cotacoes_duplicatas_identicas.csv`; abortar se mesma chave trouxer valores divergentes. O código atualizado foi entregue em `Doutorado_Gilberto_ajuste_RBVA11_23_10_2026.zip`.
+
+**Regra de integridade:** a falha original do script 02 permanecerá corretamente documentada, enquanto a ação corretiva e a trilha de auditoria deverão aparecer no 03. O incidente somente será **encerrado após a execução e verificação do script 03**.
+
+### 3.5. Reconciliação de proventos — estágio CVM do script 02c [T]
+
+Comando:
+
+```powershell
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio cvm
+```
+
+**Resultado informado:** 11/11 arquivos anuais da CVM processados (2016–2026), 1.504 ISINs mapeados, 494 dos 514 fundos com CNPJ resolvido (~96,1%). Os outros 20 permanecem sem correspondência nessa busca; isto não é justificativa automática para exclusão da amostra.
+
+**Objetivo:** associar ISIN a CNPJ. A CVM atua como tabela de identidade, não como prova conclusiva de um evento de provento específico.
+
+### 3.6. Reconciliação de proventos — estágio B3 do script 02c [T]
+
+Comando:
+
+```powershell
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio b3
+```
+
+**Progresso informado:** `[514/514] ZIFI11` — fim da passagem pelos 514 códigos, não garantia de payload válido para todos.
+
+**Auditoria local do cache:** 514 arquivos `02a_b3_supplement.json`; 511 respostas não vazias; 3 `null` (`HSRE11`, `NAVT11`, `SHOP11`). Os três JSONs originais `null` foram preservados sob nome de backup e a consulta foi repetida somente para eles, mediante reutilização dos outros 511 caches; a segunda resposta continuou `null` para os três.
+
+**Interpretação:** cobertura de arquivos em disco = 514/514; cobertura de respostas não nulas = 511/514. Uma resposta não vazia **não prova** presença de informação suficiente para todos os ISINs ou eventos. Sem evidência adicional, não atribuir `null` à ausência de proventos nem excluir FIIs automaticamente.
+
+**Estado da etapa B3:** encerrada com ressalva documentada. Persistência da resposta nula deverá ser considerada nas estatísticas da reconciliação final.
+
+### 3.7. Próxima etapa ainda não executada: metadados FNET [P]
+
+Próximo comando, dentro da raiz do projeto:
+
+```powershell
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio fnet
+```
+
+O código relê a tabela CVM em cache e busca metadados no FNET para os fundos com CNPJ resolvido. Depois, na sequência e mediante auditoria dos resultados:
+
+```powershell
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio docs
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio recon
+```
+
+**Não executar 03 prematuramente:** ele depende de `data/interim/02c_proventos_reconciliados.csv` e `outputs/reports/02c_exclusoes_proventos.csv`, além dos arquivos brutos e metadados CVM. A política de adjudicação de ISIN, cotas principais, recibos de subscrição e eventos ambíguos deve seguir a configuração científica herdada.
+
+---
+
+## 4. Situação atual do pipeline (23/10/2026)
+
+| Etapa | Status | Comprovação / bloqueio |
+| --- | --- | --- |
+| Preparação do repositório e versões | Realizada [H] | ZIPs fornecidos; conferir versão local ativa |
+| 01 — Piloto da OkaneBox | Concluído [T] | 3 fundos, endpoints e listas aninhadas |
+| 01 — Coleta completa | Concluído [M] | 514 FIIs, manifesto e inventário |
+| 02 — Achatamento/validação | Executado com ressalva [M] | 1.144.549 linhas; 1 falha de chave |
+| INC-001 RBVA11 | Diagnóstico fechado; correção preparada [T/C] | Confirmar resolução na execução real do 03 |
+| 02c — CVM | Executado [T] | 1.504 ISINs, 494 CNPJs resolvidos |
+| 02c — B3 | Executado com ressalva [T] | 511 respostas não nulas, 3 `null` persistentes |
+| 02c — FNET metadados | Pendente [P] | Próximo comando `--estagio fnet` |
+| 02c — FNET documentos | Pendente [P] | `--estagio docs` |
+| 02c — Reconciliação final | Pendente [P] | `--estagio recon` e auditoria |
+| 03 — Painel semanal | Pendente [P] | Aguardar reconciliação e conferir deduplicação |
+| 04–10 — Auditoria, features, targets, splits | Pendentes [P] | Dependem do painel válido |
+| 11–23 — Núcleo preditivo herdado nesta base | Pendente [P] | Não inventar métricas ou previsões |
+| 24–27 — Sentimento/texto | Planejado/implementação parcial [H/P] | Exige corpus histórico, disponibilidade temporal e validação |
+| 28–30 — Modelagem temporal/seleção/reajuste | Integrações de código realizadas [H/C] | Execução empírica e insumos de validação ainda pendentes |
+| 31–42 — Carteiras, risco, inferência, apresentação | Parcialmente implementado [H/P] | Sem resultados reais da atual coleta |
+
+---
+
+## 5. Cuidados de integridade e decisões científicas
+
+1. **Proveniência dos dados:** preservar JSONs brutos; registrar data exata de coleta, universo de tickers, hashes e fonte; não sobrescrever versões sem backup.
+2. **Não confundir endpoint com bloco:** três respostas da API produzem cinco CSVs; ativos e imóveis são listas aninhadas aos demonstrativos.
+3. **Sem vazamento temporal:** usar somente informações públicas e disponíveis à semana de previsão; exigir políticas explícitas para data de referência versus data de divulgação.
+4. **Retorno total e proventos:** separar cotas de recibos de subscrição; eventos ambíguos não devem ser somados por conveniência. Registrar a resolução ou a contaminação do target.
+5. **Universo operacional:** não retirar fundos simplesmente por ausência de um bloco no 01 ou 02; a exclusão deve ser atribuída à regra específica e ao estágio apropriado.
+6. **Duplicações:** só deduplicar automaticamente observações idênticas sob a mesma chave; chave igual com conteúdo divergente exige investigação/bloqueio, não `keep=first` arbitrário.
+7. **Configuração científica:** não modificar `config/config.yaml` do núcleo congelado de modo silencioso; qualquer sensibilidade ou extensão da amostra deve ser tratada como experimento distinto e documentado.
+8. **Comparações entre artigos:** usar mesma amostra, mesmas regras e mesma métrica para comparações diretas; documentar diferença de vintage dos dados e distinguir reprodução metodológica de reprodução numérica.
+9. **Variáveis textuais:** notícias/relatórios devem ter controle de disponibilidade e defasagens; ausência de texto não equivale a sentimento neutro.
+10. **TEST isolado:** nunca usar conjunto de teste para ajustar modelos, selecionar variáveis ou escolher estratégias. Registrar antecipadamente critérios de avaliação econômica e custos.
+11. **Credenciais:** não salvar, enviar ou publicar `config/credenciais.json`, endereços de e-mail de autenticação, tokens ou cookies; jamais incluí-los em arquivos para a banca.
+
+---
+
+## 6. Fontes e artefatos para rastreabilidade
+
+### 6.1. Arquivos enviados e examinados nesta conversa
+
+| Arquivo | Função probatória |
+| --- | --- |
+| `01_inventario_coleta__parcial.csv` | Piloto de três FIIs |
+| `01_inventario_coleta.csv` | Auditoria de coleta de 514 FIIs |
+| `01_coletar_dados_okanebox__20261023T181628Z.json` | Configuração, horário UTC e contagens do script 01 |
+| `02_achatar_validar_dados_brutos__20261023T205646Z.json` | Configuração, contagens, hashes e validação do 02 |
+| `02_validacao_blocos.csv` | Cobertura e tipos de 85 variáveis |
+| `02_validacao_chaves.csv` | 24 checagens, incluindo a violação da chave de cotações |
+| `02_duplicatas_versao.csv` | Controle de múltiplas versões dos blocos aninhados |
+| `02_exclusoes_fundos.csv` | Situações documentadas dos 514 fundos no 02 |
+
+### 6.2. Evidências somente no terminal (a complementar)
+
+- Relação dos três FIIs e ativos/imóveis aninhados do piloto;
+- Diagnóstico da duplicata `RBVA11`, 05/06/2026, linhas idênticas;
+- Estágio CVM, 1.504 ISINs e 494 CNPJs identificados;
+- Estágio B3, 511 caches não nulos e 3 `null` persistentes.
+
+Para elevar a qualidade da prova, preservar quando possível os caches e relatórios pertinentes e gerar checksums. Uma informação relatada no terminal é útil, mas não deve ser citada na tese como análise independente quando não tiver suporte em artefato reprodutível.
+
+---
+
+## 7. Texto-base provisório para a seção de Metodologia (a adaptar)
+
+> A construção da base empírica partiu de um universo de 514 códigos de fundos de investimento imobiliário constantes de uma listagem de referência da B3 de 18 de fevereiro de 2026. Em 23 de outubro de 2026, executou-se uma coleta automatizada por meio da API OkaneBox, utilizando consultas a históricos de cotação, demonstrativos financeiros e proventos. Foram obtidos 439.425 registros de cotação, 35.447 demonstrativos e 13.873 eventos de proventos, preservando-se as respostas originais em arquivos JSON organizados por fundo e tipo de informação. Na transformação posterior, as estruturas aninhadas de demonstrativos foram desdobradas em registros de ativos da carteira e imóveis, resultando em cinco blocos tabulares e 1.144.549 linhas ao todo. Foram conduzidas auditorias de chaves, formatos, preenchimento e cobertura dos registros. A identificação dos proventos correspondentes às cotas principais foi submetida a um processo específico de reconciliação com dados da CVM, B3 e FNET, ainda em andamento na versão atual deste diário. O intervalo principal de análise, conforme a configuração herdada, compreende de 4 de janeiro de 2010 a 10 de agosto de 2026; os filtros e a avaliação preditiva sobre essa nova extração ainda não foram concluídos.
+
+**Aviso de uso:** este parágrafo descreve a coleta e transformação **efetivamente executadas**; não contém inferência sobre acurácia, ganho econômico, resultados de modelos ou etapas que ainda não ocorreram. Atualizar ao fim da reconciliação e do painel.
+
+---
+
+## 8. Questões para antecipar na defesa
+
+**Por que coletar novamente se o mestrado já tinha dados?**  
+Para validar a execução independente do pipeline no ambiente local, documentar a versão da API e assegurar reprodutibilidade metodológica. Diferenças numéricas podem ocorrer por novas datas e revisões das fontes e devem ser auditadas.
+
+**Por que três JSONs e cinco blocos?**  
+Porque o endpoint de demonstrativos devolve também listas de ativos da carteira e de imóveis, posteriormente expandidas em tabelas distintas.
+
+**Por que não excluir os fundos sem dados ou sem preços já na coleta?**  
+A disponibilidade de um endpoint não é o mesmo que elegibilidade. A exclusão segue regras de suporte e liquidez no estágio apropriado e deve manter rastreabilidade.
+
+**Por que usar B3, CVM e FNET se os proventos já estão na OkaneBox?**  
+Para atribuir cada evento ao instrumento correto (cota versus recibo), evitando dupla contabilização ou distorção do retorno total e suas features relacionadas.
+
+**Por que deduplicar a cotação de RBVA11?**  
+Porque a mesma chave tinha duas linhas absolutamente idênticas. Mantê-las distorceria métricas agregadas; eliminar a repetição, com relatório e preservação do original, corrige problema da fonte sem decidir arbitrariamente entre informações divergentes.
+
+**Por que não avançar até outubro de 2026 no teste principal?**  
+A configuração herdada está congelada até agosto de 2026 e usa janelas walk-forward completas com embargo por horizonte. Um período adicional demanda protocolo de validação separado, maturação dos alvos e teste fora da amostra sem reutilizar TEST para decisões.
+
+**O doutorado será apenas uma repetição do mestrado?**  
+Não. O núcleo é usado como ponto de partida e base de comparação; a contribuição é testar informação textual, estabilidade/seleção metaexplicável, modelos adicionais e utilidade econômica de decisões de portfólio sob fricções reais.
+
+---
+
+## 9. Protocolo para próximas atualizações deste diário
+
+Após **cada script/estágio**, acrescentar um registro sem apagar o anterior:
+
+```text
+DATA/HORA (com fuso):
+SCRIPT, VERSÃO DO CÓDIGO / COMMIT (se disponível):
+COMANDO EXATO:
+AMBIENTE (Python, bibliotecas relevantes, SO):
+ENTRADAS E VERSÕES (arquivos + SHA-256):
+CONFIGURAÇÃO CIENTÍFICA (arquivo + SHA-256):
+SAÍDAS (caminhos + SHA-256):
+RESUMO DO TERMINAL:
+RESULTADOS NUMÉRICOS E CONTAGENS:
+VALIDAÇÕES APROVADAS/FALHAS:
+INCIDENTE E CORREÇÃO (se aplicável):
+STATUS: concluído / concluído com ressalva / bloqueado / pendente
+PRÓXIMO PASSO:
+EVIDÊNCIA ANEXA:
+```
+
+**Regra de versionamento:** manter `DIARIO_TECNICO_DOUTORADO_GILBERTO.md` como arquivo mestre no computador, preferencialmente em `documentacao/`; fazer cópias por data ou commits Git para histórico. A cada nova rodada, enviar o arquivo mestre atualizado ou continuar nesta conversa com o manifesto/terminal para gerar **nova versão integral**. O assistente não modifica automaticamente o arquivo no Windows entre conversas nem monitora execuções em segundo plano.
+
+**Próximo item a adicionar:** resultado de `python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio fnet`.
+
+
+---
+
+## 10. Fechamento da jornada de 23/10/2026 e retomada do trabalho
+
+**Registro:** fechamento do trabalho de 23/10/2026 (America/Sao_Paulo). [T/P]  
+**Próxima sessão prevista:** 24/10/2026 (ou na próxima data em que o pesquisador retomar). [P]  
+**Status na pausa:** etapas 01 e 02 executadas; 02c/CVM e 02c/B3 executados; **02c/FNET, documentos, reconciliação e 03 ainda não executados** nesta rodada.  
+**Não há execução automática agendada.**
+
+### 10.1. Último resultado confirmado antes da pausa
+
+- [T] Etapa B3 concluída para 514 tickers, com 511 respostas JSON não vazias e 3 `null` (`HSRE11`, `NAVT11`, `SHOP11`).
+- [T] Uma segunda tentativa específica para os três tickers continuou retornando `null`; os arquivos originais da primeira tentativa foram preservados com extensão `.null_backup`, conforme procedimento informado ao pesquisador. A preservação deverá ser confirmada diretamente na pasta local ao retomar.
+- [T] CVM mapeou 1.504 ISINs e identificou CNPJ para 494/514 fundos; 20 fundos sem correspondência devem permanecer sinalizados, não excluídos automaticamente.
+- [M/T] A saída do script 02 contém 1.144.549 registros em cinco blocos e uma duplicação integral da cotação de `RBVA11` em 05/06/2026. [C] O código atualizado do script 03 deve remover somente repetições idênticas e registrar auditoria; **esse comportamento ainda não foi comprovado em execução real**.
+
+### 10.2. Primeiro comando a executar na retomada — etapa FNET
+
+1. Abrir `C:\Projeto\Doutorado_Gilberto` no VS Code e confirmar que o terminal está na raiz do projeto. Não recriar nem sobrescrever `data/raw`.
+2. Executar **somente** o estágio de busca de metadados do FNET:
+
+```powershell
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio fnet
+```
+
+3. Registrar integralmente o terminal e conferir, após concluir, os arquivos de cache:
+
+```powershell
+(Get-ChildItem 'data/raw/fnet' -Recurse -Filter '02a_fnet_metadados.json' -File | Measure-Object).Count
+```
+
+O número de arquivos **não equivale** ao número de consultas bem-sucedidas: conferir também `null`, listas vazias, `recordsTotal` e quantidade de documentos retornados. O estágio FNET depende do vínculo ISIN→CNPJ obtido na CVM; não precisa de dados B3 válidos para 100% dos fundos.
+
+4. **Interromper antes de `--estagio docs`** para avaliar o retorno, especialmente cobertura por fundo, erros e cache; compartilhar terminal e, se necessário, os relatórios/arquivos de amostra sem credenciais.
+
+### 10.3. Sequência prevista depois de validar o FNET — ainda não realizada
+
+```powershell
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio docs
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio recon
+```
+
+**Executar cada comando somente depois da auditoria do estágio anterior.** Ao finalizar a reconciliação, avaliar `02c_proventos_reconciliados.csv`, `02c_exclusoes_proventos.csv`, classificações VALIDADO/AMBIGUO/NAO_RESOLVIDO, impactos em retorno total e restrições do protocolo herdado. Apenas após esses controles executar `03_construir_painel_semanal_amplo.py` com a versão que registra o tratamento auditável das cotações duplicadas.
+
+### 10.4. Materiais necessários para a próxima atualização
+
+- Este arquivo mestre em formato Markdown, para conservar as versões e seções anteriores.
+- Transcrição do terminal após `--estagio fnet`.
+- Eventuais logs, relatórios e manifestos gerados na nova execução.
+- Relato de correções de código ou configurações executadas no computador, com versão/arquivo afetado.
+
+**Regra de continuidade:** a próxima atualização deve **acrescentar** um registro cronológico e atualizar o quadro de status, sem substituir retroativamente evidências ou marcar etapas planejadas como executadas. Manter o núcleo de Glaciano (00–23) cientificamente congelado, documentando eventuais correções técnicas e suas justificativas.
+
+---
+
+## 11. Fechamento cumulativo da jornada de 24/10/2026: escopo, fontes e status de evidência
+
+**Data da jornada:** sábado, **24/10/2026**, fuso `America/Sao_Paulo`. **Data de execução indicada pelo próprio script 06:** `2026-10-24` [T]. Não foram inferidos horários locais de cada estágio a partir de nomes UTC dos manifestos.
+
+**Escopo efetivamente percorrido [T]:** continuação do estágio FNET do 02c, extração e auditoria de documentos, reconciliação, construção do painel semanal (03), auditoria (04), universo operacional (05) e bloco macrofinanceiro (06). O script 07 foi **apenas proposto** como próxima ação; não há resultado de sua execução nesta sessão.
+
+**Critérios de classificação das evidências a partir daqui:**
+
+- **[A] Artefato efetivamente inspecionado aqui:** arquivo anexo ou pacote de código presente no ambiente da conversa, cujo conteúdo pôde ser lido. Inclui o diário de 23/10 e o pacote `PATCH_Doutorado_Gilberto_03_WFRI_2026-10-24.zip`. O pacote **não** equivale à leitura dos Parquet/CSV gravados no Windows.
+- **[T] Terminal informado pelo pesquisador:** execução real relatada e saída numérica transcrita na conversa; alta utilidade operacional, mas sem inspeção independente do conteúdo dos arquivos de saída.
+- **[C] Código/configuração consultado:** instrução implementada e/ou valor configurado; não converter implementação em resultado empírico automaticamente. Quando inspecionado em pacote do projeto, seu conteúdo representa aquela versão do arquivo, podendo requerer conferência do arquivo ativo no Windows.
+- **[I] Derivação explícita:** diferenças, porcentagens ou interpretação aritmética calculadas sobre números [T]. Não são novas medições.
+- **[P] Proposto/pendente:** comando orientado, validação ou experimento ainda não demonstrado com saída própria.
+- **[H]/[M] Histórico/manifestos anteriores:** mantêm as definições da versão 1.1. Os manifestos de 01–02 previamente disponibilizados não devem ser usados para alegar que um manifesto posterior foi inspecionado.
+
+**Ambiente de execução informado [T]:** VS Code/PowerShell em Windows; raiz operacional `C:\Projeto\Doutorado_Gilberto`; traceback do 03 indicou Python 3.10 instalado pelo Windows/PythonSoftwareFoundation. A versão efetiva de `pandas`, `pyarrow`, `numpy` e o hash do `config.yaml` da execução de 24/10 ainda devem ser extraídos dos manifestos locais. Não divulgar credenciais nem nomes de contas do ambiente.
+
+### 11.1. Comandos da jornada: observado versus apenas sugerido
+
+| Ação/comando | Situação verificável | Ressalva de evidência |
+| --- | --- | --- |
+| `python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio fnet` | Metadados FNET obtidos e auditados [T] | Linha literal do comando veio da orientação; o usuário apresentou as auditorias, não o eco da invocação. |
+| `python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio docs --limite 1 --workers 2` | Piloto de 9 documentos evidenciado pelos arquivos/auditoria relatados [T] | Parâmetros exatos do processo não foram reproduzidos pelo terminal anexado. |
+| `python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio docs --limite 5 --workers 2` | Piloto ampliado de 372 documentos [T] | Comando orientado e coerente com o resultado; invocação textual não comprovada diretamente. |
+| `python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio docs --workers 4` | Coleta completa de 27.809 documentos [T] | Etapa comprovada por contagem; número de workers efetivo não foi demonstrado em log de invocação. |
+| Auditorias Python de metadados, extração, campos ausentes e três exceções documentais | Resultados transcritos pelo pesquisador [T] | Scripts de diagnóstico foram fornecidos na conversa; não há manifestos próprios. |
+| `python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio recon` | Reconciliação fechada, com saída final do terminal [T] | Nome do manifesto da reconciliação não foi enviado na transcrição. |
+| `python scripts/03_construir_painel_semanal_amplo.py` | Houve tentativas com falha e execução final bem-sucedida [T] | Saídas das tentativas são conhecidas; linha de invocação completa não foi exibida no prompt do terminal. |
+| `python -m pip install pyarrow` | Comando **recomendado** [P]; execução direta não comprovada | A gravação final Parquet confirma ambiente funcional, mas não determina como/qual versão foi instalada. |
+| `python scripts/04_auditar_painel_amplo.py` | Auditoria finalizada [T] | Quatro relatórios e manifesto nomeados no terminal. |
+| `python scripts/05_construir_painel_mercado_minimo.py` | Universo operacional finalizado [T] | Dois cenários avaliados. |
+| `python scripts/06_integrar_macro_financeiro.py` | Integração macro finalizada [T] | Houve consultas externas e registro de cache; detalhes de requisições/retries só nos arquivos locais. |
+| `python scripts/07_gerar_features_temporais.py` | **NÃO EXECUTADO** [P] | Primeiro comando da próxima sessão. |
+
+**Precisão:** os comandos mostrados são a forma proposta na conversa para a execução. Onde a transcrição traz somente o resultado e não a linha do PowerShell, a execução do *estágio* é comprovada por [T], mas não se pode inferir flags opcionais não exibidas.
+
+---
+
+## 12. Continuação do 02c: FNET, documentos e análise das exceções — 24/10/2026
+
+### 12.1. FNET: indexação de metadados [T]
+
+**Objetivo:** recuperar, por identidade CVM/ISIN→CNPJ, os IDs de informes de pagamento de proventos presentes no FNET, preservando metadados e a trilha de origem. **Entradas:** cadastro bruto dos FIIs, resultados do CVM (1.504 ISINs, 494/514 CNPJs resolvidos), caches B3 e o endpoint de busca do FNET; a B3 não substitui identidade documental.
+
+**Resultados da auditoria informada:**
+
+| Medida | Contagem |
+| --- | ---: |
+| Fundos com CNPJ identificado na fase CVM | 494 |
+| Fundos com informes FNET nos metadados | 440 |
+| Fundos sem informes encontrados no FNET entre os 494 identificados | 54 |
+| Referências de documentos (fundo, ID) | 27.809 |
+| IDs globalmente distintos | 27.545 |
+| Divergências `recordsTotal` versus linhas por fundo | 0 |
+| IDs duplicados **dentro** de um mesmo fundo | 0 |
+| Metadados sem ID de documento | 0 |
+
+**Nota de interpretação:** os 264 registros adicionais em relação aos IDs distintos (`27.809 − 27.545`) refletem repetição de IDs **entre fundos**, conforme auditoria, e não registros duplicados dentro de um fundo. Metadado existente não comprova, por si, que o documento contenha campos extraíveis nem que um provento pertença à cota principal.
+
+**Arquivo de cache esperado [C/T]:** `data/raw/fnet/<FII>/02a_fnet_metadados.json`. O conteúdo integral dos 440 arquivos não foi anexado nesta sessão.
+
+### 12.2. FNET: pilotos de extração de documentos [T]
+
+**Objetivo:** validar o parser e a preservação de HTML/JSON antes da extração em escala. A opção `--limite` seleciona fundos conforme prioridade da rotina (fundos com conflitos de proventos), não número de documentos; logo, `--limite 1` não significa baixar um documento.
+
+**Piloto inicial [T]:** 9 documentos processados; 9 com extração positiva; 11 registros de proventos extraídos. **Piloto ampliado [T]:** 5 fundos, 372 documentos, 372 com `ok`, 457 registros extraídos, campos essenciais ausentes `{}`.
+
+| Fundo do piloto ampliado | Documentos |
+| --- | ---: |
+| ADSH11 | 9 |
+| AFHI11 | 74 |
+| ALZC11 | 108 |
+| ALZR11 | 118 |
+| APTO11 | 63 |
+| **Total** | **372** |
+
+**Campos exigidos pela auditoria:** `isin`, `data_base`, `valor`. A verificação `ok` e número de registros devem ser observados em conjunto: `{}` de campos ausentes, isoladamente, não comprovaria sucesso nos documentos sem registros.
+
+### 12.3. FNET: extração em escala [T/I]
+
+| Métrica informada | Resultado |
+| --- | ---: |
+| Documentos esperados pelos metadados | 27.809 |
+| Arquivos JSON de documento encontrados | 27.809 |
+| Documentos com `ok` e registros positivos | 27.807 |
+| Documentos sem extração positiva | 2 |
+| Registros de proventos extraídos | 30.308 |
+| Campos essenciais ausentes entre os registros extraídos | `data_base`: 1; `isin`: 0; `valor`: 0 |
+| Proporção de documentos com extração positiva [I] | 99,993% |
+
+**Entradas/saídas [C/T]:** metadados `02a_fnet_metadados.json` e HTML dos informes FNET; saída em `data/raw/fnet/<FII>/docs/02a_fnet_doc_<id>.json`, com HTML original armazenado para auditoria. **Cuidado:** o cache considera um JSON existente como já processado mesmo se `ok: false`; eventual reprocessamento de exceções exigiria preservação do estado original e procedimento direcionado. Nenhum arquivo bruto deve ser alterado silenciosamente.
+
+### 12.4. Três pendências documentais localizadas, não imputadas [T]
+
+| Fundo | Documento | Evidência observada | Tratamento confirmado |
+| --- | --- | --- | --- |
+| FINF11 | `105349` | JSON `ok: false`, `n: 0`; HTML presente (6.389 bytes), contém expressão `Data-base`, não contém expressão literal `Código ISIN`. | Preservado, sem correspondente extraído. Causa exata do parser não demonstrada. |
+| XPML11 | `353348` | JSON `ok: false`, `n: 0`; HTML presente (4.287 bytes); as duas expressões literais procuradas não foram encontradas. | Preservado, sem correspondente extraído. Pode haver variação de formato; não há comprovação de documento sem provento. |
+| FYTO11 | `7067` | Registro com `isin=BRNCHBCTF000`, `ticker=NCHB11B`, `valor=3,0744746341`, `pagamento=07/12/2016`, `periodo=NOVEMBRO/2016`, `data_base=''`. | Não substituir `data_base` por data de pagamento; registro sem essa chave não entra no casamento (data-base, valor) pela rotina atual. |
+
+**Alerta adicional [T]:** código documental `NCHB11B` difere de `FYTO11`, que foi o diretório usado para o informe. Essa discrepância é compatível com hipóteses de identificação histórica/renomeação, porém **nenhuma delas foi documentalmente confirmada**. Não atribuir mudança de ticker sem prova oficial.
+
+**Invariante científica:** a data de pagamento (07/12/2016) não equivale à data-com/base; a competência novembro/2016 não fornece o dia exato. Imputá-lo produz falsa reconciliação e pode contaminar `retorno_total`. Documento ausente no índice FNET não prova que o evento econômico inexista; outra fonte pode suprir evidência.
+
+**Status:** coleta documental concluída com **duas não extrações e uma data-base ausente**. As três ocorrências foram examinadas e aceitas como ressalvas rastreáveis para avançar à reconciliação; não há evidência de correção manual nem de imputação.
+
+---
+
+## 13. Script 02c: reconciliação final dos proventos — 24/10/2026 [T/C]
+
+**Objetivo:** vincular os 13.873 eventos de proventos da OkaneBox a ISINs e distinguir cotas principais, recibos de subscrição, instrumentos não elegíveis e eventos não resolvidos. **Entradas:** respostas originais OkaneBox, identidade ISIN/CNPJ da CVM, suplementos B3 e documentos FNET; aplicação das regras de adjudicação já congeladas. **Comando orientado/compatível com a execução:**
+
+```powershell
+python scripts/02c_reconciliar_proventos_b3_cvm.py --estagio recon
+```
+
+**Terminal [T]:** 514 fundos; processamento CVM 11/11, 1.504 ISINs e 494 fundos com CNPJ; reconciliação encerrada pelo código com a mensagem `02c FECHADO` e `Nada foi imputado`.
+
+| Status final informado | Eventos |
+| --- | ---: |
+| `VALIDADO` | 13.417 |
+| `VALIDADO_ENTIDADE` | 3 |
+| `VALIDADO_IDENTIDADE_NAO_ELEGIVEL` | 8 |
+| `NAO_ELEGIVEL_INSTRUMENTO` | 135 |
+| `NAO_RESOLVIDO` | 309 |
+| `AMBIGUO` | 1 |
+| **Total reconciliado** | **13.873** |
+
+**Outros resultados [T/I]:** `em_grupo_ambiguo=1.196`; `usar_no_painel=1` em **12.897** eventos (aprox. **93,0%** do total); `usar_no_painel=0` em **976** eventos [I]; **7 alertas não bloqueantes**. **Um** evento permaneceu `AMBIGUO` após a regra de adjudicação, não 1.196. A origem “em grupo ambíguo” descreve a existência anterior de competição entre registros de um mesmo contexto; não é o resultado final da adjudicação.
+
+**Políticas aplicadas [T/C]:**
+
+- `proventos.regra_adjudicacao = identidade_instrumento_v1` — usa critérios documentais e não inventa um ISIN quando restam candidatos indistinguíveis.
+- `proventos.regra_nao_resolvido = preservar_nao_imputar_propagar_contaminacao_v1` — conserva informação de incerteza em vez de apagar o evento como se fosse zero economicamente conhecido.
+- `usar_no_painel=1` é indicador de elegibilidade econômica do provento, **não** simples sinônimo de status `VALIDADO`; há eventos validados de instrumentos distintos da cota principal.
+
+**Saídas identificadas [T/C]:** `data/interim/02c_proventos_reconciliados.csv`; `outputs/reports/02c_exclusoes_proventos.csv`; `outputs/reports/02c_alertas_auditoria.csv`; manifesto sob `logs/manifests/02c_reconciliar_proventos_b3_cvm__<run_id>.json`. **Nome do manifesto efetivo do 02c não foi fornecido no terminal**; sua presença/hash precisa ser conferida no repositório local. **Os sete alertas** foram contados, mas a lista e avaliação individual de suas causas ainda não foram anexadas.
+
+**Conclusão para a tese:** evitar a soma automática de proventos de recibos e cotas reduz risco de inflação artificial da componente de rendimentos. **Não demonstrou**, por si só, desempenho preditivo superior, redução numérica do erro ou efeito sobre portfólio; esses resultados dependem dos scripts posteriores.
+
+---
+
+## 14. Script 03: incidentes, correção da fronteira W-FRI e painel final — 24/10/2026
+
+### 14.1. Primeira tentativa: nove proventos sem chave semanal [T]
+
+**Objetivo:** agregar cinco blocos e os proventos reconciliados em `(FII, week)` com frequência `W-FRI`, construir flags de negociação/stale, trilha de disponibilidade documental e livro de exclusões.
+
+**Falha inicialmente exibida:** após `[5] Proventos reconciliados`, `9 evento(s) de provento sem (FII, week) correspondente no painel`. A versão anterior recortava até `2026-08-10`, mas a grade de **866 sextas-feiras** terminava em `2026-08-07`: a segunda-feira `2026-08-10` pertence a `week=2026-08-14`, não gerada pelo painel. **Não era erro da reconciliação 02c.**
+
+**Diagnóstico dirigido em arquivos locais, somente leitura [T]:**
+
+| Bloco | Registros em 08–10/08/2026 |
+| --- | ---: |
+| Cotações | 282 (282 fundos) |
+| Proventos reconciliados | 9 (8 fundos; 8 elegíveis e 1 não elegível) |
+| Demonstrativos | 0 |
+| Ativos | 0 |
+| Imóveis | 0 |
+| **Total** | **291** |
+
+**Nove eventos em `2026-08-10`, com `week=2026-08-14` [T]:** `ARTE11` (0,11; elegível), `BLCA11` (4,50; elegível), `CCME11` (0,086; elegível), `CLIN11` (1,00; elegível), `FPAB11` (1,80; elegível), `MAGM11` (0,12; elegível **e** 0,04; não elegível), `PCIP11` (1,00; elegível) e `PSEC11` (0,60; elegível). São nove linhas distribuídas por oito fundos; a linha não elegível não deve ser somada ao retorno total.
+
+**Alternativas consideradas:** (a) acrescentar `2026-08-14` ao painel, rejeitada para este experimento porque não havia fechamento semanal completo até essa data; (b) imputar datas/redistribuir proventos a `2026-08-07`, rejeitada por deslocar eventos economicamente; (c) recortar para a última sexta-feira observável e **auditar** todos os itens do trecho final, **adotada**. A decisão preserva a configuração histórica até 10/08 sem alterar o protocolo W-FRI.
+
+### 14.2. Patch técnico auditável do script 03 [A/C/T]
+
+**Artefatos examinados aqui:** `PATCH_Doutorado_Gilberto_03_WFRI_2026-10-24.zip` (contém o script 03, duas suítes de testes, diff e README) e `03_construir_painel_semanal_amplo.py`. Hash SHA-256 do ZIP do patch: `c23630f3e4ab987b5c5ce5db86350a45476dea5a34996502d5173f292052e262` [A]. O script do pacote é uma correção operacional sobre o núcleo de Glaciano — **não se deve afirmar identidade binária integral com o script do mestrado após o patch**; conserva-se a metodologia, com divergência de engenharia explicitamente documentada.
+
+**Mudanças confirmadas no diff/README [A/C]:**
+
+1. `config/config.yaml` mantém `periodo.fim=2026-08-10` e frequência `W-FRI`.
+2. `fim_efetivo=2026-08-07` calculado como última sexta-feira da grade, aplicado uniformemente ao recorte dos blocos e proventos.
+3. Criada auditoria evento a evento `outputs/reports/03_semana_final_incompleta.csv` para dados posteriores ao último fechamento e anteriores/iguais ao fim configurado.
+4. Preservadas as causas no `03_exclusoes_observacoes.csv` e campos adicionais no manifesto (`periodo_fim_configurado`, `criterio_fim`, contagens da semana parcial).
+5. Mantida a deduplicação **estritamente integral** de cotações na agregação do 03, com arquivo `03_cotacoes_duplicatas_identicas.csv`; original do 02 permanece inalterado.
+
+**Teste sintético, não teste com base de FIIs:** o README do pacote relata **23 testes aprovados**, mas o log original dessa contagem não foi anexado. Neste ambiente, ao combinar as duas suítes contidas no ZIP com os módulos `glaciano` do pacote histórico, **7 testes sintéticos passaram em 24/10** [A], sem replicar as 23 verificações alegadas. Essa checagem local **não substitui** a execução com os dados reais, a qual foi relatada separadamente pelo pesquisador.
+
+**INC-001 RBVA11 — encerramento na execução do 03 [T]:** uma duplicata integral de cotação foi removida **somente na agregação** e reportada como uma linha em `03_cotacoes_duplicatas_identicas.csv`; integridade dos JSON/CSV de origem preservada segundo a implementação. Confirmação do conteúdo da única linha e hash do CSV de auditoria continua desejável.
+
+**INC-002 fronteira W-FRI — encerramento operacional [T/A]:** a nova execução registrou exatamente **291 registros da semana final incompleta** e não perdeu proventos no merge, após recorte efetivo em `2026-08-07`. Os arquivos locais correspondentes foram informados como gravados; confirmar os hashes e as colunas do manifesto para evidência de grau [M].
+
+### 14.3. Segunda tentativa: falta de mecanismo de gravação Parquet [T]
+
+O script avançou até `[6] Linhagem e gravação`, mas gerou `ImportError: Unable to find a usable engine; tried using 'pyarrow', 'fastparquet'`. **Diagnóstico:** dependência de infraestrutura ausente no interpretador utilizado; o traceback não indicou violação das regras científicas, dos ISINs ou das chaves. Foi sugerido `python -m pip install pyarrow`, mas a execução exata da instalação e a versão instalada **não foram copiadas para a conversa**. O êxito posterior ao salvar os Parquet comprova apenas que o ambiente passou a oferecer mecanismo funcional.
+
+### 14.4. Terceira execução: construção e gravação integral do painel [T]
+
+**Comando operacional orientado:**
+
+```powershell
+python scripts/03_construir_painel_semanal_amplo.py
+```
+
+**Janela e estrutura:** `2010-01-04` a `2026-08-10` no `config`; fechamento semanal efetivo até **`2026-08-07`**; **866** semanas `W-FRI`. Entrada do painel: cotações, proventos 02c, demonstrativos, ativos, imóveis, disponibilidade documental CVM e configuração congelada.
+
+| Indicador final do script 03 [T] | Resultado |
+| --- | ---: |
+| Cotações no recorte completo | 425.250 |
+| Demonstrativos | 34.962 |
+| Ativos | 485.098 |
+| Imóveis | 159.369 |
+| Proventos na grade semanal | 13.079 |
+| Proventos com `usar_no_painel=1` na janela | 12.136 |
+| Fundos na espinha semanal | 503 |
+| Com histórico de cotação | 422 |
+| Sem histórico de cotação | 81 |
+| Observações `(FII, week)` | 162.017 |
+| Semanas na grade | 866 |
+| Colunas do painel | 104 |
+| Semanas com negociação | 97.352 (60,1%) |
+| Semanas com preço `stale` | 2.675 |
+| Competências documentais `(FII, DTREF)` | 34.962 |
+| Com entrega documental identificada | 33.906 (96,98%) |
+| `COMPETENCIA_SEM_INFORME_ESTRUTURADO` | 883 |
+| `SEM_IDENTIDADE_CVM` | 173 |
+| Competências reapresentadas | 9 |
+| Semanas preenchidas D/A/I, respectivamente | 116.301 / 102.291 / 72.119 |
+
+**Status dos 13.079 proventos dentro da janela [T]:** `VALIDADO=12.632`, `VALIDADO_ENTIDADE=3`, `VALIDADO_IDENTIDADE_NAO_ELEGIVEL=8`, `NAO_ELEGIVEL_INSTRUMENTO=131`, `NAO_RESOLVIDO=304`, `AMBIGUO=1`. A decisão sobre `usar_no_painel` vem do 02c; os eventos não resolvidos/ambíguos ficam sinalizados para contaminação de janelas de retorno total a jusante. O número de eventos do corpus 02c não deve ser confundido com o subconjunto após o filtro temporal do 03.
+
+**Arquivos de saída e linhas informadas [T]:**
+
+| Caminho | Linhas |
+| --- | ---: |
+| `data/processed/03_painel_semanal_amplo.parquet` | 162.017 |
+| `data/processed/03_registro_preenchimento.parquet` | 486.051 |
+| `data/processed/03_proventos_proveniencia.parquet` | 13.079 |
+| `data/processed/03_linhagem_variaveis.csv` | 102 |
+| `outputs/reports/03_exclusoes_observacoes.csv` | 5.445 |
+| `outputs/reports/03_disponibilidade_dai.csv` | 34.962 |
+| `outputs/reports/03_cotacoes_duplicatas_identicas.csv` | 1 |
+| `outputs/reports/03_semana_final_incompleta.csv` | 291 |
+
+**Manifesto informado:** `03_construir_painel_semanal_amplo__20261024T202007Z.json`; **tempo:** 9,5 segundos. O nome/tempo resultam do terminal [T]; verificar hash das entradas, parâmetros e saídas diretamente no JSON local antes de classificá-lo como manifesto inspecionado [M].
+
+### 14.5. Reconciliação quantitativa obrigatória para o artigo [T/I]
+
+| Passagem de etapa | Cálculo explícito | Significado |
+| --- | --- | --- |
+| Eventos 02c → eventos 03 | `13.873 − 13.079 = 794` | Eventos do corpus que não integram a janela W-FRI completa; **não** são todos os nove da última semana. |
+| Eventos aptos 02c → aptos 03 | `12.897 − 12.136 = 761` | Eventos previamente habilitados que não entram na janela W-FRI completa. |
+| Fase final incompleta | 9 eventos, dos quais 8 aptos | Confirmados entre 08 e 10/08/2026. |
+| Diferença restante fora da semana final [I] | `794 − 9 = 785` eventos; `761 − 8 = 753` aptos | Necessita discriminação por data/motivo no relatório; não presumir exclusivamente datas anteriores a 2010. |
+| Dimensão do painel | 503 fundos × até 866 semanas → 162.017 observações | O painel amplo é desbalanceado por início de cobertura; não equivale ao produto cartesiano integral. |
+
+**Divergência documental real:** um comentário da versão herdada do script 03 menciona “5” eventos fora da janela, ancorado em outra extração. Na **execução atual** houve 794 eventos entre o corpus 02c e o conjunto temporal 03. O comentário histórico não deve ser reutilizado como resultado desta versão dos dados; requer revisão documental/versionamento, não alteração arbitrária da contagem. Comparações com relatórios do mestrado exigem mesmo vintage, janela e universo.
+
+---
+
+## 15. Script 04: auditoria de qualidade e integridade — 24/10/2026 [T/C]
+
+**Comando operacional:**
+
+```powershell
+python scripts/04_auditar_painel_amplo.py
+```
+
+**Objetivo e entradas:** auditar `03_painel_semanal_amplo.parquet`, registro de preenchimentos, linhagem de variáveis e `config.yaml`, **sem excluir ou modificar observações**. A auditoria opera sobre 162.017 linhas, 104 colunas e 503 FIIs.
+
+**Cobertura [T]:** 102 variáveis auditadas; cobertura mediana **90,7%**. O painel contém 104 colunas incluindo identificadores, enquanto a linhagem cobre 102 variáveis; não interpretar a mediana de cobertura como se cada observação estivesse 90,7% completa.
+
+| Flag de qualidade [T] | Escopo | Quantidade | Percentual indicado |
+| --- | --- | ---: | ---: |
+| `forward_fill_demonstrativos` | Observação | 116.301 | 71,8% |
+| `sem_dado_demonstrativos` | Observação | 10.767 | 6,6% |
+| `forward_fill_ativos` | Observação | 102.291 | 63,1% |
+| `sem_dado_ativos` | Observação | 29.009 | 17,9% |
+| `forward_fill_imoveis` | Observação | 72.119 | 44,5% |
+| `sem_dado_imoveis` | Observação | 68.150 | 42,1% |
+| `stale_fill_preco` | Observação | 2.675 | 1,7% |
+| `sem_negociacao` | Observação | 64.665 | 39,9% |
+| `idade_preco_acima_limite` | Observação | 13.178 | 8,1% |
+| `sem_preco_valido` | Observação | 61.990 | 38,3% |
+| `fundo_sem_negociacao_no_periodo` | Fundo | 81 | 16,1% |
+| `provento_nao_resolvido` | Observação | 272 | 0,2% |
+| `provento_ambiguo` | Observação | 1 | 0,0% (arredondado) |
+| `evento_recibo_subscricao` | Observação | 340 | 0,2% |
+| `observacoes_no_painel` | Painel | 162.017 | 100,0% |
+| `fundos_no_painel` | Painel | 503 | 100,0% |
+
+**Validação das chaves [T]:** seis verificações, todas **OK**, com **zero** violações: duplicação `(FII, week)`, fechamento diferente de W-FRI, data fora da janela, ordenação temporal, `FII` vazio, `week` vazio. Resultado suficiente para liberar a construção do universo 05; não equivale a ausência de qualquer problema econômico/de cobertura.
+
+**Extremos [T]:** **46.107 linhas de sinalização**, em **64 variáveis**: `z_score_5 = 35.606` e `percentil_0.001_0.999 = 10.501`; critério IQR desativado na configuração; **zero observações removidas**. A mesma observação pode produzir várias linhas em variáveis/critérios diferentes; não afirmar que houve 46.107 observações fundo-semana únicas com extremos.
+
+**Saídas [T]:** `outputs/reports/04_auditoria_cobertura.csv` (102 linhas), `04_flags_qualidade.csv` (16), `04_validacao_chaves_painel.csv` (6) e `04_extremos.csv` (46.107). **Manifesto informado:** `04_auditar_painel_amplo__20261024T202139Z.json`; duração **2,7 s**.
+
+**Limite científico:** grande fração de semanas sem negociação e alta incidência de *forward fill* são características da base ampla e das frequências desiguais das fontes. O 07 deverá usar informações de D/A/I de forma *as-of*; o 10 ajustará imputação/winsorização/padronização apenas no treino. Nenhuma dessas ações foi executada pelo 04.
+
+---
+
+## 16. Script 05: elegibilidade do universo operacional — 24/10/2026 [T/C]
+
+**Comando operacional:**
+
+```powershell
+python scripts/05_construir_painel_mercado_minimo.py
+```
+
+**Objetivo:** aplicar critérios prospectivos de elegibilidade em cada `(FII, week)` sem seleção retroativa por informação futura, mantendo registros inelegíveis para auditoria. **Entradas:** painel 03, auditoria de chaves do 04 e parâmetros do `config`.
+
+**Regras do cenário principal [C, configuração do pacote histórico]:** `U0_26_13`; ao menos 26 semanas negociadas acumuladas, ao menos 13 com negócio nas últimas 26, idade de preço no máximo 1 semana, preço válido obrigatório e modo `as_of_week`. O cenário `S5_sem_atividade_recente` retira **somente** o critério recente, mantendo os demais. A versão ativa de `config.yaml` no Windows não foi anexada, embora a saída do 05 confirme os IDs dos cenários.
+
+| Indicador [T/I] | `U0_26_13` | `S5_sem_atividade_recente` |
+| --- | ---: | ---: |
+| Fundos elegíveis em alguma semana | 346 | 356 |
+| Observações elegíveis | 87.851 | 89.279 |
+| Fração do painel | 54,2% | 55,1% |
+| Fundos nunca elegíveis [I: 503 menos elegíveis] | 157 | 147 |
+| `SEM_PRECO_VALIDO` (falhas) | 61.990 | 61.990 |
+| `PRECO_ACIMA_IDADE_MAXIMA` (falhas) | 61.990 | 61.990 |
+| `HISTORICO_NEGOCIADO_INSUFICIENTE` (falhas) | 69.837 | 69.837 |
+| `ATIVIDADE_RECENTE_INSUFICIENTE` (falhas) | 68.973 | 0 |
+
+**Diferença entre cenários [I]:** flexibilizar atividade recente incorpora **1.428 observações** e **10 fundos** adicionais, sendo sensibilidade do universo e **não** ganho de acurácia/retorno. As quatro contagens de falha se sobrepõem: não podem ser somadas como observações excluídas distintas. As duas falhas de preço com contagem idêntica não significam problemas independentes; podem corresponder às mesmas linhas.
+
+**Preço válido no painel [T]:** 100.027 observações; corresponde a `162.017 − 61.990` [I]. Não confundir preço válido com observação elegível, pois história e atividade impõem filtros adicionais.
+
+**Saídas [T]:** `data/processed/05_universo_operacional.parquet` (162.017 linhas), `outputs/reports/05_exclusoes_fundos.csv` (**304 linhas cenário-fundo**), `05_exclusoes_observacoes.csv` (**224.618 linhas em formato longo, por cenário/motivo**), `05_config_universo.csv` (2) e `05_registro_universo.csv` (10). As 304 linhas correspondem a **157 + 147 entradas de dois cenários**, não 304 fundos distintos. As 224.618 linhas não representam 224.618 observações diferentes.
+
+**Manifesto informado:** `05_construir_painel_mercado_minimo__20261024T202319Z.json`; tempo **7,2 s**. **Estado:** 05 concluído com cenário principal `U0_26_13`, sem perda da espinha de 162.017 linhas.
+
+**Consequência científica:** a amostra operacional principal contém 346 FIIs que se tornam elegíveis em pelo menos uma semana, **não necessariamente 346 fundos em todas as semanas**. O universo alternativo permitirá teste de sensibilidade das conclusões futuras, cuja execução de modelagem ainda está pendente.
+
+---
+
+## 17. Script 06: integração macrofinanceira por disponibilidade — 24/10/2026 [T/C]
+
+**Comando operacional:**
+
+```powershell
+python scripts/06_integrar_macro_financeiro.py
+```
+
+**Objetivo:** juntar informação macroeconômica observável em cada semana do painel, sem usar valores anteriores à sua divulgação pública. **Entradas:** `05_universo_operacional.parquet`, seis séries BCB/SGS e B3, calendário/releases oficiais do IBGE, `config.yaml`, caches históricos; **saída principal:** `06_painel_macro.parquet`.
+
+**Coleta reportada [T]:** 6 séries, 866 semanas, 162.017 linhas, data de execução `2026-10-24`.
+
+| Série | Origem | Registros de coleta | Alinhamento | Cobertura semanal |
+| --- | --- | ---: | --- | ---: |
+| `SELIC_META` | BCB SGS 432 | 10.096 observações | `last_available` | 100,0% |
+| `CDI` | BCB SGS 12 | 6.983 observações | `compound` | 100,0% |
+| `IPCA` | BCB SGS 433 | 333 observações | `last_released` | 99,5% |
+| `USD_BRL_PTAX_VENDA` | BCB SGS 1 | 6.984 observações | `last_available` | 100,0% |
+| `IFIX` | B3, índice IFIX | 17 anos de consulta | `last_close` | 83,9% |
+| `IBOV` | B3, índice IBOV | 17 anos de consulta | `last_close` | 100,0% |
+
+**Disponibilidade IPCA [T]:** calendário IBGE com 121 itens, 223 itens de releases; **204 competências** mapeadas, sendo **201 divulgadas** e **3 agendadas**. Das divulgadas, **118** competências vieram do calendário estruturado (`2016-12` a `2026-09`) e **83** da Agência de Notícias (`2010-01` a `2016-11`). As agendadas em 24/10/2026 eram: `2026-10 → 12/11/2026`, `2026-11 → 11/12/2026`, `2026-12 → 12/01/2027`. **Nenhuma competência agendada foi utilizada no painel**. Não interpretar essas três competências posteriores à amostra como observações macro previstas para o modelo.
+
+**IFIX [T]:** 418 fechamentos retroativos descartados; é preservada a restrição temporal do início oficial em `03/09/2012`. Cobertura inferior à das outras séries decorre ao menos parcialmente dessa decisão de disponibilidade, mas a decomposição por semana deve ser conferida no CSV de registro.
+
+**Invariantes antileakage [T]:**
+
+1. Para cada uma das seis séries, **0 violações** da condição `data_disponibilidade <= week` em células macro preenchidas.
+2. **0 competências agendadas de IPCA** usadas em semanas do painel.
+3. **0 registros IFIX** com disponibilidade anterior à data inaugural permitida.
+
+**Saídas [T]:** `data/processed/06_painel_macro.parquet` (**162.017 linhas × 127 colunas**), `outputs/reports/06_registro_series_macro.csv` (6), `outputs/reports/06_ipca_disponibilidade.csv` (204), caches `data/raw/macro/06_<serie>.json` e equivalentes para calendário/releases, de acordo com o código. **Manifesto informado:** `06_integrar_macro_financeiro__20261024T202501Z.json`; **276,6 s**.
+
+**Consequência metodológica:** competência contábil, data de referência do índice e data efetiva de publicação são conceitos distintos. O uso do último valor *já disponível* evita *look-ahead*; o CDI é composto a partir de taxas diárias disponíveis na janela semanal. O script 06 **não** gerou lags, momentum, SHAP, alvos futuros ou previsões: as transformações preditivas competem ao 07, e os targets ao 08.
+
+**Limite probatório:** as 3 invariantes passaram segundo o terminal, mas ainda não foram relidos de forma independente os arquivos Parquet/CSV ou SHA-256 do manifesto do Windows. Nenhuma métrica de desempenho fora da amostra foi gerada nessa etapa.
+
+---
+
+## 18. Quadro consolidado de progresso em 24/10/2026 (substitui apenas o STATUS CORRENTE, não a fotografia histórica do §4)
+
+| Etapa | Estado em 24/10 | Evidência principal e ressalva |
+| --- | --- | --- |
+| 00 — Preparação/estrutura | Preparada/organizada [H/C] | Arquitetura existente; não foi reportada nova execução em 24/10. |
+| 01 — Coleta OkaneBox | **Concluída** [M anterior] | 514 fundos e inventário/manif. de 23/10. |
+| 02 — Achatamento e validação | **Concluído com ressalva** [M anterior] | 1.144.549 linhas; uma duplicata de cotação mantida na origem. |
+| 02c — CVM | **Concluído** [T] | 1.504 ISINs; 494 CNPJs. |
+| 02c — B3 | **Concluído com ressalva** [T] | 511 respostas não nulas; 3 `null` persistentes. |
+| 02c — FNET metadados | **Concluído** [T] | 440 fundos com informes; 27.809 referências. |
+| 02c — FNET documentos | **Concluído com três ressalvas** [T] | 27.807 `ok`; dois documentos sem extração e um registro sem data-base. |
+| 02c — Reconciliação | **Fechada** [T] | 13.873 eventos, 12.897 habilitados, 309 não resolvidos, 1 ambíguo. |
+| INC-001 — RBVA11 | **Correção exercida em dados reais** [T/A] | 1 duplicata integral removida somente na agregação; relatório gerado. |
+| INC-002 — Fronteira W-FRI | **Correção exercida em dados reais** [T/A] | 291 linhas de semana final incompleta auditadas; fim semanal 07/08/2026. |
+| INC-003 — Engine Parquet | **Falha resolvida operacionalmente** [T] | Primeira gravação falhou por falta de engine; execução posterior salvou os arquivos. Versão PyArrow pendente. |
+| 03 — Painel semanal | **Concluído** [T] | 162.017 × 104, 503 fundos, 866 semanas, manifesto nomeado. |
+| 04 — Auditoria de qualidade | **Concluída** [T] | 6/6 verificações estruturais OK; 102 variáveis; extremos apenas sinalizados. |
+| 05 — Universo operacional | **Concluído** [T] | U0 com 87.851 observações e 346 FIIs; sensibilidade S5 disponível. |
+| 06 — Macrofinanceiro | **Concluído** [T] | 6 séries, 162.017 × 127; 3 verificações bloqueantes passaram. |
+| 07 — *Features* temporais | **PENDENTE** [P/C] | Execução não relatada; primeiro comando seguinte. |
+| 08 — Targets por horizonte | **PENDENTE** [P/C] | Deve suceder validação do 07; propagação de incerteza do retorno total. |
+| 09 — Walk-forward | **PENDENTE** [P/C] | Configurado; sem resultados dos splits nesta extração. |
+| 10 — Pré-processamento | **PENDENTE** [P/C] | Ajuste exclusivo no treino; execução ainda não comprovada. |
+| 11–23 — Modelos, avaliação, estatística e consolidação | **PENDENTES nesta base** [P] | Não há OOS, SHAP ou resultados estatísticos empíricos novos. |
+| 24–27 — Sentimento textual | **Planejamento/implementação histórica** [H/P] | Sem corpus empírico novo executado nesta sessão. |
+| 28–30 — Modelos temporais, seleção, retreino | **Integração de código histórica** [H/C] | Sem execução sobre nova amostra nem ganhos comprovados. |
+| 31–42 — Alocação, risco, regimes, síntese | **Planejados/implementações parciais** [H/P] | Nenhum backtest ou retorno econômico da nova coleta foi informado. |
+
+**Nota sobre o núcleo:** o caminho até 06 corresponde à reconstrução empírica da base metodológica 00–23. Os patches do 03 foram técnicos e versionados; não são novas hipóteses ou inovação científica do doutorado. A contribuição original concentra-se nas fases 24–42 e **ainda não foi avaliada empiricamente nesta rodada**.
+
+---
+
+## 19. Divergências, verificações pendentes e material para Metodologia, Resultados e defesa
+
+### 19.1. Divergências e lacunas reconhecidas explicitamente
+
+1. **Fotografia de 23/10 versus 24/10:** o §4 e o §10 históricos afirmam corretamente que FNET/03 eram pendentes em 23/10. Esses trechos permanecem **intactos**; o §18 indica que já foram executados em 24/10. Não é discrepância de dados, mas mudança cronológica do estado do projeto.
+2. **Intervalo de análise:** `config.periodo.fim=10/08/2026` versus fechamento semanal `07/08/2026`. A correção do script 03 não alterou a janela definida na configuração, mas explicitou a fronteira da última semana completa e gerou registro dos 291 itens posteriores. Documentar ambas as datas, nunca tratá-las como alternativas intercambiáveis.
+3. **Corpus de proventos:** 13.873 no 02c versus 13.079 na janela do 03. Diferença de 794, dos quais nove são da semana final parcial; os **785 restantes** precisam de análise por data/status, não de explicação presumida. Eventos com `usar_no_painel=1`: 12.897 versus 12.136, diferença de 761 (8 parciais; 753 restantes). Comentários históricos do código mencionando apenas cinco eventos fora da janela são inadequados para esta execução.
+4. **Número de FIIs:** 514 códigos listados na coleta, 503 presentes no painel amplo, 422 com cotação, 346 elegíveis pelo menos uma vez no U0. Não misturar bases/dimensionamentos nem apresentar 503 como amostra final de treino.
+5. **Exclusões do 05:** 304 linhas fundo-cenário = 157 + 147; 224.618 linhas motivo-cenário-observação em formato longo. Não confundir com entidades únicas. Os motivos de falha sobrepõem-se.
+6. **Unidades do 04:** 272 *observações semanais* com flag de provento não resolvido versus 304 *eventos* não resolvidos no 03. Não é diferença automaticamente errada. Extremos: 46.107 *sinalizações*, não 46.107 células ou linhas fundo-semana distintas comprovadas.
+7. **Histórico de liquidez:** o comentário de configuração em um pacote anterior mencionava 80 fundos sem negociação; esta execução reportou **81**. Pode decorrer de vintage/universo; não atribuir causa sem confrontar as listas e versões do arquivo.
+8. **Testes do patch:** README relata 23 testes; duas suítes entregues somam sete testes que foram reexecutados e passaram neste ambiente com módulos de apoio extraídos do pacote histórico. Não reescrever “23 testes passaram” como validação independente desta sessão; teste sintético não é resultado empírico do pipeline.
+9. **Artefatos do Windows:** os nomes de manifestos de 03–06 foram registrados pelo terminal; os respectivos JSON, Parquet, CSV e hashes de 24/10 **não foram anexados nem abertos neste ambiente**. A prova [M] demanda conferência posterior.
+10. **Exceções FNET:** 2 documentos não extraídos, 1 registro sem data-base e 7 alertas não bloqueantes da reconciliação não devem ser apresentados como zerados/corrigidos. A conciliação foi fechada sob políticas explícitas de preservação de incerteza, não sob eliminação de todas as ressalvas.
+11. **Dependência Parquet:** falta de engine relatada e resolvida na prática; sem versões `pyarrow`/`pandas` e `requirements` efetivos, o ambiente exato ainda não está completamente documentado.
+12. **Séries macro:** 201 competências IPCA efetivamente divulgadas versus 3 agendadas no calendário consultado em 24/10; nenhuma das agendadas foi usada no painel. A disponibilidade macro não prova, por si, ausência de qualquer outra forma de vazamento que só o 07–10 pode investigar.
+
+### 19.2. Texto-base atualizado da Metodologia — **provisório** [T/C]
+
+> A base empírica foi reconstruída a partir de 514 códigos de fundos constantes de uma listagem de referência, preservando as respostas brutas obtidas via API OkaneBox em 23 de outubro de 2026. A transformação das respostas produziu cinco blocos de dados e 1.144.549 registros originais em formato tabular. Para prevenir a atribuição equivocada de rendimentos a instrumentos distintos, 13.873 eventos de proventos foram confrontados com evidências da B3, CVM e FNET sob regras documentais predefinidas, sem imputação de ISINs ou datas-base. O painel amplo foi agregado semanalmente com encerramento às sextas-feiras, totalizando 866 semanas entre 8 de janeiro de 2010 e 7 de agosto de 2026, 503 fundos e 162.017 observações fundo-semana. A fronteira analítica final foi ajustada ao último fechamento semanal completo, preservando-se a janela originalmente configurada até 10 de agosto de 2026 e auditando os registros posteriores a 7 de agosto. As 102 variáveis do painel submetidas à auditoria de cobertura apresentaram mediana de disponibilidade de 90,7%; seis verificações estruturais de chave foram aprovadas. O universo operacional principal foi definido prospectivamente por critérios de preço e liquidez, resultando em 87.851 observações elegíveis de 346 fundos em pelo menos uma semana. Por fim, seis séries macroeconômicas foram associadas ao painel segundo suas datas de divulgação ou disponibilidade, com verificações bloqueantes destinadas a prevenir o uso de informações futuras.
+
+**Condicionantes de publicação:** texto deriva das saídas [T] e do código consultado, não da inspeção independente dos manifestos de 24/10; atualizar após examinar hashes, regras ativas e totais por data. Não acrescentar resultados de modelagem não executada nem reproduzir automaticamente descrições de protótipos anteriores.
+
+### 19.3. Pontos para redação dos Resultados descritivos
+
+- Apresentar **funil quantitativo**: universo listado (514) → painel (503) → fundos com histórico de preços (422) → fundos elegíveis alguma semana no U0 (346), ressaltando que estas transições não são necessariamente “exclusões definitivas” e que o denominador muda.
+- Distinguir **linhas brutas** (1.144.549), **eventos de provento reconciliados** (13.873), **eventos temporalmente admitidos** (13.079) e **observações fundo-semana** (162.017). Não somar unidades heterogêneas.
+- Publicar distribuição das flags de liquidez, disponibilidade documental e proporção de preenchimento; declarar a regra de `stale_fill` e seus efeitos, sem dizer que toda semana sem transação foi excluída.
+- Mostrar sensibilidade do universo U0 versus S5 **como diferença de amostra** (1.428 observações, 10 FIIs), não como melhoria preditiva já observada.
+- Reportar incidentes técnicos de fronteira W-FRI e duplicata RBVA11 em apêndice de qualidade/linhagem, com seus arquivos de auditoria e hashes.
+- Apresentar as coberturas macro e controles de data de divulgação; ressalvar IFIX pré-2012 e as exceções documentais de proventos.
+- Nenhuma métrica RMSE, MAE, RankIC, SHAP, ablação, alocação, Sharpe, drawdown, retorno líquido ou teste estatístico foi produzida pela jornada registrada; esses resultados **não podem ser atribuídos** a 03–06.
+
+### 19.4. Perguntas úteis para arguição e resposta metodológica defensável
+
+**Por que preservar 503 fundos no painel se somente 346 atendem ao cenário U0?**  
+Porque o painel amplo mantém dados observáveis e a auditoria; a elegibilidade é uma variável tempo-dependente, decidida prospectivamente no 05, e um fundo pode tornar-se elegível apenas depois de acumular histórico suficiente.
+
+**Por que a amostra usa 07/08/2026 se o `config` termina em 10/08/2026?**  
+O protocolo usa semanas que terminam às sextas-feiras. O intervalo parcial de 08 a 10/08 pertenceria a uma semana que só terminaria em 14/08 e não estava integralmente observada; os 291 registros foram auditados em relatório próprio, sem transferir rendimentos para a semana anterior.
+
+**O que significa haver 39,9% de observações sem negociação?**  
+Que a espinha ampla contém semanas sem negócios, não que retornos tenham sido imputados nelas ou que 39,9% tenham entrado na modelagem. A qualidade do preço, o stale fill limitado e a elegibilidade são controles separados.
+
+**A deduplicação de RBVA11 não mudou a metodologia do mestrado?**  
+A correção remove uma repetição integral da mesma observação na agregação e deixa a fonte imutável, com registro de auditoria. Não altera alvo, frequência, seleção por validação ou critério econômico. O arquivo de código, entretanto, foi tecnicamente modificado e precisa permanecer versionado.
+
+**Por que os proventos não resolvidos não entram no valor do retorno total?**  
+Porque o instrumento beneficiário não foi estabelecido com evidência suficiente. A regra congelada não imputa esse valor, mas conserva sinalização de incerteza para bloquear/alocar corretamente a contaminação dos targets no 08.
+
+**A cobertura de 100% da Selic, CDI, PTAX e IBOV implica que não houve vazamento?**  
+Não. Cobertura é completude temporal; a prevenção de vazamento depende da *data real de disponibilidade* e das verificações específicas, que passaram no 06 segundo o terminal e serão complementadas pelo realinhamento do 07.
+
+**Os 46.107 extremos foram eliminados?**  
+Não. São linhas de detecção por variável/critério, com zero remoções no 04. Transformações de treino só são permitidas no 10, com parâmetros ajustados nas partições de treinamento.
+
+**Qual a diferença entre reprodução do mestrado e contribuição original do doutorado?**  
+A reconstrução 00–23 oferece base metodológica comparável e auditável, sujeita a diferenças de vintage e infraestrutura. As hipóteses originais de sentimento textual, modelagem complementar, metaexplicabilidade e utilidade econômica estão nos scripts 24–42; sua validação com dados reais ainda não ocorreu nesta jornada.
+
+**Como demonstrar que a seleção de features e o walk-forward não usam dados futuros?**  
+Somente após examinar a execução dos scripts 07–10, incluindo disponibilidade documental de D/A/I, maturação dos alvos, embargo proporcional ao horizonte, separação treino/validação/teste e ajuste de transformações exclusivamente no treino. Os resultados 06 não substituem essa prova.
+
+---
+
+## Ponto de retomada da próxima sessão
+
+**Estado exato ao fechar 24/10/2026 [T]:** 02c **FECHADO** com ressalvas documentadas; 03 concluído (`03_construir_painel_semanal_amplo__20261024T202007Z.json`); 04 concluído (`04_auditar_painel_amplo__20261024T202139Z.json`); 05 concluído (`05_construir_painel_mercado_minimo__20261024T202319Z.json`); 06 concluído (`06_integrar_macro_financeiro__20261024T202501Z.json`). O último artefato principal informado é `data/processed/06_painel_macro.parquet`, com **162.017 linhas × 127 colunas**. **07 ainda não executado.** Nenhum teste OOS, SHAP ou backtest financeiro novo foi realizado.
+
+### Primeiro comando a executar no VS Code / PowerShell — ainda futuro [P]
+
+Abrir o repositório `C:\Projeto\Doutorado_Gilberto`, com o mesmo ambiente Python que conseguiu gravar os Parquet, e executar **somente**:
+
+```powershell
+python scripts/07_gerar_features_temporais.py
+```
+
+**Objetivo do 07 [C]:** realinhar demonstrativos (D), ativos (A) e imóveis (I) pela **data de entrega efetiva**, usando em cada semana a competência mais recente efetivamente disponível (*as-of*), e só então gerar lags/médias móveis/momentum/volatilidade/ranks sob o roteamento e elegibilidade preditiva do `config`. Campos de auditoria não devem virar features econômicas.
+
+**Conferir a saída antes de avançar:**
+
+1. Seção `[1] Realinhamento as-of de D, A e I`: quantidade de variáveis por bloco, competências e cobertura **antes/depois**; não comparar com números do comentário histórico como se fossem resultado novo.
+2. Seção `[2] Invariantes do realinhamento`: para cada D/A/I, **zero** competência utilizada antes da disponibilidade, **zero** competência não documentada selecionada e **zero** retrocesso temporal de competência. Qualquer violação bloqueia a etapa.
+3. Seção `[3] Transformações temporais`: totais por bloco `C`, `P`, `D`, `A`, `I`, `M` e por transformação; **zero** features oriundas de `predictive_eligible=0`; todos os registros com `availability_rule` declarada.
+4. Seção `[4] Gravação`: confirmar `data/processed/07_features.parquet` e `data/processed/07_registro_features.csv`, dimensões, nome do manifesto 07 e ausência de traceback. **Não há número esperado de features empiricamente validado** nesta rodada.
+5. Conferir que o 07 **não reduz silenciosamente** as 162.017 linhas-base; se houver diferença, investigar chaves, disponibilidade ou tratamento de dados antes de iniciar 08. Não alterar o `config` para forçar passagem.
+
+**Bloqueios e cuidados:** o 07 exige os arquivos de 03, 05 e 06 e a declaração de elegibilidade por variável; faltas de biblioteca, coluna, fonte ou invariante deverão ser tratadas pelo erro específico. Se o destino `07_features.parquet` já existir por outra execução, preservar/hashar a versão anterior antes de considerar `--force`. **Não executar o 08** até a conferência da auditoria do 07. Arquivos e manifestos relatados de 24/10 não foram anexados aqui; coletar seus hashes/versões para elevar o grau de evidência do diário.
+
+### Sequência condicionada, não realizada [P]
+
+Após **07 concluído e validado**, examinar sua linhagem e distribuição de missing por origem; então considerar `python scripts/08_definir_targets_horizontes.py` para targets multi-horizonte e propagação da incerteza dos proventos. Somente depois das verificações do 08 seguir para `09_criar_splits_walk_forward.py` (260/52/52, avanço 52, embargo `h`, conforme protocolo) e `10_preprocessar_modelagem.py` (transformações ajustadas no treino). A execução do núcleo 11–23 e das extensões doutorais 24–42 depende da validação empírica desses contratos; não antecipar resultados.
+
+**Material recomendado para o próximo fechamento:** saída completa do 07, manifesto efetivo, `07_registro_features.csv` e auditorias de D/A/I; idealmente também os manifestos 03–06 e o CSV da semana parcial (sem credenciais), com SHA-256, versões das bibliotecas e commit/versão do script 03. Solicitar explicitamente os arquivos se não estiverem anexados; nunca preencher hashes ausentes por estimativa.
+
+**Princípio de continuidade:** atualizar este documento integralmente, acrescentando evidências por data; conservar todas as decisões anteriores e distinguir **planejado**, **testado sinteticamente**, **informado pelo terminal** e **comprovado por arquivo efetivamente inspecionado**. O próximo estado muda somente quando houver nova execução relatada e validada.
+
+
+---
+
+## 20. Fechamento cumulativo da jornada de 25/10/2026 — âmbito, evidências e continuidade
+
+**Data:** domingo, **25/10/2026** (`America/Sao_Paulo`). **Versão cumulativa:** 1.3. Este adendo mantém **todo o fechamento de 23/10 e 24/10 como fotografia histórica**; não altera retrospectivamente os registros, os resultados ou as decisões das seções 1–19. O cabeçalho antigo “VERSÃO MESTRE ATUAL: 1.2” e o antigo “Ponto de retomada” são texto histórico preservado: o estado operacional válido agora é o desta seção e do ponto de retomada **ao final do arquivo**.
+
+**Objetivo da jornada [T/C]:** migrar a execução do pipeline herdado do Windows (Python 3.10.11 e, na execução anterior das features, Pandas 2.2.2) para um ambiente Ubuntu/WSL com as versões documentadas por Glaciano; comparar resultados de forma controlada; investigar diferenças e corrigir somente ambiguidades técnicas demonstradas, preservando dados e configuração científica.
+
+**Critério de evidência aplicado ao fechamento:**
+
+- **[A] Documento anexo diretamente inspecionado:** a versão integral `DIARIO_TECNICO_DOUTORADO_GILBERTO_2026-10-24(1).md`, utilizada como referência principal; seu conteúdo anterior foi conservado. Nenhum novo Parquet, CSV de pipeline, JSON de manifesto ou arquivo Python local de 25/10 foi anexado integralmente neste fechamento.
+- **[T] Terminal transcrito:** comandos efetivamente mostrados em prompt, mensagens de execução, comparações `diff`, `sha256sum`, tabelas calculadas localmente e saídas de auditoria. Contagens e nomes de arquivo nesta seção são [T] quando resultam desses registros, não [M] de manifesto inspecionado diretamente.
+- **[C] Código/configuração confirmado em trechos compartilhados:** `requirements_legacy.txt`, trechos do script 03, `grep` dos parâmetros 02–07 e implementação da seleção documental. `[C]` não prova execução de rotinas que não foram chamadas.
+- **[I] Dedução:** somas, relações de inclusão, diferenças e explicações derivadas explicitamente de [T], sem medições adicionais.
+- **[P] Planejamento ou verificação pendente:** comandos sugeridos que não tiveram retorno de execução, inspeção direta de artefatos, reexecução dos scripts 04–07 e comparação numérica mais ampla.
+
+**Fronteira científica inalterada [H/C]:** scripts **00–23** constituem o núcleo herdado de Glaciano; **24–42**, o espaço de contribuição original do doutorado. A reconstrução local do 02–03, as auditorias e o ajuste de desempate **não são resultados preditivos originais nem uma nova hipótese de pesquisa**. Persistem o painel `W-FRI`, a janela científica configurada em 04/01/2010–10/08/2026 com último fechamento semanal completo em 07/08/2026, o controle de disponibilidade `as-of`, a necessidade de mascaramento temporal no 07, a elegibilidade prospectiva, o walk-forward expansivo **260/52/52 semanas com avanço de 52 e embargo `h`**, a separação treino/validação/teste, a maturação dos alvos e as transformações estimadas **somente no treino**. Não há evidência de modificação do `config/config.yaml` em 25/10; seu hash/conteúdo efetivo ainda precisa ser anexado para auditoria independente.
+
+### 20.1. Inventário dos estágios da jornada e dos comandos efetivamente relatados
+
+Os comandos seguintes foram **mostrados executados** ou tiveram instalação/resultado explicitamente relatados; a lista é uma trilha dos passos substantivos, e não substitui os logs completos da conversa. Todos os comandos de uma linha foram utilizados individualmente. A exceção de vários diagnósticos Python é que foram executados via `python -c`, sem criação de novas rotinas de pesquisa no repositório.
+
+| Fase | Comandos/ações executados [T] | Finalidade e ressalva |
+| --- | --- | --- |
+| Windows / WSL | `wsl --version`; instalação e inicialização do Ubuntu; `cat /etc/os-release`; `uname -m` | Confirmar WSL e arquitetura; não há prova anexada do instalador exato que resolveu a falha anterior do MSI. |
+| Python Ubuntu | `python3.12 --version`; `which python3.12`; `sudo apt update` e instalação de pacotes Ubuntu orientadas/realizadas no percurso | Confirmar Python 3.12.3 instalado em `/usr/bin/python3.12`; não inferir inventário completo dos pacotes `apt`. |
+| Projeto local | `rsync -a --exclude='.venv*/' --exclude='venv/' --exclude='__pycache__/' --exclude='config/credenciais.json' /mnt/c/Projeto/Doutorado_Gilberto/ ~/projetos/Doutorado_Gilberto/`; `rsync -a -n` com os mesmos argumentos | Copiar os arquivos do Windows e simular nova transferência: segundo teste sem saída; conferência `-acn` por checksum foi sugerida, mas **não há execução comprovada**. |
+| Ambiente virtual | `python3.12 -m venv .venv_glaciano`; `source .venv_glaciano/bin/activate`; `python --version`; `which python` | Criar e identificar o Python isolado no Ubuntu. |
+| Pacotes | instalação a partir de `archive/wheels_glaciano` segundo `requirements_legacy.txt`; `python -m pip check`; consulta das versões via `importlib.metadata` | A linha `Successfully installed ...` comprova a instalação relatada; não converter o download dos wheels em inspeção independente dos respectivos binários. |
+| Teste funcional | `python -c "import pandas as pd, numpy as np; print(pd.Series([100.0,np.nan,102.0]).pct_change())"` | Teste **sintético de comportamento da biblioteca**, não resultado de volatilidade sobre FIIs reais. |
+| Proveniência do ambiente | `python -m pip freeze > outputs/reports/ambiente_glaciano_pip_freeze.txt`; `python -m pip inspect --local > outputs/reports/ambiente_glaciano_pip_inspect.json`; `find archive/wheels_glaciano -type f -print0 \| sort -z \| xargs -0 sha256sum > archive/wheels_glaciano_sha256.txt` | Registros gerados segundo terminal; conteúdos e hashes desses relatórios não foram anexados. |
+| Auditoria JSON local | `python -c` que gravou `outputs/reports/auditoria_ambiente_glaciano.json`; consulta de seus campos com `python -c` | Retorno `Ambiente conforme: True` informado; critério interno inclui versões, `pip check`, `pct_change` e existência de arquivos. Não equivale a prova de igualdade de sistemas operacionais/bibliotecas transitivas do Avell. |
+| Cópia/backup | `ls`, `find`, `du`, `df -h`, `cp -a data/processed data/interim outputs archive/baseline_pre_reexecucao_20261025/`; `diff -qr` de `processed` e `interim` | Snapshot das saídas anteriores antes de regravar os processados; comparações sem diferenças segundo terminal. |
+| Reexecução 02 | `python scripts/02_achatar_validar_dados_brutos.py 2>&1 \| tee outputs/reports/reexecucao_02_glaciano.log`; `echo $?`; `diff -qr data/interim/csv archive/baseline_pre_reexecucao_20261025/interim/csv` | Gerar e comparar os cinco CSVs; retorno zero e comparação sem diferenças. |
+| Conferência 02c | `sha256sum` do CSV reconciliado versus backup; `diff -q` de `02c_alertas_auditoria.csv`; `grep -in 'duplicata' outputs/reports/02_validacao_chaves.csv` | Comprovar imutabilidade do 02c utilizado como entrada, sem reexecutar o 02c em 25/10. |
+| Primeira reexecução 03 | `python scripts/03_construir_painel_semanal_amplo.py --force 2>&1 \| tee outputs/reports/reexecucao_03_glaciano.log` | Reconstruir painel no Pandas 3.0.5 e comparar com a versão anterior; **feito antes da correção de desempate**. |
+| Diagnósticos documentais | `pd.read_parquet` + `.equals()`, `.compare()`; leitura do CSV `03_disponibilidade_dai.csv`; `sed -n '440,535p'`, `sed -n '548,620p'` e `sed -n '1085,1130p'` do script 03; leituras dos ZIPs CVM via `python -c` | Localizar exatamente as divergências, os fundos envolvidos e a fragilidade de ordenação; comandos de inspeção. |
+| Auditoria de empates | `python -c` lendo ZIP CVM de 2025 e depois os **11 ZIPs** históricos; gravação de `03_auditoria_empates_versao_2025.csv` e `03_auditoria_empates_versao_historico.csv`; comparação com `03_disponibilidade_dai.csv` | Identificar 13 grupos com versão empatada e datas distintas e os seis casos no painel. |
+| Patch local 03 | `cp -a` do script original e dos dois produtos pré-patch; `python -c` substituindo uma única ocorrência de `cvm.sort_values("Versao")`; `diff -u` do código; `python -m py_compile` | Corrigir desempate por data mantendo cópia íntegra do código anterior; diff mostrou alteração em **uma linha**. |
+| Segunda reexecução 03 | `python scripts/03_construir_painel_semanal_amplo.py --force 2>&1 \| tee outputs/reports/reexecucao_03_desempate_deterministico.log` | Executar 03 corrigido e confrontar as datas com CVM e o snapshot Ubuntu pré-patch. |
+| Etapas 04–07 | **Não houve, em 25/10, linha de execução do 04, 05, 06 ou 07 no Ubuntu após a correção do 03** | O comando 04 com `--force` foi **recomendado**, mas não há retorno de execução no encerramento. |
+
+**Correção interpretativa [I]:** os resultados de `wc -l data/interim/csv/02_*.csv` somaram **1.144.554 linhas físicas**, pois incluem **cinco cabeçalhos**. A contagem correta de registros de dados continua **1.144.549**. Isso não é uma divergência do pipeline.
+
+---
+
+## 21. Ambiente de Glaciano reconstruído no WSL e integridade do repositório — 25/10/2026
+
+### 21.1. Ambiente observado [T/C]
+
+- `wsl --version`: **WSL 3.0.3.0**; kernel **6.18.54.1-1**; WSLg **1.0.79**; o terminal identificou Windows **10.0.26300.9711**. A ocorrência anterior de falha catastrófica do instalador WSL foi superada; o método exato de recuperação não foi comprovado por log anexado.
+- `cat /etc/os-release`: **Ubuntu 24.04.5 LTS (Noble Numbat)**; `uname -m`: **x86_64**.
+- `python3.12 --version` e `python --version` no venv: **Python 3.12.3**. `which python` dentro do ambiente: `/home/gilberto_junior/projetos/Doutorado_Gilberto/.venv_glaciano/bin/python`.
+- Arquivo de requisitos exibido: `env/requirements_legacy.txt`; comentários indicam origem no Avell1, Python 3.12.3, ambiente CPU e execução XGBoost em CUDA no Colab para parte do núcleo herdado. O presente WSL comprova o ambiente **CPU/local das etapas atuais**, não a replicação da GPU do Colab, do hardware Avell ou da totalidade das dependências de sistema.
+
+**Versões pinadas confirmadas com `importlib.metadata` [T/C]:**
+
+| Biblioteca | Versão instalada = declarada |
+| --- | --- |
+| matplotlib | 3.11.1 |
+| numpy | 2.5.2 |
+| pandas | 3.0.5 |
+| pyarrow | 25.0.1 |
+| scikit-learn | 1.9.0 |
+| scipy | 1.18.1 |
+| statsmodels | 0.15.0 |
+| optuna | 5.0.0 |
+| xgboost | 3.4.1 |
+| lightgbm | 4.7.0 |
+| catboost | 1.2.10 |
+
+`python -m pip check`: `No broken requirements found.` A instalação relatou também dependências transitivas, entre elas `PyYAML-6.0.3` e `nvidia-nccl-cu13-2.32.3`; **a presença de uma dependência relacionada a CUDA não significa que treinamento em GPU tenha sido executado**.
+
+**Experimento sintético de regressão de comportamento [T]:** `pd.Series([100.0, NaN, 102.0]).pct_change()` retornou **`NaN, NaN, NaN`**, em vez de preencher silenciosamente a observação intermediária. Serve para comprovar o comportamento observado de **Pandas 3.0.5** em uma série de três elementos; **não é experimento sobre os retornos/volatilidades reais dos 514 FIIs**.
+
+**Ressalva anterior a 25/10 [H/T]:** na inspeção do script 07 sob Pandas 2.2.2 no Windows, havia sido relatada auditoria com **354.105 células discrepantes em 20 variáveis de volatilidade** ao comparar o preenchimento implícito com o comportamento sem preenchimento. Não houve **nova medição dessa diferença em 25/10**, nem reexecução do 07 no Ubuntu registrada neste fechamento. Esse resultado histórico é motivação de auditoria, **não nova constatação experimental da jornada**.
+
+### 21.2. Cópia de dados, snapshots e limites de comprovação [T]
+
+**Raiz Windows utilizada:** `C:\Projeto\Doutorado_Gilberto`. **Raiz operacional Linux:** `~/projetos/Doutorado_Gilberto`. O comando `rsync` omitiu ambientes virtuais prévios, `__pycache__` e `config/credenciais.json`; não houve intenção de transportar segredos para o WSL. A simulação `rsync -a -n` retornou ao prompt sem diferenças. Não se deve declarar “hash de todos os arquivos idêntico”: o teste global `rsync -acn` foi proposto, **não comprovadamente executado**.
+
+**Inventário e espaço informado:** `data/raw` **782 MB**, `data/processed` **169 MB**, `outputs` **33 MB**; `data/interim` no snapshot **125 MB**; disco Linux com **951 GB disponíveis** (`df -h .`). Seis subpastas brutas verificadas por `ls`: `b3`, `cvm`, `fnet`, `macro`, `okanebox`, `okanebox_piloto_20261023`. Os **oito caches macro** foram vistos em `data/raw/macro/` (`06_CDI.json`, `06_IBOV.json`, `06_IFIX.json`, `06_IPCA.json`, `06_SELIC_META.json`, `06_USD_BRL_PTAX_VENDA.json`, `06_ipca_calendario.json`, `06_ipca_releases.json`). Existência do cache não prova que o 06 tenha sido reexecutado sem rede em 25/10: **não foi reexecutado**.
+
+**Backup criado:** `archive/baseline_pre_reexecucao_20261025/`, com `interim` (**125 MB**), `outputs` (**33 MB**) e `processed` (**169 MB**), aproximadamente **327 MB** na soma informada. `diff -qr` inicial entre os processados/intermediários operacionais e respectivos backups não apresentou diferenças. O diretório `data/raw` não faz parte desse snapshot triplo, mas permanece na cópia Linux e na origem Windows; verificar preservação própria dos dados brutos se necessário.
+
+**Hashes vistos em terminal [T]:**
+
+- Script `03_construir_painel_semanal_amplo.py` **antes** do desempate: `0f7f02dbbf20312340bc32a7f18ebc83b367d0fe313ebd30a9ddec03017ce6fc` tanto no Windows quanto na cópia Ubuntu.
+- Script `07_gerar_features_temporais.py`: `800831957583048dfc9a64efbfb48389b4f1b0171288df37681ceaeb6158a0bd`, idêntico entre Windows e Ubuntu **na verificação efetuada**.
+- Arquivo `data/interim/02c_proventos_reconciliados.csv`: `159cab168cf0573e254246fc1e1180f11587ac75d35b60b6b8ddd0ac5ed425d8`, idêntico à cópia baseline.
+- **Hash SHA-256 da versão do script 03 após o patch: ainda não foi apresentado**; não reutilizar o hash pré-patch para a versão modificada.
+
+Arquivos **informados como gerados**, sem conteúdo anexado: `outputs/reports/ambiente_glaciano_pip_freeze.txt`, `outputs/reports/ambiente_glaciano_pip_inspect.json`, `archive/wheels_glaciano_sha256.txt` e `outputs/reports/auditoria_ambiente_glaciano.json`. Consulta local do último mostrou `[T]` `Python: 3.12.3`, `Bibliotecas corretas: 11 /11`, `pct_change: True`, `Ambiente conforme: True`. O relatório e os wheel hashes precisam ser preservados na cópia local e podem ser anexados para elevar o nível probatório.
+
+---
+
+## 22. Reexecução real do script 02 e preservação do 02c — 25/10/2026
+
+### 22.1. Script 02: achatamento, validação e reprodução de CSVs [T]
+
+**Comando executado**, a partir do diretório Linux, com ambiente ativo e `set -o pipefail`:
+
+```bash
+python scripts/02_achatar_validar_dados_brutos.py 2>&1 | tee outputs/reports/reexecucao_02_glaciano.log
+```
+
+**Objetivo:** transformar os JSONs brutos da OkaneBox já coletados nos cinco CSVs de entrada, sem chamar o coletor 01. **Entradas:** `data/raw/okanebox` e `config/config.yaml`; janela de configuração exibida: `2010-01-04` a `2026-08-10`. **Saídas:** cinco CSVs em `data/interim/csv/`, `02_DICIONARIO_VARIAVEIS.md`, relatórios `02_*` em `outputs/reports/`, log indicado acima; **manifesto nomeado no terminal:** `02_achatar_validar_dados_brutos__20261025T173342Z.json` (seu conteúdo não foi anexado).
+
+| Bloco | Registros [T] | Variáveis exibidas [T] |
+| --- | ---: | ---: |
+| Cotações | 439.425 | 8 |
+| Proventos | 13.873 | 8 |
+| Demonstrativos | 35.447 | 41 |
+| Ativos | 494.150 | 11 |
+| Imóveis | 161.654 | 17 |
+| **Total** | **1.144.549** | **85 definições no dicionário** |
+
+**Execução:** **514 fundos**, **17,6 segundos**, `echo $? = 0`. **Auditoria:** 24 checagens, **1 falha** por `cotacoes,duplicata_FII_x_data_pregao,1,FALHA`; uma variável 100% vazia; zero incompatibilidades de tipo; 11 fundos sem dados em qualquer bloco; zero múltiplas versões na mesma data informadas. A duplicata continua corretamente presente no CSV de origem, para tratamento auditável **somente na agregação do 03**. Não converter o retorno do processo `0` em aprovação das 24 checagens.
+
+**Teste de reprodutibilidade dos dados [T]:** `diff -qr data/interim/csv archive/baseline_pre_reexecucao_20261025/interim/csv` **não apresentou diferenças**. O `wc -l` exibiu 1.144.554 linhas **incluindo cinco cabeçalhos**, reconciliadas aritmeticamente com os 1.144.549 registros. Logo, houve reprodução de conteúdo dos cinco CSVs conforme o comparador textual, não mera coincidência de dimensão.
+
+**Nota:** o script 02 não depende de Pandas/PyArrow segundo `requirements_legacy.txt`, de modo que o teste é de integridade do pipeline/dados e não uma evidência de efeito do Pandas 3.0.5.
+
+### 22.2. Reconciliação de proventos 02c: verificação sem reexecução [T]
+
+**Não foi mostrado comando de reexecução do `02c` em 25/10**. A reconciliação permaneceu a de 24/10, sujeita às ressalvas históricas sobre FNET, eventos ambíguos/não resolvidos e ausência de imputação.
+
+**Comprovações por terminal:** o `sha256sum` do `data/interim/02c_proventos_reconciliados.csv` operacional e baseline foi idêntico (`159cab...425d8`, integral no §21.2); `diff -q` do `outputs/reports/02c_alertas_auditoria.csv` e do backup não mostrou diferenças. `grep -in 'duplicata' outputs/reports/02_validacao_chaves.csv` mostrou uma falha de chave em cotações e zero duplicatas `demonstrativos,duplicata_FII_x_DTREF`.
+
+**Consequência:** os proventos reconciliados e seus alertas são **entradas preservadas** da nova execução do 03; não houve reatribuição de status nem reconsulta de B3/FNET/CVM pela rotina 02c nesta jornada.
+
+---
+
+## 23. Script 03: reexecução original, diagnóstico causal e correção técnica auditável — 25/10/2026
+
+### 23.1. Primeira reexecução no Ubuntu, antes do desempate [T]
+
+**Comando efetivamente executado:**
+
+```bash
+python scripts/03_construir_painel_semanal_amplo.py --force 2>&1 | tee outputs/reports/reexecucao_03_glaciano.log
+```
+
+**Entradas:** CSVs `02_*` de `data/interim/csv`, proventos reconciliados `02c`, arquivos CVM em `data/raw/cvm/*.zip`, `config/config.yaml` e lógica 03 herdada com as correções técnicas de 24/10 (deduplicação RBVA11 e fronteira W-FRI). **Saídas do 03 [T]:** `03_painel_semanal_amplo.parquet` (**162.017 × 104**), `03_registro_preenchimento.parquet` (**486.051 linhas**), `03_proventos_proveniencia.parquet` (**13.079 linhas**), `03_linhagem_variaveis.csv` (**102 linhas**); relatórios `03_exclusoes_observacoes.csv` (**5.445**), `03_disponibilidade_dai.csv` (**34.962**), `03_cotacoes_duplicatas_identicas.csv` (**1**) e `03_semana_final_incompleta.csv` (**291**). **Manifesto informado:** `03_construir_painel_semanal_amplo__20261025T173847Z.json`; **tempo:** 7,3 segundos.
+
+**Indicadores que coincidiram com 24/10 [T]:** 866 sextas-feiras; fim semanal completo **07/08/2026** versus configuração **10/08/2026**; **503 fundos** (422 com cotação, 81 sem); **97.352 semanas negociadas**, **2.675 stale**; **34.962 competências D/A/I**, **33.906 documentadas (96,98%)**, 883 sem informe estruturado, 173 sem identidade CVM; **291** registros de semana parcial (282 cotações + 9 proventos); **1 cotação integralmente duplicada removida na agregação**; proventos na janela **13.079**, dos quais **12.136** habilitados. O 03 rodou sem traceback, preservando a estrutura do painel anterior.
+
+**Comparação de conteúdo com backup Windows [T]:** `pd.read_parquet` nos dois painéis, com `a.shape==b.shape`, colunas, índices e `dtypes` equivalentes, mostrou `a.equals(b) == False`: **apenas três colunas de disponibilidade documental** diferiram, totalizando **23 células** (**9** demonstrativos, **9** ativos e **5** imóveis) em **9 observações**. A igualdade estrutural, portanto, **não** demonstrava igualdade temporal das informações.
+
+### 23.2. Localização exata das diferenças no painel [T/I]
+
+| Fundo | Semanas no painel divergentes | Disponibilidade no Windows | Disponibilidade Ubuntu pré-patch | Células divergentes |
+| --- | --- | --- | --- | ---: |
+| `BGRB11` | 03/10, 10/10, 17/10, 24/10 e 31/10/2025 | 21/11/2025 | 28/11/2025 | **15** (5 semanas × D/A/I) |
+| `FYTO11` | 05/09, 12/09, 19/09 e 26/09/2025 | 21/11/2025 | 17/10/2025 | **8** (4 semanas × D/A) |
+| **Total** | **9 observações** | — | — | **23** |
+
+As datas de disponibilidade são **metadados de controle temporal**, não valores de retorno. No desenho do núcleo, o 03 conserva valores e informa quando se tornaram disponíveis; o script 07 deve fazer o realinhamento/máscara `as-of`. Portanto, datas de disponibilidade futuras em linhas históricas do **03 bruto** não comprovam, isoladamente, vazamento no conjunto de features; este risco só será resolvido empiricamente após auditoria do 07 executado com o novo 03.
+
+A comparação dos relatórios `outputs/reports/03_disponibilidade_dai.csv` versus baseline mostrou **somente duas competências com datas diferentes** na origem das 23 células: `BGRB11` com `DTREF=2025-10-01` (Windows entregou 17/11; Ubuntu 25/11) e `FYTO11` com `DTREF=2025-09-01` (Windows 19/11; Ubuntu 15/10). Nas duas, `versao_usada=1` e `n_versoes=2`. A diferença, portanto, precedia a propagação semanal. Nenhuma alteração de preço, provento, volume ou dimensão foi identificada na comparação de todas as 104 colunas pré-patch (ressalva: a inspeção foi por `DataFrame.equals`, não por byte Parquet).
+
+### 23.3. Causa técnica e evidências históricas CVM [T/C]
+
+O trecho de código exibido para `disponibilidade_dai()` continha:
+
+```python
+ult = (cvm.sort_values("Versao").groupby(["CNPJ", "Data_Referencia"])
+           .agg(versao_usada=("Versao", "last"),
+                data_entrega=("Data_Entrega", "last"),
+                n_versoes=("Versao", "count")).reset_index())
+```
+
+**Causa identificada:** há registros da **mesma competência/CNPJ e com a mesma versão**, mas com **datas de entrega diferentes**; ordenar apenas por `Versao` não resolve o empate quanto à data. Em consequência, o elemento final utilizado por `.agg(..., "last")` pode diferir quando a ordem dos empates muda. Isso **explica** o comportamento observado entre ambientes; não houve prova de que toda versão do Pandas sempre reproduza uma ordenação particular. A escolha inadequada de data foi uma ambiguidade de implementação, não falha demonstrada na coleta da CVM.
+
+**Registros originais identificados no ZIP `02a_cvm_inf_mensal_2025.zip` [T]:**
+
+| FII | CNPJ | DTREF | Versões | Datas de entrega registradas |
+| --- | --- | --- | --- | --- |
+| `BGRB11` | `57.216.258/0001-47` | 2025-10-01 | `1`, `1` | **17/11/2025** e **25/11/2025** |
+| `FYTO11` | `18.085.673/0001-57` | 2025-09-01 | `1`, `1` | **15/10/2025** e **19/11/2025** |
+
+**Primeira tentativa de consulta às fontes:** uma expressão diagnóstica renomeou simultaneamente `CNPJ_Fundo_Classe` e `CNPJ_Fundo` como `CNPJ`, produzindo duas colunas homônimas e `ValueError: cannot reindex on an axis with duplicate labels`. O erro era **do diagnóstico ad hoc**, não da execução do script 03. Nova consulta unificou a coluna de CNPJ por arquivo e retornou as quatro linhas acima; **nenhum dado foi corrigido por causa desse traceback**.
+
+**Varredura histórica [T]:** 11 arquivos ZIP CVM, **83.593 registros**, **zero versões inválidas/ausentes** e **zero datas de entrega inválidas/ausentes**. Foram identificados **13 grupos** `(CNPJ, Data_Referencia, Versao)` com versões empatadas e datas de entrega distintas, concentrados **exclusivamente em 2025**, correspondentes a **12 CNPJs**; maior intervalo de entregas **102 dias**. O relatório `03_auditoria_empates_versao_historico.csv` foi gerado em `outputs/reports/`. A auditoria restrita a 2025 foi registrada separadamente em `03_auditoria_empates_versao_2025.csv`.
+
+**Interseção com o universo documentado pelo 03 [T]:** somente **6 competências** desses 13 grupos apareceram no relatório `03_disponibilidade_dai.csv`: `PRSN11` (out/2025), `FYTO11` (set/2025), `AJFI11` (jul/2025 e ago/2025), `BGRB11` (out/2025), `SHIP11` (out/2025). **Antes da correção**, duas dessas seis (`PRSN11` e `FYTO11`) tinham selecionado entrega **anterior à última data registrada**. Para `BGRB11`, o Ubuntu pré-patch já selecionava a última; o Windows anterior, não. `PRSN11` demonstrou que comparar somente dois ambientes **não detecta necessariamente todas as decisões temporalmente inadequadas**.
+
+**Ressalva científica:** duas linhas com `Versao=1` e datas diferentes **não provam**, isoladamente, que sejam duas versões substantivamente distintas do demonstrativo. A operação `n_versoes=("Versao", "count")` conta registros, **não `nunique` de versão**. O rótulo de relatório “competências reapresentadas: 9” do 03 não pode ser interpretado automaticamente como nove competências com números de versão distintos. A taxonomia das entregas duplicadas e eventual comparação de conteúdo permanecem questões de documentação, não de imputação.
+
+### 23.4. Alternativas consideradas e decisão aplicada [C/T]
+
+- **Manter a implementação anterior:** rejeitada para a versão operacional do 03, porque um empate de versão deixaria a escolha da data dependente da ordenação incidental, contrariando reprodutibilidade e controle temporal.
+- **Forçar a reprodução da data selecionada no Windows:** rejeitada, pois reproduzir um resultado contingente não estabelece disponibilidade documental correta.
+- **Usar a primeira entrega:** não adotada, por risco de disponibilizar retroativamente valores de OkaneBox sem vínculo inequívoco com a publicação inicial; o próprio comentário do legado recomenda postura conservadora.
+- **Ordenar por versão e, no empate, por data de entrega, com ordenação estável:** **adotada como correção técnica explícita**, preservando a prioridade da maior versão e selecionando a última entrega documentada dentro de versões iguais. Não se alteraram o `config`, o protocolo de previsão, o valor bruto dos dados, o calendário W-FRI nem a regra de elegibilidade. A decisão é uma **implementação determinística da política conservadora declarada**, sujeita a registro/versionamento na tese e a eventual revisão metodológica formal pelo orientador.
+
+**Comando de modificação [T]:** uma expressão `python -c` conferiu `s.count('cvm.sort_values("Versao")') == 1` antes de substituir o trecho. O `diff -u` exibido mostrou **somente uma linha alterada**:
+
+```diff
+-    ult = (cvm.sort_values("Versao").groupby(["CNPJ", "Data_Referencia"])
++    ult = (cvm.sort_values(["Versao", "Data_Entrega"], kind="stable").groupby(["CNPJ", "Data_Referencia"])
+```
+
+**Integridade pré-patch [T]:** cópia do script em `archive/baseline_pre_reexecucao_20261025/03_script_original_antes_desempate.py`, e cópia dos produtos pré-patch em `archive/diagnostico_03_pre_desempate/` (`03_painel_semanal_amplo.parquet`, `03_disponibilidade_dai.csv`). `python -m py_compile scripts/03_construir_painel_semanal_amplo.py` terminou sem erro. O `diff` foi exibido em terminal, porém **o arquivo** `outputs/reports/03_correcao_desempate.patch` **ainda não foi comprovadamente salvo**; mesma situação para `03_script_corrigido_sha256.txt`.
+
+### 23.5. Segunda reexecução do 03, já corrigido, e comparação [T/I]
+
+**Comando executado:**
+
+```bash
+python scripts/03_construir_painel_semanal_amplo.py --force 2>&1 | tee outputs/reports/reexecucao_03_desempate_deterministico.log
+```
+
+**Resultado:** execução **7,3 s**, painel **162.017 linhas × 104 colunas**, **503 FIIs**, **866 semanas**, 97.352 semanas negociadas, 2.675 stale e mesmas quantidades de 03 já relacionadas; **manifesto nomeado no terminal:** `03_construir_painel_semanal_amplo__20261025T190229Z.json` (não inspecionado neste fechamento). Dados/caches de entrada preservados.
+
+**Datas das três competências de controle após a correção [T]:**
+
+| FII | DTREF | Data_Entrega selecionada | Semana disponível |
+| --- | --- | --- | --- |
+| BGRB11 | 2025-10-01 | **2025-11-25** | **2025-11-28** |
+| FYTO11 | 2025-09-01 | **2025-11-19** | **2025-11-21** |
+| PRSN11 | 2025-10-01 | **2025-12-15** | **2025-12-19** |
+
+**Auditoria de todos os seis casos no relatório [T]:** `ultima_entrega_confirmada == True` em **6/6** das competências pertinentes ao painel (PRSN11, FYTO11, duas AJFI11, BGRB11 e SHIP11). Nenhum resultado de modelagem foi gerado por essa verificação.
+
+**Comparação Ubuntu original vs Ubuntu corrigido [T]:** dimensões, nomes/ordem das colunas e índices idênticos; **18 células modificadas em 3 colunas**, distribuídas entre **FYTO11 e PRSN11**: `demonstrativos_data_disponibilidade` **9**, `ativos_data_disponibilidade` **4**, `imoveis_data_disponibilidade` **5**. As demais **101 colunas** permaneceram iguais na comparação por `DataFrame.equals`. `BGRB11` não foi alterado nessa comparação porque o Ubuntu pré-patch já selecionara a última entrega.
+
+**Não confundir duas medidas distintas:** as **23 células** eram diferenças entre **Windows anterior e Ubuntu sem patch**; as **18 células** são mudanças **no Ubuntu antes/depois do patch**. São universos de comparação diferentes; não somar 23 + 18 nem inferir que os 18 eliminam exatamente as 23 divergências sem comparação direta entre **Windows** e **Ubuntu pós-patch**. Essa comparação final e os relatórios do 04 **ainda estão pendentes**.
+
+**Limite de determinismo:** o desempate por data tornou inequívoca a data escolhida quando `Versao` empata e `Data_Entrega` difere, nas condições observadas. Ele não constitui prova universal de determinismo de todas as operações do pipeline, nem estabelece que o conteúdo da OkaneBox derive da publicação mais recente. Essas condições seguem como hipóteses operacionais documentadas.
+
+---
+
+## 24. Situação cumulativa do pipeline em 25/10/2026 — quadro vigente
+
+A tabela das seções 4 e 18 foi conservada **como histórico**. O quadro seguinte é a fotografia operacional atual, posterior à migração e à segunda execução do 03.
+
+| Etapa | Situação em 25/10/2026 | Evidência, efeito ou pendência |
+| --- | --- | --- |
+| Windows → WSL / Ubuntu | **Instalado/verificado [T]** | WSL 3.0.3; Ubuntu 24.04.5; Linux `x86_64`. |
+| Python / bibliotecas herdadas | **Conforme no teste de versões [T/C]** | Python 3.12.3; 11 pins conferidos; `pip check` OK; `pct_change` sintético OK. Reprodutibilidade completa de sistema/hardware não alegada. |
+| Cópia e preservação | **Concluída com ressalva [T]** | `rsync -n` sem diferenças; backup de `processed`, `interim`, `outputs`; hashes críticos parciais. `rsync -acn` global não executado comprovadamente. |
+| 01 — coleta OkaneBox | **Concluída em 23/10 [H/M]** | Nenhuma recoleta em 25/10. |
+| 02 — achatamento | **Reexecutado em 25/10 [T]** | 514 fundos; 1.144.549 registros; cinco CSVs idênticos ao backup; uma duplicata de cotação na entrada preservada. |
+| 02c — CVM/B3/FNET/reconciliação | **Preservado; não reexecutado [T/H]** | CSV reconciliado com hash igual ao baseline; ressalvas documentais e eventos incertos mantidos. |
+| INC-001 — RBVA11 | **Tratado na agregação 03 [T]** | 1 duplicata integral; relatório de auditoria, origem imutável. |
+| INC-002 — fim W-FRI | **Tratado em 03 [T]** | 291 registros da semana parcial, último fechamento completo 07/08/2026. |
+| INC-003 — engine Parquet | **Resolvido na nova infraestrutura [T]** | PyArrow 25.0.1 instalado e Parquet gravado; incidente Windows permanece histórico. |
+| **INC-004 — empate CVM na disponibilidade** | **Causa diagnosticada; correção técnica aplicada e testada [T/C]** | 13 grupos em 2025; 6 relevantes para relatório 03; 6/6 últimas entregas no CSV corrigido; 18 células D/A/I alteradas no painel Ubuntu. Hash do patch pós-alteração e ratificação metodológica ainda pendentes. |
+| 03 — painel semanal | **Reexecutado e corrigido em 25/10 [T]** | 162.017 × 104, 503 FIIs, 866 semanas; nova saída operacional depende da correção versionada. |
+| 04 — auditoria de painel | **Executado em 24/10 [H/T]; NÃO reexecutado após novo 03 [P]** | Saídas operacionais do 04 ainda refletem execução pré-correção (salvo eventual execução não relatada). Próxima etapa. |
+| 05 — universo operacional | **Executado em 24/10 [H/T]; NÃO reexecutado no WSL após patch [P]** | Baseline anterior: cenário U0 com 346 FIIs elegíveis alguma semana / 87.851 observações elegíveis. Não reatribuir esses números à nova execução. |
+| 06 — macrofinanceiro | **Executado em 24/10 [H/T]; NÃO reexecutado no WSL após patch [P]** | Baseline anterior: 162.017 × 127; oito caches brutos observados; aguardar validação das etapas anteriores e revisar o cache antes de executar. |
+| 07 — features temporais | **Arquivo de saída pré-existente, sem reexecução comprovada em 25/10 [T/H/P]** | `data/processed/07_features.parquet` e `07_registro_features.csv` encontrados; isto **não identifica quando/como foram produzidos**. Baseline preservado. Não declarar 07 validado no Pandas 3.0.5. |
+| 08 — targets | **Não executado em 25/10 [P]** | Requer 07 auditado e propagação do estado de proventos. |
+| 09 — walk-forward | **Não executado em 25/10 [P/C]** | Protocolo 260/52/52, avanço 52, embargo h, teste isolado; sem splits novos comprovados. |
+| 10 — pré-processamento | **Não executado em 25/10 [P/C]** | Ajustes somente nas partições de treino; nenhuma métrica nova. |
+| 11–23 — modelos, interpretação, inferência | **Núcleo herdado, sem execução nova comprovada [H/P]** | Não atribuir OOS, RankIC, SHAP ou testes estatísticos à migração. |
+| 24–27 — texto/sentimento | **Contribuição doutoral em planejamento/implementação [H/P]** | Disponibilidade de textos e avaliação incremental empírica pendentes. |
+| 28–30 — temporal/seleção/reajuste | **Integração de código histórica [H/C]; sem experimento novo [P]** | Preservar isolamento das partições e não confundir testes sintéticos com ganho real. |
+| 31–42 — carteiras, risco, alocação, regimes | **Sem novos resultados reais [P]** | Custos, liquidez, risco, turnover e utilidade econômica ainda não estimados nesta rodada. |
+
+**Aparente divergência com o diário anterior:** o fechamento de 24/10 diz “07 ainda NÃO executado”, mas em 25/10 foi **observado um arquivo `07_features.parquet` já existente**. As evidências não datam esse arquivo nem mostram sua invocação; portanto, registram-se **ambos os fatos**, sem converter presença de artefato em execução de 24/10 ou 25/10. A existência desse baseline é coerente com histórico de trabalhos anteriores, mas sua proveniência específica exige manifesto/metadata ou log.
+
+---
+
+## 25. Implicações para a tese, questões de pesquisa, limitações e defesa — atualização de 25/10
+
+### 25.1. Metodologia: decisões e descrições que exigem precisão
+
+1. **Reprodução de ambiente:** declarar software, arquitetura e versões com evidências (`requirements_legacy`, `pip freeze`, teste `pct_change`) e distinguir equivalência de versões de equivalência integral do sistema/hardware. O teste sintético de Pandas não mede qualidade preditiva.
+2. **Disponibilidade informacional D/A/I:** explicar a diferença entre `DTREF` (competência) e `Data_Entrega` (disponibilidade pública); projetar essa data para a primeira sexta-feira **estritamente posterior** à entrega; mascarar/realinhar `as-of` no 07 antes de gerar features economicamente elegíveis.
+3. **Escolha documental:** para cada `(CNPJ, DTREF)`, priorizar a maior `Versao`; em empates, usar a **última `Data_Entrega`**, em função da ausência de vínculo inequívoco entre dado da OkaneBox e publicação CVM. Trata-se de **política conservadora explicitada em correção técnica**, não reconstrução comprovada da data exata de origem de cada valor financeiro.
+4. **Rastreabilidade do legado:** citar o patch W-FRI/deduplicação de 24/10 e a nova correção de desempate de 25/10 como revisões operacionais versionadas do código **00–23**, sem apresentá-las como inovação científica independente nem como implementação binariamente idêntica ao mestrado.
+5. **Protocolo de previsão:** preservar 260 semanas mínimas de treino expansivo, 52 de validação, 52 de teste, avanço de 52, embargo `h`, metas e horizontes herdados, seleção por validação, TEST isolado e transformações estimadas exclusivamente no treino. **Nenhuma auditoria feita hoje substitui prova de execução dessas regras nos scripts 07–10.**
+6. **Documentos repetidos:** distinguir duas entregas registradas sob a mesma versão de uma verdadeira reapresentação identificada por versão diferente. A variável `n_versoes` do 03 atual conta **linhas com versão**, não o número de versões distintas. Rever descrição e eventuais rótulos em tabelas finais sem mudar silenciosamente a definição durante análise.
+
+### 25.2. Resultados que podem e não podem ser relatados
+
+**Resultados empíricos descritivos sustentados por terminal [T]:** sucesso operacional e identidade dos CSVs do 02; dimensões e contagens do 03; presença e tratamento de uma duplicata integral; 291 eventos/linhas na fronteira parcial; 23 divergências em 9 observações entre ambientes antes do patch; 13 grupos documentais empatados em 2025; 6 competências relevantes ao CSV de disponibilidade; 18 alterações de células no Ubuntu após o patch e 6/6 entregas mais recentes selecionadas.
+
+**Não relatar como resultado de hoje:** RMSE/MAE/RankIC/SHAP, utilidade preditiva, ablações, walk-forward executado, retornos de carteiras, Sharpe, drawdown, volatilidades empíricas recalculadas no Pandas 3.0.5, mudanças no universo 05 ou novo alinhamento macro 06. A auditoria sintética de `pct_change` e a inspeção de `07_features.parquet` pré-existente **não** suprem a execução do 07 sobre dados reais pós-patch.
+
+### 25.3. Limitações e perguntas de arguição a preparar
+
+| Questão provável | Registro/limite da resposta em 25/10 |
+| --- | --- |
+| **Por que os resultados do 03 mudaram entre Pandas 2.2.2 e 3.0.5?** | A seleção da última `Data_Entrega` sob `Versao` empatada não possuía desempate explícito; exemplos CVM em BGRB11 e FYTO11; a causa foi isolada antes da agregação temporal. |
+| **Como o desempate foi validado?** | Leitura de 11 ZIPs, 83.593 registros e 13 empates em 2025; confronto de seis competências relevantes; após patch 6/6 com última entrega e painel de mesmo tamanho. Manifestos e hash pós-patch ainda devem ser inspecionados. |
+| **Por que última entrega em vez da primeira?** | Precaução contra atribuir antecipadamente valores de fonte secundária sem conhecer a versão da publicação original; trade-off: pode atrasar utilização de informações originalmente disponíveis. Exige declarar a hipótese conservadora e realizar eventual análise de sensibilidade separada. |
+| **O que significa “9 reapresentações” no terminal do 03?** | A rotina de contagem se baseia em `n_versoes > 1` com `count`, não `nunique`. A expressão não demonstra nove mudanças de número de versão nem nove revisões substantivas. |
+| **23 divergências são iguais às 18 células corrigidas?** | Não: 23 comparam Windows×Ubuntu pré-patch; 18 comparam Ubuntu pré×pós-patch. Comparação Windows×Ubuntu pós-patch ainda não foi apresentada. |
+| **O script 03 contém dados antes de serem públicos?** | Ele mantém registros por `DTREF` e **anota** a disponibilidade; o 07 deve efetuar o bloqueio `as-of`. Ausência de vazamento nas features exige execução e teste de invariantes do 07, não foi comprovada hoje. |
+| **O teste sintético da biblioteca demonstra a correção da volatilidade?** | Não; indica somente o comportamento de `pct_change()` em um vetor de teste. A consequência sobre dados reais deve ser mensurada na nova execução de 07, com comparação por fundos, janelas e atributos. |
+| **A reprodução do núcleo é a contribuição principal do doutorado?** | Não; a reprodução constitui base controlada. O incremento 24–42 sobre texto, explicabilidade e alocação após custos continua como contribuição a ser avaliada. |
+
+### 25.4. Pendências de comprovação e divergências explícitas
+
+1. **[T vs artefato não anexado]** Saídas de terminal nomeiam manifestos `02_achatar_validar_dados_brutos__20261025T173342Z.json`, `03_construir_painel_semanal_amplo__20261025T173847Z.json` e `03_construir_painel_semanal_amplo__20261025T190229Z.json`; **não foram abertos aqui**. Confirmar diretórios, checksums de entrada/saída, ambiente efetivo e timestamps somente após inspeção dos próprios JSONs.
+2. **[C vs [M] pendente]** Diff de uma linha do 03 foi mostrado no terminal; salvar arquivo de patch, hash do script corrigido e, idealmente, o hash `config/config.yaml`; conferir se o código versionado no VS Code/Windows diverge intencionalmente da cópia WSL. Não declarar hash pré-patch como hash do patch.
+3. **[P]** Comparar **Windows pré-patch vs Ubuntu pós-patch** sobre todas as colunas, além de conferir se só datas de disponibilidade mudaram no novo painel frente ao baseline. O teste de seis casos é necessário, mas não prova sozinho todo o universo.
+4. **[P]** Reler e confrontar `03_disponibilidade_dai.csv`, `03_auditoria_empates_versao_historico.csv`, `03_cotacoes_duplicatas_identicas.csv` e `03_semana_final_incompleta.csv`, hashes e identidade das seis competências, se anexados.
+5. **[H vs [T]]** Fechamento 24/10 marcou 04–06 como concluídos e 07 como pendente; em 25/10 somente 02 e 03 foram efetivamente reexecutados no Ubuntu. O simples achado de `07_features.parquet`/`07_registro_features.csv` não esclarece proveniência e não autoriza tratá-los como resultados pós-patch.
+6. **[P]** Confirmar que a interpretação de `n_versoes` em relatórios/linhagem esteja escrita como contagem de registros e distinguir os dois mecanismos: `Versao` diferente versus empate de `Versao` com `Data_Entrega` diferente.
+7. **[P]** O problema de `pct_change` do 07 ainda exige reexecução real e quantificação das diferenças nas features. A cifra histórica 354.105 não deve ser transplantada como se tivesse sido medida novamente.
+8. **[P]** Nenhuma inspeção de arquivo final do 04 após a última correção, nem logs de execução nova do 05/06/07, foi relatada. Não avançar para 08 enquanto o 07 não for validado.
+
+---
+
+## Ponto de retomada da próxima sessão
+
+**Fechamento vigente de 25/10/2026 [T]:** WSL Ubuntu 24.04.5 e venv Python 3.12.3 ativos em `~/projetos/Doutorado_Gilberto`; 11 versões congeladas conferidas; backup `archive/baseline_pre_reexecucao_20261025/` preserva `processed`, `interim`, `outputs` anteriores; **02 reexecutado e conferido**, **02c mantido**, **03 reexecutado duas vezes, com correção do empate CVM e verificação de seis datas**. Último comando **realmente executado** e enviado: auditoria de seis competências no relatório `03_disponibilidade_dai.csv` com **`Casos corretos: 6 de 6`**. **O script 04 ainda NÃO foi reexecutado após essa correção.**
+
+### Abertura no VS Code / PowerShell e primeiro comando — ainda futuro [P]
+
+**Contexto correto de execução:** usar o **terminal Ubuntu/WSL integrado ao VS Code**, com a **cópia Linux** do projeto. No PowerShell do Windows, se for necessário entrar primeiro no Linux, o primeiro comando é simplesmente:
+
+```powershell
+wsl
+```
+
+No **terminal Ubuntu**, o **primeiro comando de trabalho** é:
+
+```bash
+cd ~/projetos/Doutorado_Gilberto
+```
+
+Em seguida, executar **individualmente**:
+
+```bash
+source .venv_glaciano/bin/activate
+```
+
+```bash
+python --version
+```
+
+**Conferência esperada:** `Python 3.12.3`, terminal `(.venv_glaciano)` e diretório do projeto Linux; se estiver em `/mnt/c/...` ou em Python do Windows, **não iniciar o pipeline** até corrigir o contexto.
+
+### Primeira ação técnica pendente: formalizar o patch do 03 [P]
+
+O `diff` já foi **visto** na sessão anterior, mas o arquivo de patch e o hash corrigido **ainda não foram comprovadamente gerados**. Execute em sequência, cada comando em **uma única linha**:
+
+```bash
+diff -u archive/baseline_pre_reexecucao_20261025/03_script_original_antes_desempate.py scripts/03_construir_painel_semanal_amplo.py > outputs/reports/03_correcao_desempate.patch
+```
+
+**Observação:** a saída silenciosa é esperada pela redireção; como `diff` encontrou diferenças, seu exit code normal pode ser **1** (isso não é falha de gravação). Confirmar conteúdo com:
+
+```bash
+cat outputs/reports/03_correcao_desempate.patch
+```
+
+**Esperado:** uma única mudança da ordenação de `Versao` para `["Versao", "Data_Entrega"]`, com `kind="stable"`; nenhuma alteração adicional no código científico.
+
+```bash
+sha256sum scripts/03_construir_painel_semanal_amplo.py > outputs/reports/03_script_corrigido_sha256.txt
+```
+
+```bash
+cat outputs/reports/03_script_corrigido_sha256.txt
+```
+
+**Esperado:** hash real da **versão corrigida**, que será diferente do valor pré-patch `0f7f02...17ce6fc` e deverá ser preservado junto ao diário/commit. Opcionalmente registrar o hash do `config/config.yaml`, sem copiar segredos:
+
+```bash
+sha256sum config/config.yaml
+```
+
+### Segunda ação: reexecutar e auditar o script 04 [P]
+
+**Somente se o patch estiver correto e a base 03 de 162.017 × 104 continuar disponível**, no mesmo terminal Ubuntu:
+
+```bash
+set -o pipefail
+```
+
+```bash
+python scripts/04_auditar_painel_amplo.py --force 2>&1 | tee outputs/reports/reexecucao_04_glaciano.log
+```
+
+**Conferir imediatamente, antes de seguir ao 05:**
+
+- `echo $?` deve indicar **0** na sessão em que `set -o pipefail` permaneceu ativo, **sem traceback**.
+- Seção de auditoria de chaves: `(FII, week)` únicos, sextas-feiras válidas, ausência de chaves vazias, datas dentro da janela e ordenação temporal; as **6 verificações** do baseline eram todas OK, mas o resultado novo só estará comprovado com a execução atual.
+- Cobertura, flags e extremos: comparar com baseline de 24/10 (102 variáveis; mediana 90,7%; flags, 46.107 sinalizações de extremos), **sem presumir igualdade**. Não confundir flag, linha de relatório e observação distinta; não excluir outliers automaticamente.
+- Relatórios de saída: `outputs/reports/04_auditoria_cobertura.csv`, `04_flags_qualidade.csv`, `04_validacao_chaves_painel.csv` e `04_extremos.csv`; procurar manifesto e log **da nova execução**, preservar qualquer divergência em relação a `archive/baseline_pre_reexecucao_20261025/outputs/reports/`.
+- Caso o 04 apresente mudanças decorrentes das 18 células temporais do 03, classificá-las por regra/variável; se houver violação de integridade, **parar antes do 05** e investigar.
+
+Uma verificação inicial útil, **somente depois de rodar 04**, é:
+
+```bash
+diff -qr outputs/reports archive/baseline_pre_reexecucao_20261025/outputs/reports | grep '/04_'
+```
+
+**Interpretação:** ausência de linhas indica que o `diff` não encontrou diferenças com esse filtro; diferenças podem requerer investigação de valores e metadados. Saída vazia do `grep` pode retornar código **1** por falta de correspondência, o que **não** é erro de execução do script 04. Não usar esse último `echo $?` para inferir status do pipeline: conferir o retorno **imediatamente após a linha do `tee`**.
+
+### Sequência posterior condicionada — NÃO EXECUTADA em 25/10 [P]
+
+1. **05 — universo operacional:** reexecutar `python scripts/05_construir_painel_mercado_minimo.py --force` **após** seis chaves do 04 aprovadas; comparar os cenários `U0_26_13` e `S5_sem_atividade_recente` ao baseline (346/356 FIIs; 87.851/89.279 observações elegíveis), sem inferir resultados novos antecipadamente.
+2. **06 — macro:** antes de executar, validar leitura dos oito caches `data/raw/macro/`; executar `python scripts/06_integrar_macro_financeiro.py --force` **sem `--recoletar`** somente após 05 aprovado e conferência de que o cache evita rede; verificar seis séries, disponibilidades e as três invariantes antileakage. Se o código tentar rede por cache faltante, **interromper** e diagnosticar, não recompor a vintage silenciosamente.
+3. **07 — features:** o arquivo `07_features.parquet` anterior já foi preservado no baseline; somente depois de 06 aprovado, executar `python scripts/07_gerar_features_temporais.py --force` com log. Conferir realinhamento `as-of` de D/A/I, zero uso de informação futura e de competências sem entrega, ausência de retrocesso temporal e linhagem `predictive_eligible`. **Mensurar** a divergência de volatilidade associada ao `pct_change` em dados reais sob Pandas 3.0.5; não afirmar resultado antes da execução.
+4. **08 e seguintes:** somente com 07 auditado, avaliar targets multi-horizonte e propagação de contaminação de proventos (`08`), splits walk-forward (`09`), pré-processamento exclusivo no treino (`10`), núcleo 11–23 e contribuições 24–42, sempre com a mesma fronteira científica entre legado e doutorado.
+
+**Bloqueios remanescentes:** ausência de inspeção independente dos manifestos `02/03` de 25/10; ausência do SHA-256 **pós-patch**; proveniência exata do artefato `07_features.parquet` pré-existente não verificada; ausência de retorno do **novo 04**; necessidade de verificar efeito do novo 03 no mascaramento temporal do 07; diferenças de ambiente Windows/Ubuntu e a política de “última entrega” deverão ser relatadas como limitações/versionamento, não eliminadas do texto para forçar identidade numérica.
+
+**Regra para a próxima atualização:** anexar este **arquivo mestre cumulativo completo**, os novos logs/manifestos e relatórios relevantes, sem anexar credenciais. Acrescentar eventos posteriores em novas seções cronológicas; **não modificar resultados históricos**, não converter comandos planejados em executados e não afirmar resultados de predição, SHAP ou alocação sem saída empírica real.

@@ -1,0 +1,28 @@
+CD07b_A_diag_r4c 1.0.0 - diagnostico complementar D1a (rodada unica) - 2026-11-28T14:22:52+00:00
+duracao: 0.16 h; pedidos: 502
+
+acionista.com.br [noticias3]: noticias3_3_de_3; contagem nenhuma ; noticias 3 (paywall 0, com data 3); mais antigo 2023-02-14T18:00:00+00:00; 4 pedidos; candidatas da amostra contada do r4: 30
+bloomberglinea.com.br [sitemaps]: sitemap_amostra_50_de_1879; contagem estimativa 75; noticias 0 (paywall 0, com data 0); mais antigo 2023-01-03T15:00:00+00:00; 61 pedidos
+caminhoparariqueza.com.br [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 11 pedidos
+capitalaberto.com.br [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 8 pedidos
+clicagoias.com.br [api_tipo_exata]: api_exata_exata; contagem exata 184; noticias 0 (paywall 0, com data 0); mais antigo 2024-06-06T16:49:39+00:00; 44 pedidos
+cnnbrasil.com.br [sitemaps]: sitemap_amostra_50_de_547; contagem estimativa 66; noticias 0 (paywall 0, com data 0); mais antigo -; 59 pedidos
+correio.rac.com.br [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 8 pedidos
+economia.estadao.com.br [sitemaps]: sitemap_amostra_49_de_6119; contagem estimativa 874; noticias 0 (paywall 0, com data 0); mais antigo -; 61 pedidos
+fiibrasil.com [api_categoria_exata]: api_categoria_exata; contagem exata 2; noticias 0 (paywall 0, com data 0); mais antigo 2023-11-30T14:31:56+00:00; 8 pedidos; categorias 15
+fiibrasil.com.br [listagem_exata]: listagem_exata; contagem exata 9; noticias 0 (paywall 0, com data 0); mais antigo -; 53 pedidos
+folha.uol.com.br [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 11 pedidos
+inteligenciafinanceira.com.br [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 11 pedidos
+investidor10.com.br [sitemaps]: sitemap_exato_filhos; contagem exata 1137; noticias 0 (paywall 0, com data 0); mais antigo -; 31 pedidos
+investidorinstitucional.com.br [api_amostra30]: api_amostra30_25_de_175_paginas; contagem estimativa 107; IC95% 150 a 305; noticias 30 (paywall 15, com data 0); mais antigo 2012-11-28T10:00:00+00:00; 56 pedidos; 15 de 30 itens de FII abertos sem paywall
+istoedinheiro.com.br [sitemaps]: sitemap_exato_urlset; contagem exata 7; noticias 0 (paywall 0, com data 0); mais antigo -; 10 pedidos
+statusinvest.com.br [noticias3]: noticias3_3_de_3; contagem nenhuma ; noticias 3 (paywall 0, com data 3); mais antigo 2026-02-13T19:28:51+00:00; 4 pedidos; candidatas da amostra contada do r4: 33
+tc.com.br [r4]: r4_traders.com.br; contagem exata 37; noticias 3 (paywall 0, com data 3); mais antigo 2026-03-31T12:38:21+00:00; 10 pedidos
+trademarketbrasil.com.br [api_amostra30]: api_amostra30_26_de_345_paginas; contagem estimativa 412; IC95% 289 a 587; noticias 0 (paywall 0, com data 0); mais antigo 2020-08-26T12:29:08+00:00; 27 pedidos
+uqbar.com.br [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 9 pedidos
+valor.com.br [segue]: segue_valor.globo.com; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 0 pedidos; redireciona para o mesmo artigo em valor.globo.com (F5): segue a decisao dele
+valor.globo.com [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 8 pedidos
+valorinveste.globo.com [sitemaps]: sitemap_sem_contagem; contagem nenhuma ; noticias 0 (paywall 0, com data 0); mais antigo -; 8 pedidos
+
+A decisao (lista v1.1) sai depois, com as regras C7 (>= 100 exata, >= 200 estimativa), F4, F6 e a regra
+da rodada unica: sem contagem, o site sai como nao recuperado (C6).

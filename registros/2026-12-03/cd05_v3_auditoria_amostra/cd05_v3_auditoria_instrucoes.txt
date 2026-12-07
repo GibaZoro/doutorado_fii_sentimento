@@ -1,0 +1,17 @@
+AUDITORIA V8' E V9' DO CD05 v3 (fundos novos) - como rotular
+
+Abra auditoria_cd05_v3.html no navegador. Cada item tem uma pergunta; escolha o rotulo (teclas 1 a 5) e, se
+quiser, escreva uma observacao. O progresso fica salvo no navegador. No fim, clique em "Baixar CSV rotulado"
+(arquivo cd05_v3_auditoria_rotulada.csv, na pasta Downloads).
+
+S (itens 1 a 30, V8') - A unidade em destaque e uma frase integra? (igual a Q1 das diretrizes v2)
+  OK        comeca e termina onde a frase, ou o item, comeca e termina (vale para item, nota e aviso completos)
+  CORTADA   comeca ou termina no meio de outra frase, ou depende de um trecho que falta
+  GRUDADAS  trechos de partes diferentes juntados: duas frases, titulo colado na frase, colunas ou tabela misturadas
+  ILEGIVEL  nao da para ler: letras espacadas, codificacao quebrada, lixo de OCR
+  INCERTO   so em duvida real, com observacao
+  So importa a fronteira da unidade; o conteudo nao importa. Criterio: OK >= 0,90 (INCERTO conta como nao).
+
+C (itens 31 a 60, V9') - A reapresentacao (direita) substitui corretamente a versao anterior (esquerda)?
+  MESMO_DOCUMENTO, ARQUIVO_TROCADO (contam como ligacao certa), DOCUMENTO_DIFERENTE, INCERTO.
+  Criterio: (MESMO_DOCUMENTO + ARQUIVO_TROCADO) >= 0,90 (INCERTO conta como nao).

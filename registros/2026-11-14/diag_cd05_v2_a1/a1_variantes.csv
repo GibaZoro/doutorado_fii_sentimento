@@ -1,0 +1,5 @@
+regra,unidades_retiradas,chars_retirados,narrativa_chars_g1g2,docs_principais_sem_narrativa,frac_chars_base_v1
+A1 aprovada (sem posicao),18456,1064231,20826883,80,0.0474
+"A1 com posicao, k=1",2055,171156,21455901,80,0.0076
+"A1 com posicao, k=2",3979,315825,21313170,80,0.0141
+"A1 com posicao, k=3",5841,476002,21158376,80,0.0212

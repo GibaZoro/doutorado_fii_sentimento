@@ -1,0 +1,35 @@
+AUDITORIA V6-V9 DO CD05 - como rotular (rotulagem cega)
+
+Cada linha traz uma pergunta (A, B ou C). Preencha so a coluna "rotulo" (e, se quiser, "observacao").
+Nao altere as outras colunas. As linhas da pergunta A estao embaralhadas de proposito.
+
+PERGUNTA A - A frase traz avaliacao ou perspectiva sobre o fundo ou o mercado?
+  AVALIATIVA      expressa julgamento, opiniao, expectativa ou perspectiva (da gestao ou de terceiros)
+                  sobre o fundo, seus ativos, resultados, cotistas ou o mercado; inclui fato descrito com
+                  termo de valor (melhora, piora, positivo, desafiador, acima/abaixo do esperado).
+  NAO_AVALIATIVA  fato, numero, descricao, procedimento, dado cadastral ou aviso legal sem avaliacao.
+  ILEGIVEL        texto truncado ou ilegivel que impede o julgamento.
+
+PERGUNTA B - A unidade e uma frase inteira? Use "contexto_antes" e "contexto_depois".
+  FRASE_INTEIRA   frase (ou item de lista) completa: comeca e termina onde a frase comeca e termina.
+  FRASE_CORTADA   falta um pedaco no inicio ou no fim (a frase continua na unidade vizinha).
+  FRASES_GRUDADAS contem duas ou mais frases que deveriam estar separadas, ou texto de colunas/tabelas
+                  misturado a frase.
+  NAO_E_FRASE     titulo, cabecalho, rodape, numero solto ou linha de tabela.
+  Criterio pre-registrado: proporcao de FRASE_INTEIRA >= 0,90 sobre todas as unidades auditadas.
+
+PERGUNTA C - A reapresentacao substitui corretamente a versao anterior? Use "metadados" (categoria,
+tipo, especie, data de referencia e versoes do FNET) e o inicio dos dois textos.
+  MESMO_DOCUMENTO      nova versao do mesmo documento: mesmo assunto e conteudo, possivelmente corrigido,
+                       complementado, registrado em cartorio ou com outra extracao (OCR x texto nativo).
+  ARQUIVO_TROCADO      uma das versoes nao corresponde ao tipo/especie/data indicados (ex.: relatorio de
+                       outro mes ou de outro fundo, outro anexo da assembleia) e a reapresentacao corrige o
+                       envio. Conta como ligacao certa.
+  DOCUMENTO_DIFERENTE  sao dois documentos legitimos e distintos: a versao anterior deveria continuar valendo.
+  INCERTO              nao da para decidir com o trecho exibido.
+  Criterio pre-registrado: proporcao de ligacoes certas (MESMO_DOCUMENTO + ARQUIVO_TROCADO) >= 0,90.
+
+Criterio da pergunta A (so as linhas sorteadas entre as marcadas "padrao entre FIIs", V6):
+proporcao de AVALIATIVA <= 0,10. As demais linhas da pergunta A (V7) sao descritivas.
+Ao terminar, salve como CSV e rode:
+  python scripts/cd05_selecionar_segmentar_fnet.py --estagio avaliar --auditoria <csv> [--write]

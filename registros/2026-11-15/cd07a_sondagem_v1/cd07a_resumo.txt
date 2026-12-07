@@ -1,0 +1,81 @@
+CD07a 1.0.0 - sondagem de noticias e opinioes (ate 2026-11-15)
+FIIs: 346 tickers; 549 nomes para busca (menor confianca)
+
+M1: ok
+M2: ok
+M3: ok
+M4: ok
+M5: ok
+
+Estimativas por ano (mencoes a tickers dos FIIs; total = arquivos do ano x media da amostra; IC 95% bootstrap):
+  gdelt_url      2015: amostra 0 em 46/29974 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2016: amostra 0 em 52/34919 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2017: amostra 0 em 52/30569 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2018: amostra 0 em 53/33220 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2019: amostra 0 em 51/34981 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2020: amostra 0 em 52/32232 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2021: amostra 0 em 53/34310 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2022: amostra 0 em 52/34965 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2023: amostra 0 em 52/34833 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2024: amostra 0 em 52/35132 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_url      2025: amostra 2 em 50/33350 arquivos -> estimativa 1334.0 (IC 0.0-3335.0)
+  gdelt_url      2026: amostra 1 em 46/30580 arquivos -> estimativa 664.8 (IC 0.0-1994.3)
+  gdelt_titulo   2015: amostra 0 em 46/29974 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2016: amostra 0 em 52/34919 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2017: amostra 0 em 52/30569 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2018: amostra 0 em 53/33220 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2019: amostra 0 em 51/34981 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2020: amostra 0 em 52/32232 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2021: amostra 0 em 53/34310 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2022: amostra 0 em 52/34965 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2023: amostra 0 em 52/34833 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2024: amostra 0 em 52/35132 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  gdelt_titulo   2025: amostra 2 em 50/33350 arquivos -> estimativa 1334.0 (IC 0.0-3335.0)
+  gdelt_titulo   2026: amostra 1 em 46/30580 arquivos -> estimativa 664.8 (IC 0.0-1994.3)
+  ccnews_titulo  2016: amostra 0 em 2/207 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2017: amostra 0 em 2/1583 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2018: amostra 0 em 2/2613 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2019: amostra 0 em 2/3536 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2020: amostra 0 em 2/5395 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2021: amostra 0 em 2/6605 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2022: amostra 0 em 2/7956 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2023: amostra 0 em 2/8318 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2024: amostra 0 em 2/6224 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2025: amostra 0 em 2/5988 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_titulo  2026: amostra 0 em 2/3909 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2016: amostra 0 em 2/207 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2017: amostra 0 em 2/1583 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2018: amostra 0 em 2/2613 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2019: amostra 0 em 2/3536 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2020: amostra 0 em 2/5395 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2021: amostra 0 em 2/6605 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2022: amostra 0 em 2/7956 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2023: amostra 0 em 2/8318 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2024: amostra 0 em 2/6224 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2025: amostra 0 em 2/5988 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_corpo   2026: amostra 0 em 2/3909 arquivos -> estimativa 0.0 (IC 0.0-0.0)
+  ccnews_nome    2016: amostra 3 em 2/207 arquivos -> estimativa 310.5 (IC 207.0-414.0)
+  ccnews_nome    2017: amostra 2 em 2/1583 arquivos -> estimativa 1583.0 (IC 0.0-3166.0)
+  ccnews_nome    2018: amostra 4 em 2/2613 arquivos -> estimativa 5226.0 (IC 2613.0-7839.0)
+  ccnews_nome    2019: amostra 2 em 2/3536 arquivos -> estimativa 3536.0 (IC 0.0-7072.0)
+  ccnews_nome    2020: amostra 5 em 2/5395 arquivos -> estimativa 13487.5 (IC 5395.0-21580.0)
+  ccnews_nome    2021: amostra 3 em 2/6605 arquivos -> estimativa 9907.5 (IC 6605.0-13210.0)
+  ccnews_nome    2022: amostra 1 em 2/7956 arquivos -> estimativa 3978.0 (IC 0.0-7956.0)
+  ccnews_nome    2023: amostra 7 em 2/8318 arquivos -> estimativa 29113.0 (IC 16636.0-41590.0)
+  ccnews_nome    2024: amostra 2 em 2/6224 arquivos -> estimativa 6224.0 (IC 0.0-12448.0)
+  ccnews_nome    2025: amostra 1 em 2/5988 arquivos -> estimativa 2994.0 (IC 0.0-5988.0)
+  ccnews_nome    2026: amostra 13 em 2/3909 arquivos -> estimativa 25408.5 (IC 11727.0-39090.0)
+
+V-N1 preliminar (criterio da CD07: >= 25% das semanas-FII com noticia nova -> sinal por fundo):
+  ccnews_nome   : 0.0049  (2017-2026; aproximacao de Poisson sobre estimativas da amostra; mencoes sem remover duplicatas nem conferir vinculo; denominador = todos os FIIs x todas as semanas)
+  gdelt_titulo  : 0.0008  (2017-2026; aproximacao de Poisson sobre estimativas da amostra; mencoes sem remover duplicatas nem conferir vinculo; denominador = todos os FIIs x todas as semanas)
+  gdelt_url     : 0.0008  (2017-2026; aproximacao de Poisson sobre estimativas da amostra; mencoes sem remover duplicatas nem conferir vinculo; denominador = todos os FIIs x todas as semanas)
+
+Previa da V-N3: 43 ponteiros, 26 com data declarada; captura - declarada (h): mediana 8.656666666666666, p10 0.8343055555555556, p90 27756.37708333333; data incoerente 0.0; captura tardia (> 7 dias) 0.1538
+  Wayback - WARC (h): n 0, mediana None, fracao com Wayback antes None
+CVM: 5294 noticias; 65 com termo de FII; 0 com ticker; paginas sem licenca: 0
+Dataset lucasalmda/pt-br-financial-news-sentiment: 56498 registros; 3 com ticker no titulo; 5 na descricao; 85 com termo de FII
+Inventario do Hugging Face: 130 datasets (licenca do texto a conferir manualmente)
+
+Leitura: numeros preliminares para a decisao da CD07 (sinal por fundo ou setorial); a decisao final usa a coleta,
+com duplicatas removidas e vinculo conferido (V-N2).

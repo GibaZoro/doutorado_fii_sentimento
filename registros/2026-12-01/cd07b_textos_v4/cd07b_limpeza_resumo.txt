@@ -1,0 +1,42 @@
+CD07b_limpeza_v1 1.0.2 (L1a_L2a) - 2026-12-01T12:29:36+00:00 - 42315 paginas em 76 s
+paginas: 42315; no corpus: 41298; escopo video (L2a): 2630
+L1a: paginas com linhas candidatas 8053; com remocao 8025; na trava 28
+linhas removidas: chamada 6349; rotulo de publicidade 3151; padrao e repeticao 3494; caracteres 786328 de 118150175 (0.67%)
+campos do texto recalculados: 8025 paginas com sha256 novo; marca F4a (trecho repetido) em 0 paginas na v3 e 0 na v4
+
+Por fonte:
+  acionista: corpus 2731; video 0; com remocao 75; trava 4 de 79; linhas 13/4/87; 0.16% dos caracteres
+  borainvestir: corpus 159; video 0; com remocao 1; trava 0 de 1; linhas 1/0/0; 0.0% dos caracteres
+  bpmoney: corpus 411; video 0; com remocao 20; trava 0 de 20; linhas 22/0/0; 0.17% dos caracteres
+  capitalist: corpus 166; video 0; com remocao 9; trava 0 de 9; linhas 9/0/0; 0.15% dos caracteres
+  capitalizo: corpus 815; video 424; com remocao 18; trava 0 de 18; linhas 1/0/17; 0.1% dos caracteres
+  clicagoias: corpus 184; video 0; com remocao 0; trava 0 de 0; linhas 0/0/0; 0.0% dos caracteres
+  clubefiinews: corpus 1345; video 0; com remocao 76; trava 0 de 76; linhas 89/0/6; 0.2% dos caracteres
+  daytradebrasil: corpus 2882; video 2206; com remocao 899; trava 24 de 923; linhas 23/0/1433; 4.19% dos caracteres
+  empiricus: corpus 542; video 0; com remocao 62; trava 0 de 62; linhas 34/0/32; 0.43% dos caracteres
+  exame: corpus 453; video 0; com remocao 33; trava 0 de 33; linhas 21/0/15; 0.17% dos caracteres
+  fiis: corpus 11148; video 0; com remocao 1085; trava 0 de 1085; linhas 1459/2/485; 0.33% dos caracteres
+  forbes: corpus 125; video 0; com remocao 24; trava 0 de 24; linhas 21/0/9; 0.34% dos caracteres
+  fundsexplorer: corpus 1476; video 0; com remocao 0; trava 0 de 0; linhas 0/0/0; 0.0% dos caracteres
+  guiadoinvestidor: corpus 191; video 0; com remocao 8; trava 0 de 8; linhas 10/0/6; 0.2% dos caracteres
+  infomoney: corpus 3297; video 0; com remocao 3232; trava 0 de 3232; linhas 2900/3140/363; 1.66% dos caracteres
+  investidor10: corpus 977; video 0; com remocao 724; trava 0 de 724; linhas 754/0/0; 2.2% dos caracteres
+  investnews: corpus 252; video 0; com remocao 66; trava 0 de 66; linhas 69/0/5; 0.25% dos caracteres
+  mercadohoje: corpus 305; video 0; com remocao 33; trava 0 de 33; linhas 47/1/10; 0.12% dos caracteres
+  moneytimes: corpus 3858; video 0; com remocao 784; trava 0 de 784; linhas 420/0/506; 1.53% dos caracteres
+  monitordomercado: corpus 233; video 0; com remocao 9; trava 0 de 9; linhas 0/0/12; 0.45% dos caracteres
+  neofeed: corpus 100; video 0; com remocao 2; trava 0 de 2; linhas 0/0/2; 0.05% dos caracteres
+  nordesteinvesting: corpus 648; video 0; com remocao 1; trava 0 de 1; linhas 1/0/0; 0.0% dos caracteres
+  nordinvestimentos: corpus 416; video 0; com remocao 17; trava 0 de 17; linhas 9/0/8; 0.09% dos caracteres
+  orionresearch: corpus 967; video 0; com remocao 7; trava 0 de 7; linhas 1/1/5; 0.02% dos caracteres
+  statusinvest: corpus 1433; video 0; com remocao 3; trava 0 de 3; linhas 3/0/0; 0.01% dos caracteres
+  suno: corpus 6184; video 0; com remocao 837; trava 0 de 837; linhas 442/3/493; 0.38% dos caracteres
+
+V-E2d:
+  mesmas_paginas: ok (42315 v3; 42315 v4)
+  texto_v4_e_v3_menos_as_linhas_removidas: ok (0 paginas com diferenca)
+  aviso_legal_e_cotacoes_ficam: ok (0 linhas protegidas removidas)
+  condicao3_so_com_repeticao: ok (0 linhas sem repeticao)
+  trava_ate_um_terco_por_fonte: ok (nenhuma fonte acima de 1/3)
+  sha256_e_tamanho_do_texto_v4: ok (0 paginas com sha256 ou tamanho errado; 0 paginas sem remocao com sha256 diferente do da v3)
+V-E2d: APROVADA

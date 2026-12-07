@@ -1,0 +1,36 @@
+CD07b_VN6_v1 1.0.0 - V-N6 - 2026-11-30T13:11:50+00:00
+
+amostra principal: 51 de 60 paginas completas e sem lixo (0.8500); Wilson 95%: 0.7389 a 0.9190
+criterio (fixado antes): proporcao >= 0.9 e Wilson inferior >= 0.8
+V-N6: REPROVADA
+estimativa ponderada pelo volume das fontes (descritiva): 0.8789
+motivos na principal: {'incompleto': 4, 'com_lixo': 9, 'nao_noticia': 0, 'titulo_errado': 9}
+
+Por fonte:
+  [principal] acionista: 3 de 3 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] borainvestir: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] bpmoney: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] capitalist: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] capitalizo: 1 de 2 ok; incompleto 0; lixo 1; nao e noticia 0; titulo errado 0
+  [principal] clicagoias: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] clubefiinews: 2 de 2 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] daytradebrasil: 0 de 4 ok; incompleto 4; lixo 4; nao e noticia 0; titulo errado 0
+  [principal] empiricus: 2 de 2 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] exame: 2 de 2 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] fiis: 10 de 10 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 1
+  [principal] forbes: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] fundsexplorer: 2 de 2 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 2
+  [principal] guiadoinvestidor: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] infomoney: 4 de 4 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] investidor10: 0 de 2 ok; incompleto 0; lixo 2; nao e noticia 0; titulo errado 0
+  [principal] investnews: 0 de 1 ok; incompleto 0; lixo 1; nao e noticia 0; titulo errado 1
+  [principal] mercadohoje: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] moneytimes: 4 de 4 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] monitordomercado: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] neofeed: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] nordesteinvesting: 2 de 2 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0
+  [principal] nordinvestimentos: 1 de 1 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 1
+  [principal] orionresearch: 1 de 2 ok; incompleto 0; lixo 1; nao e noticia 0; titulo errado 2
+  [principal] statusinvest: 2 de 2 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 1
+  [principal] suno: 6 de 6 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 1
+  [extra_regra_propria] mercadohoje: 10 de 10 ok; incompleto 0; lixo 0; nao e noticia 0; titulo errado 0

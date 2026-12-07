@@ -1,0 +1,21 @@
+CD07b_diag_l3 1.0.0 - 2026-12-01T21:56:47+00:00 - 59 s
+entrada: data/text_corpus/staging/cd07b_textos_v4 (manifesto 18e7a6b1ce0d); ancoras 67fee9e1227a
+P1a: saem do principal para o escopo secundario: capitalizo 391, daytradebrasil 676 (total 1067); paginas do principal depois da P1a: 37601
+criterios: (i) >= 90% dos acertos com o primeiro acerto em >= 60% do texto; (ii) mediana do corte <= 20% da pagina; trava por pagina: corte > 35% ou sobra < 200 caracteres
+
+  acionista_mais_materias (cauda; acionista): 2601 paginas; nos ultimos 40%: 0.7%; corte mediana 78.65% e p90 89.58%; trava 2584 -> FICA DE FORA (menos de 90% dos acertos nos ultimos 40% do texto; mediana do corte acima de 20%)
+  acionista_clube (cauda; acionista): 1566 paginas; nos ultimos 40%: 80.9%; corte mediana 28.26% e p90 46.43%; trava 473 -> FICA DE FORA (menos de 90% dos acertos nos ultimos 40% do texto; mediana do corte acima de 20%)
+  acionista_filtro (cauda; acionista): 99 paginas; nos ultimos 40%: 92.9%; corte mediana 23.99% e p90 38.32%; trava 21 -> FICA DE FORA (mediana do corte acima de 20%)
+  acionista_estrategia (cauda; acionista): 1 paginas; nos ultimos 40%: 100.0%; corte mediana 12.26% e p90 12.26%; trava 0 -> ACEITA
+  orion_carteira (cauda; orionresearch): 279 paginas; nos ultimos 40%: 100.0%; corte mediana 9.02% e p90 12.35%; trava 0 -> ACEITA
+  clubefii_ferramenta (cauda; clubefiinews): 45 paginas; nos ultimos 40%: 75.6%; corte mediana 13.07% e p90 63.39%; trava 11 -> FICA DE FORA (menos de 90% dos acertos nos ultimos 40% do texto)
+  infomoney_mba (cauda; infomoney): 11 paginas; nos ultimos 40%: 18.2%; corte mediana 77.92% e p90 90.42%; trava 9 -> FICA DE FORA (menos de 90% dos acertos nos ultimos 40% do texto; mediana do corte acima de 20%)
+  infomoney_programa (cauda; infomoney): 88 paginas; nos ultimos 40%: 95.5%; corte mediana 6.83% e p90 17.21%; trava 4 -> ACEITA
+  nord_clique (cauda; nordinvestimentos): 1 paginas; nos ultimos 40%: 100.0%; corte mediana 32.85% e p90 32.85%; trava 0 -> FICA DE FORA (mediana do corte acima de 20%)
+  chamada_mais_materias (linha; todas): 2601 paginas; nos ultimos 40%: 0.7%; corte mediana 0.67% e p90 1.13%; trava 0 -> FICA DE FORA (menos de 90% dos acertos nos ultimos 40% do texto)
+  chamada_mais_sobre (linha; todas): 78 paginas; nos ultimos 40%: 100.0%; corte mediana 1.15% e p90 1.65%; trava 0 -> ACEITA
+  chamada_confira_aqui (linha; todas): 0 paginas; nos ultimos 40%: 0.0%; corte mediana 0.0% e p90 0.0%; trava 0 -> FICA DE FORA (sem acertos)
+  chamada_confira_link (linha; todas): 0 paginas; nos ultimos 40%: 0.0%; corte mediana 0.0% e p90 0.0%; trava 0 -> FICA DE FORA (sem acertos)
+  chamada_clique_acesse (linha; todas): 2 paginas; nos ultimos 40%: 50.0%; corte mediana 1.8% e p90 2.4%; trava 0 -> FICA DE FORA (menos de 90% dos acertos nos ultimos 40% do texto)
+
+ancoras aceitas: 4 de 14: acionista_estrategia, orion_carteira, infomoney_programa, chamada_mais_sobre

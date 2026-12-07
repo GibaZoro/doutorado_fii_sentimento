@@ -1,0 +1,1569 @@
+% REFERENCIAS CONSOLIDADAS - corpus textual de FIIs (doutorado de Gilberto de Melo Junior)
+% PARTE 2: noticias e opinioes (CD07, CD07a), indice de sentimento de mercado e fontes de dados. Acompanha REGISTRO_METODOLOGICO_ARTIGO_P2_NOTICIAS.md.
+% A PARTE 1 (FNET, CD01-CD06) esta em referencias_corpus_textual.bib. Dividido em 15/11/2026; chaves unicas entre as duas partes.
+% Prioridade de busca adotada: Information Sciences > outros periodicos Elsevier > outros periodicos.
+% Campos nao verificados foram omitidos ou marcados em 'note'. Conferir metadados antes da submissao.
+
+% ================= NOTICIAS DE FONTES ABERTAS - PROPOSTA CD07 (15/11/2026)
+% Niveis: [IS] Information Sciences; [Elsevier]; [outro]; [preprint]. Usada em PROPOSTA_CD07_noticias_fontes_abertas_v1.md.
+
+@article{tetlock2011stale,
+  author  = {Tetlock, Paul C.},
+  title   = {All the News That's Fit to Reprint: Do Investors React to Stale Information?},
+  journal = {The Review of Financial Studies},
+  volume  = {24},
+  number  = {5},
+  pages   = {1481--1512},
+  year    = {2011},
+  doi     = {10.1093/rfs/hhq141},
+  note    = {[outro] Staleness = similaridade textual com as 10 noticias anteriores da mesma empresa; retornos reagem menos a noticia velha}
+}
+
+@article{heston2017news,
+  author  = {Heston, Steven L. and Sinha, Nitish Ranjan},
+  title   = {News vs. Sentiment: Predicting Stock Returns from News Stories},
+  journal = {Financial Analysts Journal},
+  volume  = {73},
+  number  = {3},
+  pages   = {67--83},
+  year    = {2017},
+  doi     = {10.2469/faj.v73.n3.3},
+  note    = {[outro] Mais de 900 mil noticias; noticia diaria preve 1-2 dias, semanal preve um trimestre; relevante para o painel semanal}
+}
+
+@article{sinha2022sentfin,
+  author  = {Sinha, Ankur and Kedas, Satishwar and Kumar, Rishu and Malo, Pekka},
+  title   = {{SEntFiN} 1.0: Entity-aware sentiment analysis for financial news},
+  journal = {Journal of the Association for Information Science and Technology},
+  volume  = {73},
+  number  = {9},
+  pages   = {1314--1335},
+  year    = {2022},
+  doi     = {10.1002/asi.24634},
+  note    = {[outro] 10.753 manchetes; 2.847 com varias entidades, muitas com sentimentos conflitantes -> sentimento por entidade}
+}
+
+@article{kruger2017newsopinion,
+  author  = {Kr{\"u}ger, Katarina R. and Lukowiak, Anna and Sonntag, Jonathan and Warzecha, Saskia and Stede, Manfred},
+  title   = {Classifying news versus opinions in newspapers: Linguistic features for domain independence},
+  journal = {Natural Language Engineering},
+  volume  = {23},
+  number  = {5},
+  pages   = {687--707},
+  year    = {2017},
+  doi     = {10.1017/S1351324917000043},
+  note    = {[outro] Separacao noticia x opiniao com atributos linguisticos robustos a troca de jornal/dominio}
+}
+
+@inproceedings{rodier2020neardup,
+  author    = {Rodier, Simon and Carter, Dave},
+  title     = {Online Near-Duplicate Detection of News Articles},
+  booktitle = {Proceedings of the Twelfth Language Resources and Evaluation Conference (LREC 2020)},
+  pages     = {1242--1249},
+  address   = {Marseille, France},
+  publisher = {European Language Resources Association},
+  year      = {2020},
+  url       = {https://aclanthology.org/2020.lrec-1.156},
+  note      = {[outro] Deteccao online (so contra textos anteriores) de quase duplicatas; adapta shingling de Broder (1997)}
+}
+
+@inproceedings{salaheldeen2013carbon,
+  author    = {SalahEldeen, Hany M. and Nelson, Michael L.},
+  title     = {Carbon Dating the Web: Estimating the Age of Web Resources},
+  booktitle = {Proceedings of the 22nd International Conference on World Wide Web (WWW '13 Companion)},
+  pages     = {1075--1082},
+  address   = {Rio de Janeiro, Brazil},
+  year      = {2013},
+  isbn      = {978-1-4503-2038-2},
+  url       = {https://arxiv.org/abs/1304.5213},
+  note      = {[outro] Estimar data de criacao de paginas e dificil: estimativa para 75,90\% das URLs, valor correto em 32,78\%; justifica available_at = captura}
+}
+
+@article{tilly2021macro,
+  author  = {Tilly, Sonja and Ebner, Markus and Livan, Giacomo},
+  title   = {Macroeconomic forecasting through news, emotions and narrative},
+  journal = {Expert Systems with Applications},
+  volume  = {175},
+  pages   = {114760},
+  year    = {2021},
+  doi     = {10.1016/j.eswa.2021.114760},
+  note    = {[Elsevier] Emocoes do GDELT (GCAM) melhoram previsao de producao industrial e precos}
+}
+
+@article{shen2022gdelt,
+  author  = {Shen, Shulin and Xia, Le and Shuai, Yulin and Gao, Da},
+  title   = {Measuring news media sentiment using big data for {C}hinese stock markets},
+  journal = {Pacific-Basin Finance Journal},
+  volume  = {74},
+  pages   = {101810},
+  year    = {2022},
+  doi     = {10.1016/j.pacfin.2022.101810},
+  note    = {[Elsevier] Tom, otimismo, atencao (numero de noticias) e dispersao do GDELT preveem retorno e volatilidade}
+}
+
+@article{asquith2005analyst,
+  author  = {Asquith, Paul and Mikhail, Michael B. and Au, Andrea S.},
+  title   = {Information content of equity analyst reports},
+  journal = {Journal of Financial Economics},
+  volume  = {75},
+  number  = {2},
+  pages   = {245--282},
+  year    = {2005},
+  doi     = {10.1016/j.jfineco.2004.01.002},
+  note    = {[Elsevier] O texto (justificativas) do relatorio de analista traz informacao alem de recomendacao e preco-alvo; base da fase 2}
+}
+
+@article{oliveira2017microblogging,
+  author  = {Oliveira, Nuno and Cortez, Paulo and Areal, Nelson},
+  title   = {The impact of microblogging data for stock market prediction: Using {T}witter to predict returns, volatility, trading volume and survey sentiment indices},
+  journal = {Expert Systems with Applications},
+  volume  = {73},
+  pages   = {125--144},
+  year    = {2017},
+  doi     = {10.1016/j.eswa.2016.12.036},
+  note    = {[Elsevier] Sentimento e volume do Twitter relevantes para alguns retornos; avaliacao com janelas moveis e teste de Diebold-Mariano}
+}
+
+@article{kim2014message,
+  author  = {Kim, Soon-Ho and Kim, Dongcheol},
+  title   = {Investor sentiment from internet message postings and the predictability of stock returns},
+  journal = {Journal of Economic Behavior \& Organization},
+  volume  = {107},
+  pages   = {708--729},
+  year    = {2014},
+  doi     = {10.1016/j.jebo.2014.04.015},
+  note    = {[Elsevier] 32 milhoes de mensagens do Yahoo! Finance; sem evidencia de previsao de retornos (contraponto)}
+}
+
+@article{shapiro2022measuring,
+  author  = {Shapiro, Adam Hale and Sudhof, Moritz and Wilson, Daniel J.},
+  title   = {Measuring news sentiment},
+  journal = {Journal of Econometrics},
+  volume  = {228},
+  number  = {2},
+  pages   = {221--243},
+  year    = {2022},
+  doi     = {10.1016/j.jeconom.2020.07.053},
+  note    = {[Elsevier] Construcao e validacao de indice de sentimento de noticias}
+}
+
+@article{ruscheinsky2018media,
+  author  = {Ruscheinsky, Jessica Roxanne and Lang, Marcel and Sch{\"a}fers, Wolfgang},
+  title   = {Real estate media sentiment through textual analysis},
+  journal = {Journal of Property Investment \& Finance},
+  volume  = {36},
+  number  = {5},
+  pages   = {410--428},
+  year    = {2018},
+  doi     = {10.1108/JPIF-07-2017-0050},
+  note    = {[outro] Sentimento de manchetes antecede movimentos do mercado de REITs; dicionario de dominio supera o geral. Dados (conferido em 15/11/2026, resumo): cerca de 125 mil manchetes de Bloomberg, Financial Times, Forbes e Wall Street Journal, 2005-2015; fontes jornalisticas de acesso pago, sem dataset publicado}
+}
+
+@article{hausler2018news,
+  author  = {Hausler, Jochen and Ruscheinsky, Jessica and Lang, Marcel},
+  title   = {News-based sentiment analysis in real estate: a machine learning approach},
+  journal = {Journal of Property Research},
+  volume  = {35},
+  number  = {4},
+  pages   = {344--371},
+  year    = {2018},
+  doi     = {10.1080/09599916.2018.1551923},
+  note    = {[outro] Sentimento de noticias (SVM) preve retornos do mercado imobiliario securitizado e direto. Dados (conferido em 15/11/2026): manchetes da base S\&P Global Market Intelligence (SNL), cerca de 54 mil, 2005-2016 (versao ERES 2018); base comercial paga, cedida pelo provedor}
+}
+
+@mastersthesis{silva2026sentimentofii,
+  author = {Silva, Gisele Fonseca de Aguiar},
+  title  = {Sentimento do investidor e fundos imobili{\'a}rios brasileiros: uma an{\'a}lise entre tijolo e papel},
+  school = {Universidade Federal da Para{\'i}ba, Programa de P{\'o}s-Gradua{\c{c}}{\~a}o em Administra{\c{c}}{\~a}o},
+  year   = {2026},
+  type   = {Disserta{\c{c}}{\~a}o (Mestrado)},
+  url    = {https://repositorio.ufpb.br/jspui/handle/123456789/39418},
+  note   = {[outro] Dissertacao, sem revisao por pares de periodico. Orientador: Marcio Andre Veras Machado. FIIs do IFIX 2018-2024 (dados Economatica, 471 fundos); sentimento por indice agregado de proxies de mercado (ACP, estilo Baker e Wurgler), sem uso de texto. Consultado em 15/11/2026}
+}
+
+% --- Indice de sentimento de mercado como complemento do FNET (pergunta do usuario, 15/11/2026) ---
+
+@article{baker2006sentiment,
+  author  = {Baker, Malcolm and Wurgler, Jeffrey},
+  title   = {Investor sentiment and the cross-section of stock returns},
+  journal = {The Journal of Finance},
+  volume  = {61},
+  number  = {4},
+  pages   = {1645--1680},
+  year    = {2006},
+  doi     = {10.1111/j.1540-6261.2006.00885.x},
+  note    = {[outro] Indice de sentimento = primeiro componente principal de proxies de mercado (numero e retorno no primeiro dia de IPOs, desconto de fundos fechados, participacao de acoes nas emissoes, premio de dividendos). Conferir DOI}
+}
+
+@article{huang2015aligned,
+  author  = {Huang, Dashan and Jiang, Fuwei and Tu, Jun and Zhou, Guofu},
+  title   = {Investor Sentiment Aligned: A Powerful Predictor of Stock Returns},
+  journal = {The Review of Financial Studies},
+  volume  = {28},
+  number  = {3},
+  pages   = {791--837},
+  year    = {2015},
+  doi     = {10.1093/rfs/hhu080},
+  note    = {[outro] Indice por minimos quadrados parciais (PLS) remove ruido comum das proxies; R2 mensal 1,70\% dentro e 1,23\% fora da amostra, contra 0,30\% e 0,15\% do indice de Baker e Wurgler. Conferir DOI}
+}
+
+@article{jiang2019manager,
+  author  = {Jiang, Fuwei and Lee, Joshua and Martin, Xiumin and Zhou, Guofu},
+  title   = {Manager sentiment and stock returns},
+  journal = {Journal of Financial Economics},
+  volume  = {132},
+  number  = {1},
+  pages   = {126--149},
+  year    = {2019},
+  doi     = {10.1016/j.jfineco.2018.10.001},
+  note    = {[Elsevier] Sentimento dos gestores medido no texto de divulgacoes das empresas; correlacao de 0,13 com o indice alinhado de sentimento do investidor (versao de trabalho), ou seja, informacao complementar. Analogo do FNET (voz dos gestores) contra um indice de mercado. Conferir DOI e numeros na versao publicada}
+}
+
+@article{lin2009reit,
+  author  = {Lin, Crystal Yan and Rahman, Hamid and Yung, Kenneth},
+  title   = {Investor Sentiment and {REIT} Returns},
+  journal = {The Journal of Real Estate Finance and Economics},
+  volume  = {39},
+  number  = {4},
+  pages   = {450--471},
+  year    = {2009},
+  note    = {[outro] Sentimento do investidor afeta retornos de REITs. DOI a conferir}
+}
+
+% --- Artigos recentes achados no Portal CAPES (busca "Manager sentiment and stock returns" e afins, 15/11/2026). Metadados do resumo da lista; conferir volume, paginas e DOI ---
+
+@article{xu2022managernews,
+  author  = {Xu, Yongan and Liang, Chao and Li, Yan and Huynh, Toan L. D.},
+  title   = {News sentiment and stock return: Evidence from managers' news coverages},
+  journal = {Finance Research Letters},
+  year    = {2022},
+  note    = {[Elsevier] Sentimento dos gestores medido no tom das noticias sobre eles; preve o retorno do mes seguinte dentro e fora da amostra e acrescenta informacao aos preditores economicos}
+}
+
+@article{chen2023employee,
+  author  = {Chen, Jian and Tang, Guohao and Yao, Jiaquan and Zhou, Guofu},
+  title   = {Employee sentiment and stock returns},
+  journal = {Journal of Economic Dynamics and Control},
+  year    = {2023},
+  note    = {[Elsevier] Indice de sentimento dos funcionarios que complementa os de investidor e gestor; preve retornos mensais e semanais dentro e fora da amostra. Apoia o argumento de vozes complementares}
+}
+
+@article{gambarelli2025news,
+  author  = {Gambarelli, Luca and Muzzioli, Silvia},
+  title   = {News sentiment indicators and the cross-section of stock returns in the {E}uropean stock market},
+  journal = {International Review of Economics \& Finance},
+  year    = {2025},
+  note    = {[Elsevier] Indicadores de sentimento de noticias e retornos em corte transversal, empresas da zona do euro, 2010-2021}
+}
+
+@article{chiang2023reit,
+  author  = {Chiang, Shu Ling and Tsai, Ming Shann},
+  title   = {Analyses for the effects of investor sentiment on the price adjustment behaviors for stock market and {REIT} market},
+  journal = {International Review of Economics \& Finance},
+  year    = {2023},
+  note    = {[Elsevier] Proxies de sentimento (VIX, VXO, put/call, Google Trends) com efeitos assimetricos no ajuste de precos de REITs e acoes}
+}
+
+@article{reis2020eursent,
+  author  = {Reis, Pedro Manuel Nogueira and Pinho, Carlos},
+  title   = {A new {E}uropean investor sentiment index ({EURsent}) and its return and volatility predictability},
+  journal = {Journal of Behavioral and Experimental Finance},
+  year    = {2020},
+  note    = {[Elsevier] Construcao de indice de sentimento do investidor fora dos EUA a partir de proxies; exemplo de adaptacao do metodo}
+}
+
+@article{vianajunior2020calls,
+  author  = {Viana Junior, Dante Baiardo Cavalcante and Castro, L{\'i}via Arruda and Ponte, Vera Maria Rodrigues and Lima, Maiara Chagas},
+  title   = {Do the words matter? An analysis of the linguistic sentiment of earnings conference calls and abnormal stock returns in {B}razilian companies},
+  journal = {Advances in Scientific and Applied Accounting},
+  volume  = {12},
+  number  = {3},
+  pages   = {144--158},
+  year    = {2019},
+  doi     = {10.14392/asaa.2019120308},
+  url     = {https://asaa.emnuvens.com.br/asaa/article/view/480},
+  note    = {[outro] Acesso aberto. Evidencia brasileira: otimismo no tom das teleconferencias de resultados associado a retornos anormais acumulados. Amostra pequena: 78 teleconferencias de 24 empresas do Novo Mercado, 2016-2017, sentimento pelo IBM Watson. Apoia o uso da voz dos gestores (FNET) no Brasil. O Portal CAPES lista como 2020; o fasciculo e de set./dez. 2019}
+}
+
+@misc{xapi_pricing2026,
+  author = {{X Corp.}},
+  title  = {{X API} -- Pricing},
+  url    = {https://docs.x.com/x-api/getting-started/pricing},
+  note   = {Consultado em 15/11/2026: leitura de posts a US\$ 0,005 por recurso devolvido; limite de 3 milhoes de leituras por ciclo mensal no pagamento por uso; endpoint de contagem do arquivo completo (Counts: All) a US\$ 0,010 por pedido; volumes maiores pelo plano Enterprise; pagina nao menciona busca no arquivo completo nem programa academico. Em 19/11/2026 os precos eram os mesmos, e a pagina de Enterprise (xapi_enterprise2026) confirma a busca no arquivo completo no pagamento por uso}
+}
+
+@misc{xapi_enterprise2026,
+  author = {{X Corp.}},
+  title  = {{X API} -- Enterprise: Enterprise vs. pay-per-use},
+  url    = {https://docs.x.com/enterprise-api/introduction},
+  note   = {Consultado em 19/11/2026: no pagamento por uso, a busca de posts inclui a recente e a do arquivo completo; teto de 3 milhoes de leituras por mes; no Enterprise, teto e limites sob contrato}
+}
+
+@article{paulus2025twitter,
+  author  = {Paulus, Nino Martin and Lautenschlaeger, Lukas and Schaefers, Wolfgang},
+  title   = {Social Media and Real Estate: Do {T}witter Users Predict {REIT} Performance?},
+  journal = {Journal of Real Estate Research},
+  volume  = {47},
+  number  = {3},
+  pages   = {322--355},
+  year    = {2025},
+  doi     = {10.1080/08965803.2024.2340915},
+  note    = {[outro] Relacao significativa entre sentimento mensal do Twitter e retornos de REITs}
+}
+
+@misc{lazzaroni2026infininews,
+  author        = {Lazzaroni, Ruggero Marino and Lasser, Jana and Solovev, Kirill},
+  title         = {Infini-News: Efficiently Queryable Access to 1.3 Billion Processed {C}ommon {C}rawl News Articles},
+  year          = {2026},
+  eprint        = {2605.18337},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2605.18337},
+  note          = {[preprint] Indice de busca sobre o CC-NEWS desde ago/2016}
+}
+
+@misc{infininews2026corpus,
+  title     = {{INFINI-NEWS} Corpus},
+  year      = {2026},
+  publisher = {Hugging Face},
+  url       = {https://huggingface.co/datasets/ruggsea/infini-news-corpus},
+  doi       = {10.57967/hf/8606},
+  note      = {Consultado em 15/11/2026: cerca de 27,1 milhoes de artigos em portugues, ago/2016-abr/2026; acesso mediante pedido, uso academico; texto sob direito dos editores; metadados CC BY 4.0; publish_date pode faltar ou estar errado}
+}
+
+@misc{bandeira2026ptnews,
+  author        = {Bandeira, Leomax and Aguiar, Gabriel and Valadares, Dalton C{\'e}zane Gomes and Pereira, Luiz and Oliveira, Helder Fernando de Ara{\'u}jo and Xavier, Gustavo and Balieiro, Andson M.},
+  title         = {A Large-Scale Dataset for Multi-Class Financial News Classification in {B}razilian {P}ortuguese},
+  year          = {2026},
+  eprint        = {2610.20630},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2610.20630},
+  note          = {[preprint] Aceito no SMC 2026. Cerca de 160 mil noticias financeiras em PT; em 15/11/2026 sem link nem licenca do dataset}
+}
+
+@misc{gdelt_termos,
+  author = {{The GDELT Project}},
+  title  = {About {GDELT} -- Terms of Use},
+  url    = {https://www.gdeltproject.org/about.html},
+  note   = {Consultado em 15/11/2026: datasets de uso ilimitado (academico, comercial, governamental), com citacao e link obrigatorios}
+}
+
+@misc{commoncrawl2016ccnews,
+  author = {{Common Crawl}},
+  title  = {News Dataset Available},
+  year   = {2016},
+  month  = oct,
+  url    = {https://blog.commoncrawl.org/blog/news-dataset-available},
+  note   = {Anuncio do CC-NEWS (WARC em crawl-data/CC-NEWS/)}
+}
+
+@misc{dcn2026commoncrawl,
+  author = {Tobitt, Charlotte},
+  title  = {{US} publishers tell {C}ommon {C}rawl to stop scraping and delete archive},
+  year   = {2026},
+  month  = jun,
+  howpublished = {Press Gazette, 9 jun. 2026},
+  url    = {https://pressgazette.co.uk/media_law/common-crawl-ai-news-publishers-scraping-cease-and-desist-letter/},
+  note   = {Contexto de risco: pedidos de remocao de conteudo do arquivo (NMA 29/04/2026; DCN 03/06/2026)}
+}
+
+@misc{ebc_agenciabrasil_sobre,
+  author = {{Agencia Brasil -- EBC}},
+  title  = {Sobre (politica de reproducao)},
+  url    = {https://agenciabrasil.ebc.com.br/sobre},
+  note   = {Consultado em 15/11/2026: reproducao autorizada a veiculos com fins jornalisticos, citando a fonte; uso comercial via licenciamento; conteudo de parceiros com regra propria}
+}
+
+@misc{lgpd2018,
+  author = {{Brasil}},
+  title  = {Lei n. 13.709, de 14 de agosto de 2018. Lei Geral de Protecao de Dados Pessoais ({LGPD})},
+  year   = {2018},
+  note   = {Art. 7, IV: estudos por orgao de pesquisa, garantida sempre que possivel a anonimizacao; art. 5, XVIII: definicao de orgao de pesquisa}
+}
+
+@techreport{anpd2022pesquisa,
+  author      = {{Autoridade Nacional de Protecao de Dados}},
+  title       = {A {LGPD} e o tratamento de dados pessoais para fins academicos e para a realizacao de estudos por orgao de pesquisa},
+  institution = {ANPD},
+  type        = {Estudo tecnico (Texto para discussao n. 1/2022)},
+  year        = {2022},
+  month       = may,
+  note        = {Publicado em 3 de maio de 2022}
+}
+
+@misc{pl2338_2023,
+  author = {{Senado Federal}},
+  title  = {Projeto de Lei n. 2.338, de 2023 (marco legal da inteligencia artificial)},
+  year   = {2023},
+  note   = {Aprovado no Senado em dez/2024; em tramitacao na Camara; em out/2026 o parecer ainda nao tinha sido apresentado (consulta de 15/11/2026). Art. 63 do texto do Senado: excecao de mineracao de textos e dados para instituicoes de pesquisa, ainda nao em vigor}
+}
+
+% --- Checagem tecnica para a sondagem CD07a (15/11/2026) ---
+
+@misc{infininews2026blog,
+  author = {{Computational Social Science Lab, Universidade de Graz}},
+  title  = {A queryable corpus of (almost) all the news in the world},
+  year   = {2026},
+  url    = {https://cs2.uni-graz.at/blog/infini-news/},
+  note   = {Consultado em 15/11/2026: endpoint de contagem (/api/v1/count) restrito a rede do campus; liberacao externa em andamento; contagens do demo sao de ocorrencias, nao de artigos}
+}
+
+@misc{gdelt2015v2,
+  author = {{The GDELT Project}},
+  title  = {{GDELT} 2.0: Our Global World In Realtime},
+  year   = {2015},
+  url    = {https://blog.gdeltproject.org/gdelt-2-0-our-global-world-in-realtime/},
+  note   = {Listas de arquivos do fluxo em ingles (masterfilelist.txt) e do fluxo traduzido (masterfilelist-translation.txt), atualizadas a cada 15 min}
+}
+
+@misc{waybackcdx_doc,
+  author = {{Internet Archive}},
+  title  = {wayback-cdx-server: {CDX} Server {API}},
+  url    = {https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server},
+  note   = {Documentacao da API CDX: matchType (exact, prefix, host, domain), filtros por expressao regular, collapse; consultado em 15/11/2026}
+}
+
+@misc{cvm_noticias,
+  author = {{Comiss{\~a}o de Valores Mobili{\'a}rios}},
+  title  = {Not{\'i}cias},
+  url    = {https://www.gov.br/cvm/pt-br/assuntos/noticias},
+  note   = {Consultado em 15/11/2026: rodape com licenca CC BY-ND 3.0; listagem com data e resumo, 30 itens por pagina (parametro b_start:int); sem RSS}
+}
+
+@misc{lucasalmda2025ptnews,
+  author    = {{lucasalmda}},
+  title     = {pt-br-financial-news-sentiment: {B}razilian Financial News Dataset (2016--2025)},
+  publisher = {Hugging Face},
+  url       = {https://huggingface.co/datasets/lucasalmda/pt-br-financial-news-sentiment},
+  note      = {Consultado em 15/11/2026: titulos e descricoes de InfoMoney, Valor e Exame com URL e data de publicacao, sem texto completo nem data de captura; licenca MIT declarada, com aviso de que os artigos sao protegidos por direito autoral (uso em pesquisa e ensino); totais divergentes na ficha (43.363 e 56.498). Autor identificado so pelo nome de usuario}
+}
+
+% --- Resposta do orientador: APIs pagas de noticias e cobertura de midia (19/11/2026) ---
+
+@misc{newsapiai_planos2026,
+  author = {{Event Registry}},
+  title  = {{NewsAPI.ai} -- Plans},
+  url    = {https://newsapi.ai/plans},
+  note   = {Consultado em 19/11/2026: planos de US\$ 90/mes (5 mil tokens) a US\$ 3.000/mes (500 mil tokens); arquivo desde 2014 nos planos pagos, a 5 tokens por ano pesquisado; texto completo incluido; desconto para uso exclusivamente academico, mediante pedido; a pagina nao confirma a cobertura em portugues}
+}
+
+@inproceedings{leban2014eventregistry,
+  author    = {Leban, Gregor and Fortuna, Bla{\v{z}} and Brank, Janez and Grobelnik, Marko},
+  title     = {Event Registry: Learning About World Events from News},
+  booktitle = {Proceedings of the 23rd International Conference on World Wide Web (WWW '14 Companion)},
+  pages     = {107--110},
+  year      = {2014},
+  doi       = {10.1145/2567948.2577024},
+  note      = {[outro] Descricao do sistema por tras da NewsAPI.ai. Metadados de memoria: conferir paginas e DOI}
+}
+
+@misc{newsapiorg_precos2026,
+  author = {{NewsAPI.org}},
+  title  = {Pricing},
+  url    = {https://newsapi.org/pricing},
+  note   = {Consultado em 19/11/2026: Business a US\$ 449/mes, com 250 mil pedidos e artigos de ate 5 anos; Advanced a US\$ 1.749/mes; nenhum plano entrega o texto completo}
+}
+
+@article{fang2009media,
+  author  = {Fang, Lily and Peress, Joel},
+  title   = {Media Coverage and the Cross-section of Stock Returns},
+  journal = {The Journal of Finance},
+  volume  = {64},
+  number  = {5},
+  pages   = {2023--2052},
+  year    = {2009},
+  doi     = {10.1111/j.1540-6261.2009.01493.x},
+  note    = {[outro] A cobertura de midia nao e aleatoria e se relaciona com retornos; apoia o cuidado com a subamostra de fundos com noticia. Metadados de memoria: conferir DOI e paginas. Nao houve busca por prioridade de periodico para este ponto}
+}
+
+% --- Links enviados pelo orientador: datasets, ferramentas e portais (20/11/2026) ---
+
+@misc{meier2026finbertimbau,
+  author = {Meier, Luiz Felipe and Althaus Junior, Adalto Acir},
+  title  = {{FinBERTimbau}: Curated Brazilian Portuguese Financial Text Corpus and Sentiment Annotation Data},
+  year   = {2026},
+  publisher = {Zenodo},
+  version = {v1.0},
+  doi    = {10.5281/zenodo.18463339},
+  url    = {https://zenodo.org/records/18463339},
+  note   = {Consultado em 20/11/2026: metadados CC BY 4.0; arquivos restritos por direitos das noticias, acesso a pedido para pesquisa academica nao comercial; documentos da CVM e do BCB e noticias, 2000 a 13/06/2025; rotulos por LLM com validacao humana; cobertura de FIIs nao informada}
+}
+
+@misc{lucasalmda2025ptnewsds,
+  author = {{lucasalmda}},
+  title  = {Pt-BR Financial News Dataset},
+  howpublished = {Hugging Face Datasets},
+  url    = {https://huggingface.co/datasets/lucasalmda/pt-br-financial-news-dataset},
+  note   = {Consultado em 20/11/2026: 56.498 titulos e descricoes de Valor, InfoMoney e Exame, 2016-2025, sem texto completo; licenca MIT declarada; mesmos registros sondados na CD07a (ver lucasalmda2025ptnews)}
+}
+
+@misc{rosa2026finsentpt,
+  author = {Rosa, Heitor de Oliveira},
+  title  = {financial-sentiment-pt},
+  year   = {2026},
+  howpublished = {Hugging Face Datasets},
+  doi    = {10.57967/hf/10643},
+  url    = {https://huggingface.co/datasets/heitorrosa/financial-sentiment-pt},
+  note   = {Consultado em 20/11/2026: cerca de 63 mil manchetes em ingles traduzidas por maquina (MiniCPM5 2B, escore COMET); GPL-3.0; origem dos rotulos nao informada}
+}
+
+@misc{leme2023finbertdataset,
+  author = {{lucas-leme}},
+  title  = {Sentiments-FinBERT-PT-BR},
+  howpublished = {Hugging Face Datasets},
+  url    = {https://huggingface.co/datasets/lucas-leme/Sentiments-FinBERT-PT-BR},
+  doi    = {10.57967/hf/5394},
+  note   = {Consultado em 20/11/2026: 661 linhas (503 usadas no treino) anotadas por tres anotadores; concordancia de 90,4\% e alfa de Krippendorff de 0,88; Apache-2.0. Reconsultado em 07/12/2026 (copia guardada pela ferramenta, de 20/11): rotulos Positivo, Negativo, Neutro e Nao se aplica; criterio da diretriz = se o texto implicaria retorno positivo, negativo ou neutro; calibracao previa dos anotadores; o arquivo tem 661 linhas e a ficha fala em 503 (as 'Nao se aplica' estao no arquivo; conferir o subconjunto); fontes e datas dos textos nao informadas. Unico conjunto rotulado publico de financas em portugues achado: pode treinar o pipeline classico e ajustar o BERTimbau sem usar o padrao-ouro (protocolo 26-A)}
+}
+
+@inproceedings{santos2023finbertptbr,
+  author    = {Santos, Lucas Leme and Bianchi, Reinaldo A. C. and Costa, Anna H. R.},
+  title     = {{FinBERT-PT-BR}: An{\'a}lise de Sentimentos de Textos em Portugu{\^e}s do Mercado Financeiro},
+  booktitle = {Anais do II Brazilian Workshop on Artificial Intelligence in Finance},
+  publisher = {Sociedade Brasileira de Computa{\c{c}}{\~a}o},
+  pages     = {144--155},
+  year      = {2023},
+  address   = {Jo{\~a}o Pessoa, PB},
+  doi       = {10.5753/bwaif.2023.231151},
+  url       = {https://sol.sbc.org.br/index.php/bwaif/article/view/24960},
+  note      = {[outro] Workshop da SBC (nao e periodico). Autores e DOI conferidos na pagina do artigo na SOL/SBC em 07/12/2026 (Lucas L. Santos e Anna H. R. Costa, USP; Reinaldo A. C. Bianchi, FEI; tese de graduacao: Lucas Leme Santos, Poli-USP, 2022); Crossref ocupado na conferencia de 07/12, 08h3x (DOI nao conferido no Crossref). Texto completo lido por resumo automatico da ferramenta de leitura em 07/12/2026: BERTimbau (base ou large nao informado) com modelagem de linguagem em 1.428.867 frases de noticias do Valor Economico, Exame e InfoMoney (2006-2022); classificador em 503 textos (160 positivos, 203 negativos, 140 neutros) de 1.000 anotados por 3 anotadores (cada texto por pelo menos 2; 497 descartados por 'nao se aplica' ou falta de acordo; concordancia 90,4\%, alfa de Krippendorff 0,88); 5 partes em 70\% e teste em 30\% (cerca de 150); acuracia 0,76 e F1 0,73 (media do F1 nao informada), contra BERTimbau ajustado 0,67 e 0,63, unico termo de comparacao. Modelo lucas-leme/FinBERT-PT-BR no Hugging Face, Apache-2.0, config.json: 0 POSITIVE, 1 NEGATIVE, 2 NEUTRAL. Sobreposicao com o nosso corpus: Exame e InfoMoney estao entre os 26 portais (na amostra de A, 15 frases do InfoMoney e 1 da Exame, de 250). Candidato a terceiro modelo de financas (07/12/2026)}
+}
+
+@misc{mediacloud_search,
+  author = {{Media Cloud}},
+  title  = {Media Cloud Search},
+  url    = {https://www.mediacloud.org/media-cloud-search},
+  note   = {Consultado em 20/11/2026: busca em fontes e colecoes de mais de 100 paises; devolve URLs, volume ao longo do tempo e palavras-chave; cobertura do Brasil e termos de uso a conferir}
+}
+
+@misc{gdelt_doc2,
+  author = {{The GDELT Project}},
+  title  = {{GDELT} {DOC} 2.0 {API} Debuts!},
+  url    = {https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/},
+  note   = {Consultado em 20/11/2026: busca em textos traduzidos de 65 linguas com palavras em ingles, janela recente; devolve titulos e URLs (ate 250 por consulta) e series de volume e tom}
+}
+
+@misc{b3_cotahist,
+  author = {{B3}},
+  title  = {Cota{\c{c}}{\~o}es hist{\'o}ricas -- mercado {\`a} vista},
+  url    = {https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/},
+  note   = {Indicado pelo orientador em 20/11/2026; fonte oficial para conferir e completar os precos do painel}
+}
+
+@misc{bcb_sgs432,
+  author = {{Banco Central do Brasil}},
+  title  = {432 -- Taxa de juros -- Meta Selic definida pelo Copom},
+  url    = {https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom},
+  note   = {Ja usada no bloco macro do painel (script 06)}
+}
+
+@misc{suno_tag_fii2026,
+  author = {{Suno}},
+  title  = {Not{\'\i}cias sobre Fundos Imobili{\'a}rios ({FIIs})},
+  url    = {https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/},
+  note   = {Consultado em 20/11/2026: 451 paginas com 10 noticias cada, tickers nos titulos; o rodape proibe reproduzir ou distribuir sem autorizacao expressa da Suno}
+}
+
+@misc{moneytimes_termos2023,
+  author = {{Money Times}},
+  title  = {Termos de Uso},
+  url    = {https://www.moneytimes.com.br/termos-de-uso/},
+  note   = {Versao de 09/03/2023, consultada em 20/11/2026: proibe reproduzir sem autorizacao escrita (2.1(xv) e 3.1), compilar bancos de dados (2.1(x)) e usar programas de coleta nao autorizada (2.1(vi)); contato: <e-mail removido>}
+}
+
+@misc{senado2024pl2338,
+  author = {{Ag{\^e}ncia Senado}},
+  title  = {Comiss{\~a}o chega a consenso e aprova regulamenta{\c{c}}{\~a}o da Intelig{\^e}ncia Artificial},
+  year   = {2024},
+  url    = {https://www12.senado.leg.br/noticias/materias/2024/12/05/comissao-chega-a-consenso-e-regulamentacao-da-inteligencia-artificial-vai-a-plenario},
+  note   = {Texto aprovado no Senado (art. 63): mineracao de textos e dados por instituicoes de pesquisa, com acesso licito e sem fins comerciais; ainda em tramitacao na Camara}
+}
+
+@misc{warc_iso28500,
+  author = {{International Organization for Standardization}},
+  title  = {{ISO} 28500:2017 -- Information and documentation -- {WARC} file format},
+  year   = {2017},
+  note   = {[outro] Formato padrao de arquivamento da web: guarda a resposta HTTP completa, o horario da captura e o digest do conteudo. Usado pelo CC-NEWS. Metadados de memoria: conferir}
+}
+
+% --- Proposta CD07b: coleta em portais, extracao, datas e pacote do Zenodo (20/11/2026) ---
+
+@article{gebru2021datasheets,
+  author  = {Gebru, Timnit and Morgenstern, Jamie and Vecchione, Briana and Vaughan, Jennifer Wortman and Wallach, Hanna and Daum{\'e} III, Hal and Crawford, Kate},
+  title   = {Datasheets for Datasets},
+  journal = {Communications of the ACM},
+  volume  = {64},
+  number  = {12},
+  pages   = {86--92},
+  year    = {2021},
+  doi     = {10.1145/3458723},
+  note    = {[outro] Cada dataset acompanhado de documento sobre motivacao, composicao, coleta, pre-processamento, usos, distribuicao e manutencao; modelo do README do pacote do Zenodo}
+}
+
+@article{wilkinson2016fair,
+  author  = {Wilkinson, Mark D. and others},
+  title   = {The {FAIR} Guiding Principles for scientific data management and stewardship},
+  journal = {Scientific Data},
+  volume  = {3},
+  pages   = {160018},
+  year    = {2016},
+  doi     = {10.1038/sdata.2016.18},
+  note    = {[outro] Dados localizaveis, acessiveis, interoperaveis e reutilizaveis. Metadados de memoria: conferir}
+}
+
+@inproceedings{barbaresi2021trafilatura,
+  author    = {Barbaresi, Adrien},
+  title     = {Trafilatura: A Web Scraping Library and Command-Line Tool for Text Discovery and Extraction},
+  booktitle = {Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing: System Demonstrations},
+  pages     = {122--131},
+  year      = {2021},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.acl-demo.15},
+  url       = {https://aclanthology.org/2021.acl-demo.15/},
+  note      = {[outro] Extracao do texto principal e de metadados; o autor relata desempenho superior ao de outras ferramentas abertas}
+}
+
+@article{barbaresi2020htmldate,
+  author  = {Barbaresi, Adrien},
+  title   = {htmldate: A Python package to extract publication dates from web pages},
+  journal = {Journal of Open Source Software},
+  volume  = {5},
+  number  = {51},
+  pages   = {2439},
+  year    = {2020},
+  doi     = {10.21105/joss.02439},
+  note    = {[outro] Extrai a data original e a de atualizacao de paginas web por heuristicas no HTML e padroes linguisticos}
+}
+
+@inproceedings{bevendorff2023extraction,
+  author    = {Bevendorff, Janek and Gupta, Sanket and Kiesel, Johannes and Stein, Benno},
+  title     = {An Empirical Comparison of Web Content Extraction Algorithms},
+  booktitle = {Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2023)},
+  pages     = {2594--2603},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3539618.3591920},
+  note      = {[outro] 14 extratores em 8 conjuntos (3.985 paginas); Readability, Trafilatura e DOM Distiller os mais robustos; modelos neurais com desempenho fraco (conferido nos slides dos autores em 20/11/2026)}
+}
+
+@article{krotov2020scraping,
+  author  = {Krotov, Vlad and Johnson, Leigh and Silva, Leiser},
+  title   = {Tutorial: Legality and Ethics of Web Scraping},
+  journal = {Communications of the Association for Information Systems},
+  volume  = {47},
+  year    = {2020},
+  doi     = {10.17705/1CAIS.04724},
+  note    = {[outro] Questoes legais e eticas que o pesquisador deve responder antes de raspar a web}
+}
+
+@article{krotov2023bigwebdata,
+  author  = {Krotov, Vlad and Johnson, Leigh},
+  title   = {Big web data: Challenges related to data, technology, legality, and ethics},
+  journal = {Business Horizons},
+  volume  = {66},
+  number  = {4},
+  pages   = {481--491},
+  year    = {2023},
+  note    = {[Elsevier] Desafios de dados, tecnologia, legalidade e etica da raspagem para pesquisa. DOI a conferir}
+}
+
+@misc{brown2024scraping,
+  author        = {Brown, Megan A. and others},
+  title         = {Web Scraping for Research: Legal, Ethical, Institutional, and Scientific Considerations},
+  year          = {2024},
+  eprint        = {2410.23432},
+  archivePrefix = {arXiv},
+  note          = {[preprint] Arcabouco para raspagem em pesquisa (foco nos EUA). Lista completa de autores a conferir}
+}
+
+@misc{zenodo_help_upload,
+  author = {{Zenodo}},
+  title  = {Create new upload},
+  url    = {https://help.zenodo.org/docs/deposit/create-new-upload/},
+  note   = {Consultado em 20/11/2026: ate 100 arquivos e 50 GB por registro; metadados sempre publicos; arquivos publicos ou restritos, com opcao de embargo; DOI registrado na publicacao; arquivos podem ser trocados ate 45 dias depois de publicar}
+}
+
+@misc{zenodo_help_records,
+  author = {{Zenodo}},
+  title  = {About records},
+  url    = {https://help.zenodo.org/docs/deposit/about-records},
+  note   = {Consultado em 20/11/2026: para mudar arquivos publicados cria-se nova versao, com identificador proprio; metadados editaveis; arquivos restritos podem ser compartilhados com pessoas especificas}
+}
+
+% --- CD07b revisao 1.0.0: regras do robots.txt (20/11/2026) ---
+
+@techreport{rfc9309_robots,
+  author      = {Koster, Martijn and Illyes, Gary and Zeller, Henner and Sassman, Lizzi},
+  title       = {Robots Exclusion Protocol},
+  institution = {Internet Engineering Task Force (IETF)},
+  type        = {RFC},
+  number      = {9309},
+  year        = {2022},
+  month       = sep,
+  doi         = {10.17487/RFC9309},
+  note        = {[outro] Norma do robots.txt: regras por user-agent, Allow/Disallow; robots.txt inacessivel por erro 4xx permite o acesso, e erro de servidor ou falha de rede deve ser tratado como proibicao total (secoes 2.3.1.3 e 2.3.1.4); o robo deve seguir pelo menos 5 redirecionamentos, mesmo para outro host, e as regras achadas valem para o host de origem (secao 2.3.1.2). Base do tratamento do robots.txt no CD07b e no diagnostico r4 da CD07b-A. O CD07b trata 401 e 403 como proibicao total, mais conservador que a norma. Titulo, autores, data e secoes conferidos no rfc-editor.org em 27/11/2026}
+}
+
+% --- CD07b revisao 1.0.1: API do WordPress como listagem (26/11/2026) ---
+
+@misc{wp_rest_paginacao,
+  author = {{WordPress.org}},
+  title  = {{REST API} Handbook -- Pagination},
+  url    = {https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/},
+  note   = {Consultado em 26/11/2026: per\_page limitado a 100 registros; respostas paginadas trazem X-WP-Total (total de registros) e X-WP-TotalPages (total de paginas); ordem padrao decrescente por data; orderby aceita date, id, title, slug, entre outros}
+}
+
+@misc{wp_rest_posts,
+  author = {{WordPress.org}},
+  title  = {{REST API} Handbook -- Reference: Posts},
+  url    = {https://developer.wordpress.org/rest-api/reference/posts/},
+  note   = {Consultado em 26/11/2026: date = data de publicacao no fuso do site; date\_gmt = data de publicacao em GMT; modified e modified\_gmt = ultima modificacao; parametro tags limita aos posts com os termos indicados. Consultado de novo em 28/11/2026 (revisao 1.1.0): after e before limitam pela data de publicacao; categories limita pelos termos da taxonomia de categorias; tax\_relation (AND ou OR) define a relacao entre taxonomias, sem padrao declarado na pagina}
+}
+
+@misc{ford_corpress,
+  author = {Ford, Geoff},
+  title  = {{CorPress}: create a text corpus from a {WordPress} site using the {WordPress} {API}},
+  howpublished = {Software (Python), PyPI},
+  url    = {https://pypi.org/project/corpress/},
+  note   = {[outro] Software academico, sem revisao por pares; precedente de uso da API do WordPress para montar corpora em pesquisa. O README cita DOI no Zenodo: conferir versao e DOI. Consultado em 26/11/2026}
+}
+
+% --- CD07b-A: ampliacao da lista de portais candidatos (27/11/2026) ---
+
+@article{chakrabarti1999focused,
+  author  = {Chakrabarti, Soumen and van den Berg, Martin and Dom, Byron},
+  title   = {Focused crawling: a new approach to topic-specific {Web} resource discovery},
+  journal = {Computer Networks},
+  volume  = {31},
+  number  = {11--16},
+  pages   = {1623--1640},
+  year    = {1999},
+  doi     = {10.1016/S1389-1286(99)00052-3},
+  note    = {[Elsevier] Robo que procura paginas de temas predefinidos a partir de exemplos; base para a descoberta de fontes por tema. Conferido no Crossref em 27/11/2026}
+}
+
+@article{page2021prisma,
+  author  = {Page, Matthew J. and McKenzie, Joanne E. and Bossuyt, Patrick M. and others},
+  title   = {The {PRISMA} 2020 statement: an updated guideline for reporting systematic reviews},
+  journal = {Journal of Clinical Epidemiology},
+  volume  = {134},
+  pages   = {178--189},
+  year    = {2021},
+  doi     = {10.1016/j.jclinepi.2021.03.001},
+  note    = {[Elsevier] Guia de relato de revisoes sistematicas: criterios de elegibilidade e fluxo de identificacao, triagem e inclusao. Publicado tambem no BMJ, PLOS Medicine, Systematic Reviews e International Journal of Surgery. Usado como modelo para o fluxo da selecao de fontes (CD07b-A). Conferido no PubMed em 27/11/2026}
+}
+
+@inproceedings{baroni2004bootcat,
+  author    = {Baroni, Marco and Bernardini, Silvia},
+  title     = {{BootCaT}: Bootstrapping Corpora and Terms from the Web},
+  booktitle = {Proceedings of the Fourth International Conference on Language Resources and Evaluation ({LREC}'04)},
+  address   = {Lisboa},
+  year      = {2004},
+  url       = {https://aclanthology.org/L04-1306/},
+  note      = {[outro] Montagem de corpora especializados a partir de termos-semente enviados a um buscador. Conferido na ACL Anthology em 27/11/2026}
+}
+
+@article{kilgarriff2007googleology,
+  author  = {Kilgarriff, Adam},
+  title   = {Last Words: {Googleology} is Bad Science},
+  journal = {Computational Linguistics},
+  volume  = {33},
+  number  = {1},
+  pages   = {147--151},
+  year    = {2007},
+  doi     = {10.1162/coli.2007.33.1.147},
+  note    = {[outro] Critica o uso de buscadores comerciais em pesquisa: resultados e contagens mudam e o funcionamento nao e documentado, o que limita a reprodutibilidade. Conferido na ACL Anthology em 27/11/2026}
+}
+
+@article{stryker2006searchterms,
+  author  = {Stryker, Jo Ellen and Wray, Ricardo J. and Hornik, Robert C. and Yanovitzky, Itzik},
+  title   = {Validation of Database Search Terms for Content Analysis: The Case of Cancer News Coverage},
+  journal = {Journalism \& Mass Communication Quarterly},
+  volume  = {83},
+  number  = {2},
+  pages   = {413--430},
+  year    = {2006},
+  doi     = {10.1177/107769900608300212},
+  note    = {[outro] Mede a qualidade de termos de busca de noticias por recall e precisao. Base da V-A1 (CD07b-A). Conferido em 27/11/2026}
+}
+
+@article{mahl2023noise,
+  author  = {Mahl, Daniela and von Nordheim, Gerret and Guenther, Lars},
+  title   = {Noise Pollution: A Multi-Step Approach to Assessing the Consequences of (Not) Validating Search Terms on Automated Content Analyses},
+  journal = {Digital Journalism},
+  volume  = {11},
+  number  = {2},
+  pages   = {298--320},
+  year    = {2023},
+  doi     = {10.1080/21670811.2022.2114920},
+  note    = {[outro] Termos de busca nao validados distorcem analises automaticas de conteudo; a validacao ainda e rara. Conferido no Crossref em 27/11/2026}
+}
+
+@article{lohr2021multipleframe,
+  author  = {Lohr, Sharon L.},
+  title   = {Multiple-frame surveys for a multiple-data-source world},
+  journal = {Survey Methodology},
+  volume  = {47},
+  number  = {2},
+  pages   = {229--263},
+  year    = {2021},
+  url     = {https://www150.statcan.gc.ca/n1/pub/12-001-x/2021002/article/00008-eng.htm},
+  note    = {[outro] Statistics Canada, catalogo 12-001-X. Varias molduras de amostragem melhoram a cobertura; a sobreposicao entre molduras precisa ser registrada. Conferido em 27/11/2026}
+}
+
+@inproceedings{baack2024commoncrawl,
+  author    = {Baack, Stefan},
+  title     = {A Critical Analysis of the Largest Source for Generative {AI} Training Data: {Common Crawl}},
+  booktitle = {Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT '24)},
+  address   = {Rio de Janeiro},
+  publisher = {ACM},
+  year      = {2024},
+  doi       = {10.1145/3630106.3659033},
+  note      = {[outro] O Common Crawl nao e a web inteira nem uma amostra representativa; a maior parte do conteudo e em ingles; detentores de direitos bloqueiam o robo pelo robots.txt. Conferido no PDF da conferencia em 27/11/2026}
+}
+
+@misc{commoncrawl_urlindex2026,
+  author = {{Common Crawl Foundation}},
+  title  = {{URL Index} (antigo Columnar Index)},
+  url    = {https://blog.commoncrawl.org/url-index},
+  note   = {Consultado em 27/11/2026: indice de URLs em Parquet, particionado por coleta e subconjunto, gratuito; cerca de 300 GB por coleta mensal; colunas de host, dominio, caminho e idioma (content\_languages desde CC-MAIN-2018-39); renomeado de Columnar Index para URL Index em 03/06/2026. Arquivos tambem por HTTPS em https://data.commoncrawl.org/}
+}
+
+% --- CD07b-A, moldura M3: estudos e datasets que nomeiam veiculos (27/11/2026) ---
+
+@inproceedings{souza2026sectorlexicons,
+  author    = {de Souza, Ant{\^o}nio Artur and Binda, Mateus and Pagano, Adriana S.},
+  title     = {Sector-Specific Financial Sentiment Lexicons for {P}ortuguese: Evidence from {B}razilian Stock News},
+  booktitle = {Proceedings of the 17th Brazilian Symposium in Information and Human Language Technology (STIL)},
+  pages     = {433--440},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.stil-1.35.pdf},
+  note      = {Consultado em 27/11/2026: secao 3.1, 19.460 noticias de 11/11/2020 a 11/11/2025 obtidas pela GNews API, de InfoMoney, Economia UOL, Investing, Valor Investe e Valor Economico. Achado durante a M3; nao estava na lista da proposta}
+}
+
+@misc{carosia2022replicacao,
+  author       = {de Oliveira Carosia, Arthur Emanuel and Coelho, Guilherme Palermo},
+  title        = {Pacote de replicacao (dados e codigos) da tese de doutorado ``Predicting the {B}razilian stock market using sentiment analysis, technical indicators [...]''},
+  howpublished = {Reposit{\'o}rio de Dados de Pesquisa da Unicamp (REDU)},
+  doi          = {10.25824/redu/GFJHFK},
+  url          = {https://repositorioslatinoamericanos.uchile.cl/handle/2250/5363096},
+  note         = {Consultado em 27/11/2026 pelo espelho da pagina do registro: arquivo Unlabeled.zip com noticias financeiras gerais nao rotuladas de 2010 a 2020 de G1, Folha de Sao Paulo e Estadao. Conferir pelo DOI: ano, autoria (Coelho aparece como contribuidor) e titulo exato do pacote e da tese (a pagina consultada corta o titulo; tese em https://hdl.handle.net/20.500.12733/5361)}
+}
+
+% --- CD07b-A, diagnostico r4, revisao 1.0.3: amostra sorteada de enderecos (27/11/2026) ---
+
+@article{vitter1985reservoir,
+  author  = {Vitter, Jeffrey S.},
+  title   = {Random Sampling with a Reservoir},
+  journal = {ACM Transactions on Mathematical Software},
+  volume  = {11},
+  number  = {1},
+  pages   = {37--57},
+  year    = {1985},
+  month   = mar,
+  doi     = {10.1145/3147.3165},
+  note    = {[outro] Amostragem sem reposicao de n registros de um fluxo de tamanho desconhecido, numa passada, com espaco constante; o artigo descreve o algoritmo R (substituir um item do reservatorio com probabilidade n/t) e propoe o Z. Base do sorteio dos enderecos de exemplo (R10) no diagnostico r4 da CD07b-A. Metadados conferidos em 27/11/2026 (scilit.com, bibsonomy.org, NIST DADS)}
+}
+
+% --- CD07b-A, diagnostico r4, revisao 1.0.4: enderecos com acento (27/11/2026) ---
+@techreport{rfc3987_iri,
+  author      = {Duerst, Martin and Suignard, Michel},
+  title       = {Internationalized Resource Identifiers ({IRIs})},
+  institution = {Internet Engineering Task Force (IETF)},
+  type        = {RFC},
+  number      = {3987},
+  year        = {2005},
+  month       = jan,
+  doi         = {10.17487/RFC3987},
+  note        = {[outro] Define o IRI (endereco com caracteres fora do ASCII) e a conversao de IRI para URI (secao 3.1): caracteres fora do ASCII em UTF-8 com \%XX, e o nome do host em IDNA. Base da correcao F1 do diagnostico r4 da CD07b-A (revisao 1.0.4), que converte cada endereco antes do pedido. Titulo, autores, data e DOI conferidos no rfc-editor.org em 27/11/2026}
+}
+
+@techreport{rfc3490_idna,
+  author      = {Faltstrom, Patrik and Hoffman, Paul and Costello, Adam M.},
+  title       = {Internationalizing Domain Names in Applications ({IDNA})},
+  institution = {Internet Engineering Task Force (IETF)},
+  type        = {RFC},
+  number      = {3490},
+  year        = {2003},
+  month       = mar,
+  doi         = {10.17487/RFC3490},
+  note        = {[outro] IDNA2003: nome de dominio com acento convertido para a forma ASCII (xn--). E a norma do codec idna do Python usado na F1 do diagnostico r4 da CD07b-A. Foi tornada obsoleta pelas RFC 5890 e 5891 (IDNA2008); sem efeito pratico aqui, porque os 117 hosts tem nome em ASCII. Titulo, autores, data, DOI e situacao conferidos no rfc-editor.org em 27/11/2026}
+}
+
+% --- CD07b-A, lista final provisoria: indeterminados (28/11/2026) ---
+@inproceedings{schonfeld2009sitemaps,
+  author    = {Schonfeld, Uri and Shivakumar, Narayanan},
+  title     = {Sitemaps: Above and Beyond the Crawl of Duty},
+  booktitle = {Proceedings of the 18th International World Wide Web Conference (WWW 2009)},
+  address   = {Madrid},
+  year      = {2009},
+  month     = apr,
+  pages     = {991},
+  url       = {http://www2009.eprints.org/100/},
+  note      = {[outro] Estudo do protocolo Sitemaps (UCLA e Google): sitemaps e rastreamento por links se complementam e oferecem compromissos diferentes. Usado para justificar o diagnostico complementar dos indeterminados da CD07b-A. Autores, titulo, evento e pagina inicial conferidos no arquivo do WWW2009 (Universidade de Southampton) em 28/11/2026; pagina final e DOI a conferir}
+}
+
+@incollection{cochrane_handbook_v51,
+  editor    = {Higgins, Julian P. T. and Green, Sally},
+  title     = {Cochrane Handbook for Systematic Reviews of Interventions, Version 5.1.0},
+  chapter   = {7.2.4 (Implementation of the selection process)},
+  publisher = {The Cochrane Collaboration},
+  year      = {2011},
+  url       = {https://training-noproxy.cochrane.org/handbook/archive/v5.1/chapter_7/7_2_4_implementation_of_the_selection_process.htm},
+  note      = {[outro] Quando nao e possivel decidir a inclusao sem informacao adicional, o estudo pode ficar como 'awaiting assessment' ate a informacao chegar. Texto conferido na pagina arquivada em 28/11/2026; a pagina nao traz versao nem editores, que sao os da versao 5.1.0 (marco de 2011): conferir}
+}
+
+@misc{cochrane_mecir,
+  author = {{Cochrane}},
+  title  = {{MECIR} Manual: Standards for the conduct of new Cochrane Intervention Reviews, C39--C42 (Selecting studies to include in the review)},
+  url    = {https://community.cochrane.org/book_pdf/563},
+  note   = {[outro] Padrao C40 (obrigatorio): a revisao nao deve excluir estudos so pela forma como os dados do desfecho foram relatados, porque isso pode introduzir vies. Consultado em 28/11/2026}
+}
+
+@article{nosek2018preregistration,
+  author  = {Nosek, Brian A. and Ebersole, Charles R. and DeHaven, Alexander C. and Mellor, David T.},
+  title   = {The preregistration revolution},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {115},
+  number  = {11},
+  pages   = {2600--2606},
+  year    = {2018},
+  doi     = {10.1073/pnas.1708274114},
+  note    = {[outro] Definir a pergunta e o plano de analise antes de ver os resultados separa o que foi previsto do que foi ajustado depois. Usado na V-A4 da revisao 1.1.0 da CD07b (28/11/2026). Metadados conferidos no PMC (PMC5856500)}
+}
+
+% --- CD07b revisao 1.2.0: fase 2, ordem e retomada da coleta, datas do sitemap (29/11/2026) ---
+
+@article{cho1998ordering,
+  author  = {Cho, Junghoo and Garcia-Molina, Hector and Page, Lawrence},
+  title   = {Efficient crawling through {URL} ordering},
+  journal = {Computer Networks and ISDN Systems},
+  volume  = {30},
+  number  = {1--7},
+  pages   = {161--172},
+  year    = {1998},
+  doi     = {10.1016/S0169-7552(98)00108-1},
+  note    = {[Elsevier] Quando o robo nao consegue visitar todas as URLs, a ordem dos pedidos decide o que e obtido. Base da F2 (ordem sorteada com semente fixa) da revisao 1.2.0 da CD07b. Volume, paginas e DOI conferidos no PDF dos anais (WWW7) e no scilit.net em 29/11/2026; reimpresso em Computer Networks 56(18), 2012}
+}
+
+@article{olston2010crawling,
+  author  = {Olston, Christopher and Najork, Marc},
+  title   = {Web Crawling},
+  journal = {Foundations and Trends in Information Retrieval},
+  volume  = {4},
+  number  = {3},
+  pages   = {175--246},
+  year    = {2010},
+  doi     = {10.1561/1500000017},
+  note    = {[outro] Revisao da ciencia e da pratica da coleta na web: politica de cortesia (intervalo entre pedidos a cada servidor, uma fila por host), servidores lentos e coleta em lotes. Base da F3 (retomada e novas sessoes) da revisao 1.2.0 da CD07b. Metadados conferidos na pagina da editora (now Publishers) em 29/11/2026}
+}
+
+@misc{sitemaps_protocol,
+  author = {{sitemaps.org}},
+  title  = {Sitemaps {XML} format (protocolo 0.9)},
+  url    = {https://www.sitemaps.org/protocol.html},
+  note   = {Consultado em 29/11/2026: o campo lastmod e opcional e e a data da ultima modificacao da pagina; a data deve ser a da modificacao da pagina, nao a da geracao do sitemap (frase acrescentada a pedido do Bing, que encontrou muitos sitemaps com a data de geracao). Base da F1 da revisao 1.2.0 da CD07b: item com lastmod depois da janela pode ter sido publicado dentro dela}
+}
+
+@article{alassi2013template,
+  author  = {Alassi, Derar and Alhajj, Reda},
+  title   = {Effectiveness of template detection on noise reduction and websites summarization},
+  journal = {Information Sciences},
+  volume  = {219},
+  pages   = {41--72},
+  year    = {2013},
+  doi     = {10.1016/j.ins.2012.07.022},
+  note    = {[IS] Ruido intra-site (molde) detectado pela repeticao entre paginas do mesmo site e removido antes da mineracao (Noise Detector). Base da M2 (linhas de molde) da proposta M1 da CD07b. Metadados conferidos em 30/11/2026}
+}
+
+@article{ferrara2014webextraction,
+  author  = {Ferrara, Emilio and De Meo, Pasquale and Fiumara, Giacomo and Baumgartner, Robert},
+  title   = {Web data extraction, applications and techniques: A survey},
+  journal = {Knowledge-Based Systems},
+  volume  = {70},
+  pages   = {301--323},
+  year    = {2014},
+  doi     = {10.1016/j.knosys.2014.07.007},
+  note    = {[Elsevier] Revisao da extracao de dados da web: regras por site (wrappers), manutencao quando o site muda e ganho de acuracia com intervencao humana. Base da M1 (regras por site) da proposta M1 da CD07b. Metadados conferidos em 30/11/2026}
+}
+
+@article{kushmerick2000wrapper,
+  author  = {Kushmerick, Nicholas},
+  title   = {Wrapper induction: Efficiency and expressiveness},
+  journal = {Artificial Intelligence},
+  volume  = {118},
+  number  = {1--2},
+  pages   = {15--68},
+  year    = {2000},
+  doi     = {10.1016/S0004-3702(99)00100-9},
+  note    = {[Elsevier] Extratores por site (wrappers) como pratica de base da extracao na web; escrever a mao e induzir. Base da M1 da proposta M1 da CD07b. Metadados conferidos em 30/11/2026}
+}
+
+@inproceedings{baryossef2002template,
+  author    = {Bar-Yossef, Ziv and Rajagopalan, Sridhar},
+  title     = {Template detection via data mining and its applications},
+  booktitle = {Proceedings of the 11th International World Wide Web Conference (WWW 2002)},
+  publisher = {ACM},
+  pages     = {580--591},
+  year      = {2002},
+  doi       = {10.1145/511446.511522},
+  note      = {[outro] Molde (template) e fonte de violacao das premissas da mineracao e da recuperacao de texto; deteccao por itens frequentes entre paginas; limpar e papel do sistema de coleta. Base da M2 da proposta M1 da CD07b. Metadados conferidos em 30/11/2026}
+}
+
+@inproceedings{yi2003noise,
+  author    = {Yi, Lan and Liu, Bing and Li, Xiaoli},
+  title     = {Eliminating noisy information in Web pages for data mining},
+  booktitle = {Proceedings of the 9th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2003)},
+  publisher = {ACM},
+  pages     = {296--305},
+  year      = {2003},
+  doi       = {10.1145/956750.956785},
+  note      = {[outro] Num site, os blocos de ruido tem conteudo e estilo comuns entre paginas e o conteudo principal varia (site style tree). Base da M2 da proposta M1 da CD07b. Metadados conferidos em 30/11/2026}
+}
+
+% --- CD07b limpeza 1.0.2: paginas de video e deriva do avaliador (01/12/2026) ---
+
+@article{kanaris2009genre,
+  author  = {Kanaris, Ioannis and Stamatatos, Efstathios},
+  title   = {Learning to recognize webpage genres},
+  journal = {Information Processing \& Management},
+  volume  = {45},
+  number  = {5},
+  pages   = {499--512},
+  year    = {2009},
+  doi     = {10.1016/j.ipm.2009.05.003},
+  note    = {[Elsevier] Paginas de generos diferentes (noticia, blog, loja...) convivem nos mesmos sites, e reconhecer o genero da pagina e um problema proprio; atributos de estilo (n-gramas de caracteres e tags HTML). Base da L2a (subcorpus video separado do corpus principal) da limpeza 1.0.2 da CD07b. Sem artigo pertinente no nivel 1 (Information Sciences) nesta busca. Volume, numero, paginas e DOI conferidos no Crossref e no dblp em 01/12/2026}
+}
+
+@inproceedings{abercrombie2025consistency,
+  author    = {Abercrombie, Gavin and Dinkar, Tanvi and Cercas Curry, Amanda and Rieser, Verena and Hovy, Dirk},
+  title     = {Consistency is Key: Disentangling Label Variation in Natural Language Processing with Intra-Annotator Agreement},
+  booktitle = {Proceedings of the 4th Workshop on Perspectivist Approaches to {NLP} (NLPerspectives)},
+  address   = {Suzhou, China},
+  publisher = {Association for Computational Linguistics},
+  pages     = {63--74},
+  month     = nov,
+  year      = {2025},
+  doi       = {10.18653/v1/2025.nlperspectives-1.6},
+  url       = {https://aclanthology.org/2025.nlperspectives-1.6/},
+  note      = {[outro] Artigo de workshop (ACL Anthology); versao anterior no arXiv (2301.10684, preprint de 2023, com 3 autores). Alem do acordo entre anotadores, medir a estabilidade de cada anotador ao longo do tempo (acordo intra-anotador); nos experimentos dos autores, respostas inconsistentes em cerca de 25\% das vezes. Base do lembrete com exemplos na pagina da V-N6c (L3a), depois da deriva do avaliador na 1a rodada (N8bi e N8bl). Sem artigo pertinente nos niveis 1 e 2 nesta busca. Metadados conferidos na ACL Anthology em 01/12/2026; a proposta citou como preprint aceito em workshop}
+}
+
+% --- Trabalho em paralelo a V-N6c: V-N3' (datas pelo Wayback) e duplicatas entre sites (01/12/2026) ---
+
+@article{broder2000minwise,
+  author  = {Broder, Andrei Z. and Charikar, Moses and Frieze, Alan M. and Mitzenmacher, Michael},
+  title   = {Min-Wise Independent Permutations},
+  journal = {Journal of Computer and System Sciences},
+  volume  = {60},
+  pages   = {630--659},
+  year    = {2000},
+  doi     = {10.1006/jcss.1999.1690},
+  note    = {[Elsevier] (Academic Press, hoje Elsevier.) Base teorica do MinHash: a chance de dois conjuntos terem o mesmo minimo sob uma permutacao aleatoria e a semelhanca de Jaccard; motivado pela filtragem de quase duplicatas do AltaVista. Base do S1 (candidatos por MinHash e LSH) da proposta paralelo_vn3_copia_dup_v1. Volume, paginas e DOI conferidos no PDF do autor e no portal MaRDI em 01/12/2026}
+}
+
+@inproceedings{theobald2008spotsigs,
+  author    = {Theobald, Martin and Siddharth, Jonathan and Paepcke, Andreas},
+  title     = {{SpotSigs}: Robust and Efficient Near Duplicate Detection in Large Web Collections},
+  booktitle = {Proceedings of the 31st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '08)},
+  publisher = {ACM},
+  pages     = {563--570},
+  year      = {2008},
+  doi       = {10.1145/1390334.1390431},
+  note      = {[outro] Quase duplicatas de noticias em colecoes da web: assinaturas que favorecem o texto em linguagem natural sobre anuncios e barras de navegacao. Apoia comparar portais so depois da limpeza (S1). Paginas e DOI conferidos no BibSLEIGH (dblp) em 01/12/2026}
+}
+
+@inproceedings{ainsworth2011archived,
+  author    = {Ainsworth, Scott G. and AlSum, Ahmed and SalahEldeen, Hany and Weigle, Michele C. and Nelson, Michael L.},
+  title     = {How Much of the Web Is Archived?},
+  booktitle = {Proceedings of the 11th Annual International ACM/IEEE Joint Conference on Digital Libraries (JCDL '11)},
+  address   = {Ottawa, Canada},
+  publisher = {ACM},
+  pages     = {133--136},
+  year      = {2011},
+  doi       = {10.1145/1998076.1998100},
+  note      = {[outro] Entre 35\% e 90\% das URLs tem ao menos uma copia em arquivos publicos, conforme a fonte da amostra, e so 14,6\% a 31,3\% sao arquivadas mais de uma vez por mes: a cobertura e parcial e desigual. Base da cobertura esperada da V-N3' (D3). Versao longa no arXiv (1212.6177, preprint). Paginas conferidas em indice de citacoes; DOI conferido na pagina do resumo (springerprofessional) em 01/12/2026}
+}
+
+@misc{wayback_py_changelog,
+  author = {{Mantenedores do pacote wayback}},
+  title  = {wayback ({Python} package) -- Release History, v0.5.1},
+  year   = {2026},
+  url    = {https://wayback.readthedocs.io/en/v0.5.1/release-history.html},
+  note   = {[outro] Fonte tecnica, sem revisao por pares. Consultado em 01/12/2026: na v0.5.1 (19/06/2026) o limite padrao de wayback.WaybackClient.search() caiu para 24 pedidos por minuto, para acompanhar o limite rigido dos servidores do Wayback Machine. Base do ritmo de 12 pedidos por minuto da V-N3' (D6). Autoria institucional do pacote a conferir}
+}
+
+@misc{ia2026access,
+  author = {{Internet Archive}},
+  title  = {An update on {Wayback Machine} access},
+  year   = {2026},
+  month  = sep,
+  url    = {https://blog.archive.org/2026/09/15/an-update-on-wayback-machine-access/},
+  note   = {[outro] Blog do Internet Archive, 15/09/2026, consultado em 01/12/2026: protecoes contra trafego automatico em grande volume podem bloquear pedidos com 429; nenhum numero de limite publicado. Base das paradas por 429 da V-N3' (D6)}
+}
+
+% ================= LIMPEZA 1.0.3 E V-N6d EM DUAS ETAPAS - PROPOSTA 103 (01/12/2026)
+% Usadas em proposta_cd07b_limpeza_103_v1.md ("ok P1a, P2a e P3a", 18h42) e no Registro, Parte 12 (N8bv).
+
+@inproceedings{kohlschutter2010boilerplate,
+  author    = {Kohlsch{\"u}tter, Christian and Fankhauser, Peter and Nejdl, Wolfgang},
+  title     = {Boilerplate Detection Using Shallow Text Features},
+  booktitle = {Proceedings of the Third ACM International Conference on Web Search and Data Mining (WSDM '10)},
+  address   = {New York, NY, USA},
+  publisher = {ACM},
+  pages     = {441--450},
+  year      = {2010},
+  doi       = {10.1145/1718487.1718542},
+  note      = {[outro] Caracteristicas simples do texto (numero de palavras, densidade de links) separam conteudo de molde (navegacao, propaganda) em paginas de noticia. Apoia remover por ancoras a propaganda do proprio portal no fim da noticia (P2). Paginas e DOI conferidos no dblp e no Webis IR Anthology em 01/12/2026}
+}
+
+@book{dodge1959sampling,
+  author    = {Dodge, Harold F. and Romig, Harry G.},
+  title     = {Sampling Inspection Tables: Single and Double Sampling},
+  edition   = {2},
+  publisher = {Wiley},
+  address   = {New York},
+  year      = {1959},
+  note      = {[outro] Livro de referencia dos planos de amostragem dupla por atributos: uma segunda amostra so quando a primeira nao decide. Base do plano em duas etapas da V-N6d (P3a). 2a ed. revista e ampliada (224 p.); edicao conferida no catalogo da Texas A\&M (TS155 .D6 1959) em 01/12/2026; reimpressa na Wiley Classics Library}
+}
+
+@techreport{iso28592_2017,
+  author      = {{International Organization for Standardization}},
+  title       = {{ISO} 28592:2017 -- Double Sampling Plans by Attributes with Minimal Sample Sizes, Indexed by Producer's Risk Quality ({PRQ}) and Consumer's Risk Quality ({CRQ})},
+  institution = {ISO},
+  address     = {Geneva},
+  type        = {International Standard},
+  edition     = {1},
+  year        = {2017},
+  url         = {https://www.iso.org/standard/64625.html},
+  note        = {[outro] Norma de planos duplos por atributos que escolhe os dois tamanhos de amostra para reduzir o numero esperado de itens inspecionados, dados os riscos nominais. Base da P3a. Titulo, edicao (2017-10) e confirmacao em 2024 conferidos na pagina da ISO em 01/12/2026}
+}
+
+@misc{nist_handbook_double,
+  author = {{NIST/SEMATECH}},
+  title  = {{NIST/SEMATECH} e-Handbook of Statistical Methods, Section 6.2.4: What is Double Sampling?},
+  url    = {https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc24.htm},
+  note   = {[outro] Fonte tecnica, sem revisao por pares. Consultado em 01/12/2026: com a primeira amostra inconclusiva, toma-se a segunda e decide-se pelo total das duas; desenho pela curva caracteristica de operacao (OC). Base da tabela de caracteristicas operacionais da P3a}
+}
+
+@inproceedings{alonso2013duplicate,
+  author    = {Alonso, Omar and Fetterly, Dennis and Manasse, Mark},
+  title     = {Duplicate News Story Detection Revisited},
+  booktitle = {Information Retrieval Technology: 9th Asia Information Retrieval Societies Conference (AIRS 2013)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {8281},
+  publisher = {Springer},
+  year      = {2013},
+  doi       = {10.1007/978-3-642-45068-6_18},
+  note      = {[outro] Quase duplicatas de noticias sao sobretudo artigos sindicados, republicados com outro titulo e outro molde. Base da S4b (proposta_cd07b_dup_s4b_s5_v1.md). Volume e paginas: conferir}
+}
+
+@article{dwork2015reusable,
+  author  = {Dwork, Cynthia and Feldman, Vitaly and Hardt, Moritz and Pitassi, Toniann and Reingold, Omer and Roth, Aaron},
+  title   = {The Reusable Holdout: Preserving Validity in Adaptive Data Analysis},
+  journal = {Science},
+  volume  = {349},
+  number  = {6248},
+  pages   = {636--638},
+  year    = {2015},
+  doi     = {10.1126/science.aaa9375},
+  note    = {[outro] Analise escolhida depois de ver os dados (adaptativa) precisa de dados novos para ser validada. Base da auditoria nova e independente da S4b}
+}
+
+@article{ball1988eventdate,
+  author  = {Ball, Clifford A. and Torous, Walter N.},
+  title   = {Investigating Security-Price Performance in the Presence of Event-Date Uncertainty},
+  journal = {Journal of Financial Economics},
+  volume  = {22},
+  number  = {1},
+  pages   = {123--153},
+  year    = {1988},
+  doi     = {10.1016/0304-405X(88)90025-6},
+  note    = {[Elsevier] Metodo de estudo de evento com data do evento incerta; a incerteza reduz o poder do teste. Base da leitura de que datar a noticia pela evidencia do arquivo (V-N3') deixa o teste conservador}
+}
+
+@article{lakens2024deviate,
+  author  = {Lakens, Dani{\"e}l},
+  title   = {When and How to Deviate From a Preregistration},
+  journal = {Collabra: Psychology},
+  volume  = {10},
+  number  = {1},
+  pages   = {117094},
+  year    = {2024},
+  doi     = {10.1525/collabra.117094},
+  note    = {[outro] Cinco casos de desvio do pre-registro (eventos imprevistos, erros, informacao faltante, pressupostos violados e hipoteses auxiliares falseadas) e como relatar o efeito na severidade do teste. Base das opcoes da V-N3' reprovada}
+}
+
+@article{willroth2024bestlaid,
+  author  = {Willroth, Emily C. and Atherton, Olivia E.},
+  title   = {Best Laid Plans: A Guide to Reporting Preregistration Deviations},
+  journal = {Advances in Methods and Practices in Psychological Science},
+  volume  = {7},
+  number  = {1},
+  pages   = {1--14},
+  year    = {2024},
+  doi     = {10.1177/25152459231213802},
+  note    = {[outro] Tabela padronizada para relatar desvios do pre-registro. Base da tabela de desvios do CD07b}
+}
+
+% ================= VINCULO DOCUMENTO/FRASE-FII - PROPOSTA DO SCRIPT 25 (03/12/2026)
+% Usadas em proposta_cd25_vinculo_fii_v1.md. DOIs conferidos no Crossref em 03/12/2026.
+
+@article{xiang2022targetfin,
+  author  = {Xiang, Chunli and Zhang, Junchi and Li, Fei and Fei, Hao and Ji, Donghong},
+  title   = {A semantic and syntactic enhanced neural model for financial sentiment analysis},
+  journal = {Information Processing \& Management},
+  volume  = {59},
+  number  = {4},
+  pages   = {102943},
+  year    = {2022},
+  doi     = {10.1016/j.ipm.2022.102943},
+  note    = {[Elsevier] Sentimento dirigido a um alvo (empresa ou codigo da acao) no texto financeiro. Base da Z4 (frase do FNET que cita outro FII)}
+}
+
+@article{consoli2022figas,
+  author  = {Consoli, Sergio and Barbaglia, Luca and Manzan, Sebastiano},
+  title   = {Fine-grained, aspect-based sentiment analysis on economic and financial lexicon},
+  journal = {Knowledge-Based Systems},
+  volume  = {247},
+  pages   = {108781},
+  year    = {2022},
+  doi     = {10.1016/j.knosys.2022.108781},
+  note    = {[Elsevier] FiGAS: sentimento por aspecto em textos economicos. Base da Z4}
+}
+
+@inproceedings{passonneau2014cmd,
+  author    = {Passonneau, Rebecca J. and Ramelson, Tifara and Xie, Boyi},
+  title     = {Company Mention Detection for Large Scale Text Mining},
+  booktitle = {Proceedings of the International Conference on Knowledge Discovery and Information Retrieval (KDIR 2014)},
+  pages     = {512--520},
+  year      = {2014},
+  doi       = {10.5220/0005174405120520},
+  note      = {[outro] Nome exato: cobertura de 17,0\% e precisao de 100\% numa sondagem de 54 mencoes; NER e correferencia elevam a cobertura (76,6\%, precisao 90\%), mas mais mencoes nao melhoraram a previsao. Base da Z3 e dos riscos}
+}
+
+@misc{gawronsky2026ccfinance,
+  author       = {Gawronsky, Marcus},
+  title        = {{CCFinance}: Reconstructing Financial News Samples from Web Archives},
+  year         = {2026},
+  howpublished = {arXiv:2611.30737},
+  note         = {[preprint] Vinculo datado de emissores em noticias arquivadas, com avaliacao humana: ancora de codigo explicito 294 de 300 corretas; regra de nome unico datado com precisao de 0,99 e cobertura de 0,42; regra de 3 mencoes para assunto principal com precisao de 0,66; o codigo pode mudar de emissor com o tempo. Base das Z3, Z5 e Z7}
+}
+
+% ================= REITs: DATASETS DE SENTIMENTO TEXTUAL PARECIDOS COM O NOSSO (04/12/2026)
+% Busca rapida na web (4 buscas, sem Scopus nem Web of Science), pergunta do usuario antes da reuniao com o orientador.
+% Nada achado nos niveis 1 (Information Sciences) e 2 (Elsevier) sobre sentimento TEXTUAL de REITs; chiang2023reit (Elsevier) usa proxies de mercado, sem texto.
+% Achado para o artigo: nenhum estudo de REITs achado junta noticias e documentos regulatorios por fundo com padrao-ouro anotado por pessoas.
+% Ja estavam no .bib: ruscheinsky2018media, hausler2018news, paulus2025twitter, lin2009reit, chiang2023reit (parte 2); koelbl2020mdna, carstens2021reit, doran2012reit (parte 1).
+% Lidos so resumo e pagina de registro, nenhum texto completo. DOIs conferidos no Crossref em 04/12/2026 (existem; nenhum retratado).
+
+@article{carstens2019tone,
+  author  = {Carstens, Ri{\"e}tte and Freybote, Julia},
+  title   = {Tone in {REIT} financial statements and institutional investments},
+  journal = {Journal of Property Research},
+  volume  = {36},
+  number  = {3},
+  pages   = {227--244},
+  year    = {2019},
+  doi     = {10.1080/09599916.2019.1650802},
+  note    = {[outro] Tom das demonstracoes financeiras de REITs e investimento institucional; analogo da parte FNET. Nao lido na integra}
+}
+
+@article{beracha2019sentiment,
+  author  = {Beracha, Eli and Lang, Marcel and Hausler, Jochen},
+  title   = {On the Relationship between Market Sentiment and Commercial Real Estate Performance---A Textual Analysis Examination},
+  journal = {Journal of Real Estate Research},
+  volume  = {41},
+  number  = {4},
+  pages   = {605--638},
+  year    = {2019},
+  doi     = {10.22300/0896-5803.41.4.605},
+  note    = {[outro] Grupo de Regensburg (IREBS); sentimento textual e desempenho do mercado imobiliario comercial. Nao lido na integra}
+}
+
+@article{braun2020liquidity,
+  author  = {Braun, Johannes and Hausler, Jochen and Sch{\"a}fers, Wolfgang},
+  title   = {Artificial intelligence, news sentiment, and property market liquidity},
+  journal = {Journal of Property Investment \& Finance},
+  volume  = {38},
+  number  = {4},
+  pages   = {309--325},
+  year    = {2020},
+  doi     = {10.1108/JPIF-08-2019-0100},
+  note    = {[outro] Sentimento de noticias por IA e liquidez do mercado imobiliario. Publicado online em 2019, fasciculo de 2020. Nao lido na integra}
+}
+
+@techreport{chacon2025create,
+  author      = {Chacon, Ryan G. and Kothari, Pratik and Morillon, T.},
+  title       = {Commercial Real Estate {AI} Text-Evaluation ({CREATE}): News-Based Signals for Predicting {REIT} Returns},
+  institution = {MIT Center for Real Estate (versao de 17/11/2025)},
+  type        = {Working paper},
+  year        = {2025},
+  url         = {https://cre.mit.edu/wp-content/uploads/2025/12/LLM-CREATE-11-17-2025-.pdf},
+  note        = {[preprint] Working paper sem revisao por pares. LLMs aplicados a noticias para prever retornos de REITs; afirma que estudos anteriores usaram sobretudo dicionarios ou classificadores antigos em noticias, manchetes e relatorios. Versao anterior: Artificially Intelligent Sentiment in Commercial Real Estate: A Large Language Model (LLM) Approach. Terceiro autor so pelo e-mail (Elon University): conferir nome completo. Nao lido na integra}
+}
+
+@techreport{heinig2017quantification,
+  author      = {Heinig, Steffen},
+  title       = {The quantification of text -- Supervised learning methods -- The application of textual sentiment indicators to the {UK} {CRE} market},
+  institution = {European Real Estate Society (ERES)},
+  type        = {ERES working paper},
+  number      = {eres2017\_109},
+  year        = {2017},
+  doi         = {10.15396/eres2017_109},
+  url         = {https://econpapers.repec.org/RePEc:arz:wpaper:eres2017_109},
+  note        = {[preprint] Working paper de congresso, sem revisao por pares. Mais de 100 mil noticias sobre o mercado imobiliario de Londres, 2004-2015; afirma que o mercado imobiliario nao tem corpus de noticias anotado e que anotar a mao seria caro; treina SVM, maxima entropia e GLMNET com mais de 220 mil resenhas de livros da Amazon. ARGUMENTO DA LACUNA que o padrao-ouro (CD06) preenche. Nao lido na integra}
+}
+
+% ================= REUNIAO COM O ORIENTADOR: NOVO DESENHO DO 26 (04/12/2026, relato do usuario, a confirmar)
+% DOIs conferidos no Crossref em 04/12/2026 (existem; nenhum retratado).
+
+@article{brandao2025optimization,
+  author  = {Brand{\~a}o, Jhonathan Godoi and Castro Junior, Antonio P. and Pacheco, Viviane M. Gomes and Rodrigues, Cl{\'o}ves Gon{\c{c}}alves and Belo, Orlando M. Oliveira and Coimbra, Antonio Paulo and Calixto, Wesley Pacheco},
+  title   = {Optimization of machine learning models for sentiment analysis in social media},
+  journal = {Information Sciences},
+  volume  = {694},
+  pages   = {121704},
+  year    = {2025},
+  doi     = {10.1016/j.ins.2024.121704},
+  note    = {[IS] Artigo do grupo do orientador, base do pre-processamento do 26. Lido na integra (PDF enviado pelo usuario em 04/12). Naive Bayes, SVM, arvore de decisao e kNN com TF e TF-IDF (1 a 3-gramas), contra LSTM e GRU; 4 estagios de pre-processamento (cru; limpeza com minusculas e sem acentos, pontuacao e links; mais sem stopwords; mais stemming); validacao cruzada de 10 partes no conjunto inteiro; selecao por chi-quadrado; busca em grade; ANOVA e Tukey; 5 datasets de posts com positivo, negativo e neutro; negacoes nao tratadas. Melhor acuracia 82,45\% sem pre-processamento e 78,83\% com tudo (Naive Bayes); acima de 90\% em alguns modelos apos otimizacao}
+}
+
+@article{araujo2020translation,
+  author  = {Ara{\'u}jo, Matheus and Pereira, Adriano and Benevenuto, Fabr{\'i}cio},
+  title   = {A comparative study of machine translation for multilingual sentence-level sentiment analysis},
+  journal = {Information Sciences},
+  volume  = {512},
+  pages   = {1078--1102},
+  year    = {2020},
+  doi     = {10.1016/j.ins.2019.10.031},
+  note    = {[IS] Compara 16 metodos de sentimento por frase feitos para ingles, aplicados com traducao automatica, com 3 metodos especificos de cada lingua, em 14 datasets rotulados por pessoas. Base para traduzir as frases dos FIIs para o ingles. Nao lido na integra (resumo); conclusoes a conferir no texto}
+}
+
+@article{heinig2021supervised,
+  author  = {Heinig, Steffen and Nanda, Anupam},
+  title   = {Supervised Learning Algorithms to Extract Market Sentiment: An Application in the {UK} Commercial Real Estate Market},
+  journal = {Real Estate Finance},
+  volume  = {38},
+  number  = {2},
+  pages   = {147--160},
+  year    = {2021},
+  url     = {https://researchonline.ljmu.ac.uk/id/eprint/15127/},
+  note    = {[outro] Sem DOI no Crossref (conferido em 04/12/2026); versao aceita no repositorio da LJMU. Mais de 200 mil resenhas de livros sobre imoveis treinam classificadores que capturam o sentimento do mercado de imoveis comerciais, na falta de dados de treino para esse mercado. Candidato ao modelo de livros sugerido pelo orientador. Versao de congresso: heinig2017quantification. Nao lido na integra}
+}
+
+% ================= MODELOS E DATASETS PARA O NOVO DESENHO DO 26: REITs/FINANCAS E LIVROS (04/12/2026, pedido do usuario as 19h43)
+% Nenhum artigo nos niveis 1 (Information Sciences) e 2 (Elsevier) com modelo ou dataset aberto de REITs; nenhum dataset aberto de frases de REITs rotuladas foi achado.
+% Financial PhraseBank ja esta na parte 1 (malo2014; DOI 10.1002/asi.23062, conferido em 04/12/2026), assim como a traducao para o portugues (picanco_fpb_pt).
+% Nao lidos na integra; disponibilidade e licencas conferidas nas paginas do Hugging Face e dos autores em 04/12/2026.
+
+@article{kaspereit2026ias40,
+  author  = {Kaspereit, Thomas},
+  title   = {Don't You Know? They are Talking About a Revaluation---Market Reactions to Gains or Losses on Investment Property and Earnings Call Sentiment},
+  journal = {The Journal of Real Estate Finance and Economics},
+  year    = {2026},
+  doi     = {10.1007/s11146-025-10040-9},
+  note    = {[outro] Modelos publicados no Hugging Face (ThomasKaspereit/IAS40BERT-sentences, -extval e -sentiment). IAS40BERT-sentiment: ajustado a partir do ProsusAI/finbert, 3 classes (positive, negative, neutral, no config.json), ingles, Apache-2.0; sentimento de frases sobre reavaliacao de propriedades para investimento (IAS 40) em teleconferencias de resultados. Dados de treino nao publicados (LSEG, com restricoes); em 04/12/2026, 22h, o perfil do autor no Hugging Face tinha 3 modelos e 0 datasets ('None public yet'). Lido na integra em 04/12/2026 (PDF enviado pelo usuario): 936 empresas imobiliarias (REITs e servicos de investimento imobiliario) sob IAS/IFRS, 2005-2023, 15.024 anuncios; 2.704 com teleconferencia (Brasil: 8 empresas, 125 observacoes); IAS40BERT-sentiment ajustado a partir do FinBERT de Araci (2019) em 3.000 frases sobre avaliacao rotuladas a mao (detalhes no apendice online OA1, nao lido); exemplo: 'yield compression' sai 99,5% negativa no FinBERT de Huang et al. (2023), mas e positiva em imoveis. Sentimento = P(positivo) - P(negativo). Uso pensado so para frases sobre avaliacao (filtradas pelo IAS40BERT-sentences). Volume e paginas a conferir. Candidato a modelo de fundos imobiliarios (escolha do usuario em 04/12, 20h07)}
+}
+
+@article{huang2023finbert,
+  author  = {Huang, Allen H. and Wang, Hui and Yang, Yi},
+  title   = {{FinBERT}: A Large Language Model for Extracting Information from Financial Text},
+  journal = {Contemporary Accounting Research},
+  volume  = {40},
+  number  = {2},
+  pages   = {806--841},
+  year    = {2023},
+  doi     = {10.1111/1911-3846.12832},
+  note    = {[outro] Modelo yiyanghkust/finbert-tone no Hugging Face: FinBERT pre-treinado em 10-K e 10-Q, teleconferencias e relatorios de analistas (4,9 bilhoes de tokens), ajustado em 10 mil frases de relatorios de analistas rotuladas pelos pesquisadores (3.577 positivas, 4.586 neutras, 1.837 negativas; amostra de Huang et al. 2014). Lido na integra em 04/12/2026 (PDF enviado pelo usuario; artigo em acesso aberto CC BY-NC): acuracia de 88,2% no teste, contra 73,6% do Naive Bayes, 72,6% do SVM, 71,9% da floresta aleatoria, 75,1% da CNN, 76,3% da LSTM e 62,1% do dicionario de Loughran e McDonald; com 10% do treino (810 frases) mantem 81,3%. O BERT recebe a frase crua; NB, SVM e RF precisam de pre-processamento (stopwords, minusculas; p. 835 e nota 46): apoia aplicar os 4 estagios de brandao2025optimization so aos modelos classicos. Modelos publicados em github.com/yya518/FinBERT (pre-treinados, FinVocab e ajustados para sentimento, ESG e FLS, no Hugging Face). Conferido em 04/12/2026, 22h: nem o GitHub nem a pagina do yiyanghkust/finbert-tone declaram licenca; as 10 mil frases rotuladas nao sao publicadas. Candidato a modelo de financas (escolha do usuario em 04/12, 20h07)}
+}
+
+@misc{araci2019finbert,
+  author        = {Araci, Dogu},
+  title         = {{FinBERT}: Financial Sentiment Analysis with Pre-trained Language Models},
+  year          = {2019},
+  eprint        = {1908.10063},
+  archivePrefix = {arXiv},
+  note          = {[preprint] Dissertacao de mestrado (Universidade de Amsterda). Modelo ProsusAI/finbert no Hugging Face, ajustado no Financial PhraseBank (malo2014); 3 classes. Usado em estudos de REITs (por exemplo, textos ESG de 67 REITs, Huang, Nanda e Valtonen, ERES 2025). Conferido em 07/12/2026: o cartao do modelo no Hugging Face lista licenca CC BY-NC-SA 4.0 para os pesos (uso nao comercial; modelo ajustado a partir dele herda a licenca); codigo no GitHub ProsusAI/finBERT com Apache-2.0; linguagem ajustada num subconjunto do Reuters TRC2 (acesso pelo NIST); 0 positive, 1 negative, 2 neutral. Base do IAS40BERT-sentiment (kaspereit2026ias40)}
+}
+
+@inproceedings{freitas2012reli,
+  author    = {Freitas, Cl{\'a}udia and Motta, Eduardo and Milidi{\'u}, Ruy Luiz and C{\'e}sar, Juliana},
+  title     = {Vampiro que brilha... r{\'a}! Desafios na anota{\c{c}}{\~a}o de opini{\~a}o em um corpus de resenhas de livros},
+  booktitle = {Anais do XI Encontro de Lingu{\'i}stica de Corpus (ELC 2012)},
+  year      = {2012},
+  url       = {https://linguateca.pt/Repositorio/ReLi/Anais_ELC2012_Freitasetal.pdf},
+  note      = {[outro] ReLi: resenhas de livros em portugues do Brasil (Skoob), anotadas a mao quanto a opiniao, com testes de concordancia; manual de anotacao v2 no repositorio da Linguateca. Sem DOI. Candidato ao modelo de livros sem traducao}
+}
+
+@incollection{freitas2014reli,
+  author    = {Freitas, Cl{\'a}udia and Motta, Eduardo and Milidi{\'u}, Ruy Luiz and C{\'e}sar, Juliana},
+  title     = {Sparkling Vampire... lol! Annotating Opinions in a Book Review Corpus},
+  booktitle = {New Language Technologies and Linguistic Research: A Two-Way Road},
+  publisher = {Cambridge Scholars Publishing},
+  pages     = {128--146},
+  year      = {2014},
+  note      = {[outro] Citacao do ReLi-SA (Hugging Face, ruanchaves/reli-sa): 12.511 frases (treino 7.875, validacao 1.348, teste 3.288) de 1.600 resenhas, com positive, neutral, negative e mixed derivados da anotacao das palavras; divisao sem autor repetido entre partes; licenca nao informada (conferir com a Linguateca); o carregador do Hugging Face exige script. Sem DOI no Crossref}
+}
+
+@inproceedings{blitzer2007domain,
+  author    = {Blitzer, John and Dredze, Mark and Pereira, Fernando},
+  title     = {Biographies, Bollywood, Boom-boxes and Blenders: Domain Adaptation for Sentiment Classification},
+  booktitle = {Proceedings of the 45th Annual Meeting of the Association for Computational Linguistics (ACL 2007)},
+  year      = {2007},
+  url       = {https://www.cs.jhu.edu/~mdredze/datasets/sentiment/},
+  note      = {[outro] Multi-Domain Sentiment Dataset: resenhas da Amazon em livros, DVDs, eletronicos e cozinha; positivo e negativo (sem neutro); versao 2.0 com notas de 1 a 5 estrelas. Referencia classica de transferencia de dominio. Sem DOI no Crossref; paginas a conferir}
+}
+
+@misc{hou2024amazon23,
+  author        = {Hou, Yupeng and Li, Jiacheng and He, Zhankui and Yan, An and Chen, Xiusi and McAuley, Julian},
+  title         = {Bridging Language and Items for Retrieval and Recommendation},
+  year          = {2024},
+  eprint        = {2403.03952},
+  archivePrefix = {arXiv},
+  note          = {[preprint] Apresenta o Amazon Reviews 2023 (McAuley Lab; Hugging Face McAuley-Lab/Amazon-Reviews-2023): categoria Books com 29,5 milhoes de avaliacoes, com nota de 1 a 5. Fonte publica para repetir a receita de heinig2021supervised (estrelas 1-2 negativo, 3 neutro, 4-5 positivo). Lista de autores a conferir}
+}
+
+@article{souza2023bertimbau,
+  author  = {Souza, F{\'a}bio C. and Nogueira, Rodrigo F. and Lotufo, Roberto A.},
+  title   = {{BERT} models for {B}razilian {P}ortuguese: Pretraining, evaluation and tokenization analysis},
+  journal = {Applied Soft Computing},
+  volume  = {149},
+  pages   = {110901},
+  year    = {2023},
+  doi     = {10.1016/j.asoc.2023.110901},
+  note    = {[Elsevier] Versao estendida do BERTimbau (souza2020bertimbau, parte 1). Lido na integra em 04/12/2026 no preprint e na versao publicada (PDFs enviados pelo usuario, 20h07 e 20h11; recebido em 25/03/2021, aceito em 29/09/2023); iguais nos pontos usados aqui (tarefas, Tabela 4, modelos publicados). Dados de avaliacao 'a pedido'; modelos abertos. Modelo geral do portugues pre-treinado no brWaC (2,68 bilhoes de tokens; Base 110M e Large 330M parametros), avaliado em similaridade, inferencia e entidades nomeadas, nao em sentimento: precisa de ajuste com frases rotuladas para classificar. Supera o mBERT e um conjunto de mBERT com RoBERTa ingles treinado em dados traduzidos (ASSIN2). Modelos em github.com/neuralmind-ai/portuguese-bert. Candidato ao modelo em portugues (escolha do usuario em 04/12, 20h07)}
+}
+
+% ================= REFERENCIAS DE HUANG ET AL. (2023) E KASPEREIT (2026) PARECIDAS COM O NOSSO TRABALHO (04/12/2026, pergunta do usuario as 20h14)
+% Ja estavam na parte 1: li2010fls (frases de 10-K e 10-Q rotuladas a mao), price2012conference (Elsevier) e doran2012reit (REITs, dicionario).
+% DOIs conferidos no Crossref em 04/12/2026; nenhum retratado. Nao lidos na integra: o que esta nas notas vem dos artigos que os citam.
+
+@article{huang2014analyst,
+  author  = {Huang, Allen H. and Zang, Amy Y. and Zheng, Rong},
+  title   = {Evidence on the Information Content of Text in Analyst Reports},
+  journal = {The Accounting Review},
+  volume  = {89},
+  number  = {6},
+  pages   = {2151--2180},
+  year    = {2014},
+  doi     = {10.2308/accr-50833},
+  note    = {[outro] Origem das 10 mil frases de relatorios de analistas lidas e rotuladas pelos autores, depois usadas no ajuste do FinBERT (huang2023finbert, nota 11). Usa Naive Bayes treinado com frases rotuladas. Analogo metodologico mais proximo do padrao-ouro (CD06). Nao lido na integra; publicacao das frases a conferir}
+}
+
+@article{bochkay2023textual,
+  author  = {Bochkay, Khrystyna and Brown, Stephen V. and Leone, Andrew J. and Tucker, Jennifer Wu},
+  title   = {Textual Analysis in Accounting: What's Next?},
+  journal = {Contemporary Accounting Research},
+  volume  = {40},
+  number  = {2},
+  pages   = {765--805},
+  year    = {2023},
+  doi     = {10.1111/1911-3846.12825},
+  note    = {[outro] Revisao citada por huang2023finbert (nota 19) para o guia de montagem dos dados de treino do aprendizado supervisionado (preparar o texto, treinar anotadores, rotular, conferir qualidade e desequilibrio de classes). Base para a secao de metodo do padrao-ouro. Publicado online em 2022. Nao lido na integra}
+}
+
+@article{siano2021transfer,
+  author  = {Siano, Federico and Wysocki, Peter},
+  title   = {Transfer Learning and Textual Analysis of Accounting Disclosures: Applying Big Data Methods to Small(er) Datasets},
+  journal = {Accounting Horizons},
+  volume  = {35},
+  number  = {3},
+  pages   = {217--244},
+  year    = {2021},
+  doi     = {10.2308/horizons-19-161},
+  note    = {[outro] Transferencia de aprendizado para conjuntos pequenos de textos contabeis; citado por huang2023finbert. Relevante para ajustar modelos com poucas frases rotuladas, como as 750 do padrao-ouro. Nao lido na integra}
+}
+
+@article{frankel2022disclosure,
+  author  = {Frankel, Richard and Jennings, Jared and Lee, Joshua},
+  title   = {Disclosure Sentiment: Machine Learning vs. Dictionary Methods},
+  journal = {Management Science},
+  volume  = {68},
+  number  = {7},
+  pages   = {5514--5532},
+  year    = {2022},
+  doi     = {10.1287/mnsc.2021.4156},
+  note    = {[outro] Rotulos fracos (fundamentos e retornos no lugar de rotulos humanos) para treinar SVM, floresta aleatoria e LDA supervisionado em 10-K e anuncios de resultados, conforme huang2023finbert (p. 813); limpeza em cinco passos (minusculas, stopwords, numeros e pontuacao, stemming, n-gramas). Alternativa ao rotulo humano. Nao lido na integra}
+}
+
+@article{leippold2023spin,
+  author  = {Leippold, Markus},
+  title   = {Sentiment spin: Attacking financial sentiment with {GPT-3}},
+  journal = {Finance Research Letters},
+  volume  = {55},
+  pages   = {103957},
+  year    = {2023},
+  doi     = {10.1016/j.frl.2023.103957},
+  note    = {[Elsevier] Robustez de classificadores de sentimento financeiro diante de frases reescritas por GPT-3; kaspereit2026ias40 usa dele a medida de sentimento por frase P(positivo) - P(negativo). Nao lido na integra}
+}
+
+% ================= PRE-PROCESSAMENTO: CLASSICO OU ATUAL (07/12/2026, pergunta do usuario as 09h05)
+% Usadas em claude/revisao_preprocessamento_classico_atual_v1.md. Busca no Crossref com filtro de periodico: nenhum artigo da Information Sciences sobre o efeito do pre-processamento alem de brandao2025optimization.
+% DOIs conferidos no Crossref em 07/12/2026 (nenhum retratado; uysal2014impact conferido pela API do Crossref). Leitura por resumo automatico do texto completo, salvo indicacao.
+
+@article{uysal2014impact,
+  author  = {Uysal, Alper Kursat and Gunal, Serkan},
+  title   = {The impact of preprocessing on text classification},
+  journal = {Information Processing \& Management},
+  volume  = {50},
+  number  = {1},
+  pages   = {104--112},
+  year    = {2014},
+  doi     = {10.1016/j.ipm.2013.08.006},
+  note    = {[Elsevier] Classico (cerca de 527 citacoes no Crossref em 07/12/2026). Acesso fechado: lido so o resumo. Pelo resumo, a combinacao adequada de etapas, e nao ligar ou desligar todas, melhora a acuracia conforme o dominio e a lingua}
+}
+
+@article{siino2024preprocessing,
+  author  = {Siino, Marco and Tinnirello, Ilenia and La Cascia, Marco},
+  title   = {Is text preprocessing still worth the time? A comparative survey on the influence of popular preprocessing methods on Transformers and traditional classifiers},
+  journal = {Information Systems},
+  volume  = {121},
+  pages   = {102342},
+  year    = {2024},
+  doi     = {10.1016/j.is.2023.102342},
+  note    = {[Elsevier] Acesso aberto (CC BY 4.0; copia no repositorio da Univ. de Palermo). Minusculas, remocao de stopwords e stemming = as tres tecnicas mais citadas (stopwords a mais usada); afirma que o pre-processamento passou a ser negligenciado na literatura recente com Transformers. 4 conjuntos em ingles (so o IMDB e de sentimento); 9 modelos (LR, NB, SVM, ANN, CNN, BiLSTM, RoBERTa, ELECTRA, XLNet). Stemming em geral piorou os Transformers (RoBERTa no IMDB 0,884 para 0,853); stopwords com ganho desprezivel (0,884 para 0,885); minusculas deram ao ELECTRA o melhor resultado (0,895 no IMDB); NB bem pre-processado superou o melhor Transformer em 2 pontos num conjunto (provavelmente o FNS, pelas tabelas). Recomenda escolher conforme a tarefa e o modelo. Limites: Transformers parados pelo desempenho no teste; numeros de diferenca inconsistentes no texto}
+}
+
+@article{hacohenkerner2020influence,
+  author  = {HaCohen-Kerner, Yaakov and Miller, Daniel and Yigal, Yair},
+  title   = {The influence of preprocessing on text classification using a bag-of-words representation},
+  journal = {PLOS ONE},
+  volume  = {15},
+  number  = {5},
+  pages   = {e0232525},
+  year    = {2020},
+  doi     = {10.1371/journal.pone.0232525},
+  note    = {[outro] Acesso aberto (PMC7194364). Todas as combinacoes de 6 etapas (correcao ortografica, minusculas, HTML, pontuacao, stopwords, caracteres repetidos) em 4 conjuntos (WebKB, R8, SMS Spam e Sentiment Labelled Sentences), saco de palavras com 1.000 unigramas, BN, SMO e RF. Stopwords melhoraram 3 conjuntos de topicos e pioraram o de sentimento (BN 65,76 para 54,37; RF 75,99 para 73,19); minusculas melhoraram o de sentimento (RF 78,22; BN 69,26). Melhor combinacao diferente em cada conjunto: recomenda testar as combinacoes por dataset. Nao testou stemming}
+}
+
+@inproceedings{saif2014stopwords,
+  author    = {Saif, Hassan and Fernandez, Miriam and He, Yulan and Alani, Harith},
+  title     = {On Stopwords, Filtering and Data Sparsity for Sentiment Analysis of {T}witter},
+  booktitle = {Proceedings of the Ninth International Conference on Language Resources and Evaluation (LREC'14)},
+  address   = {Reykjavik, Iceland},
+  publisher = {European Language Resources Association (ELRA)},
+  pages     = {810--817},
+  year      = {2014},
+  url       = {https://aclanthology.org/L14-1265/},
+  note      = {[outro] Sem DOI. Copia no repositorio da Open University. Seis metodos de stopwords em seis conjuntos de tweets (entre eles o HCR, tambem usado por brandao2025optimization), MaxEnt e NB, unigramas, 10 partes: a lista classica (Van) reduziu em media 1,04 ponto de acuracia e 1,24 de F1; o melhor foi informacao mutua (+1,78 e +2,54, supervisionado); TF1 (tirar palavras que aparecem uma vez) como melhor custo-beneficio. Explicacao: listas genericas e antigas; stopwords podem carregar sentimento. Negacao nao discutida}
+}
+
+@article{symeonidis2018comparative,
+  author  = {Symeonidis, Symeon and Effrosynidis, Dimitrios and Arampatzis, Avi},
+  title   = {A comparative evaluation of pre-processing techniques and their interactions for twitter sentiment analysis},
+  journal = {Expert Systems with Applications},
+  volume  = {110},
+  pages   = {298--310},
+  year    = {2018},
+  doi     = {10.1016/j.eswa.2018.06.022},
+  note    = {[Elsevier] Acesso fechado: lidos so o resumo e os destaques. 16 tecnicas em dois conjuntos de tweets com quatro algoritmos (SVC linear, Bernoulli NB, regressao logistica e um quarto cortado no resumo consultado); pelos destaques, lematizacao, remocao de numeros e troca de contracoes aumentam a acuracia}
+}
+
+@misc{magsarjav2026preprocessing,
+  author        = {Magsarjav, Saranzaya and Humphries, Melissa and Tuke, Jonathan and Mitchell, Lewis},
+  title         = {Best Preprocessing Techniques for Sentiment Analysis},
+  year          = {2026},
+  eprint        = {2606.24055},
+  archivePrefix = {arXiv},
+  note          = {[preprint] arXiv, 23/06/2026, sem revisao por pares. Tres conjuntos de tweets (sem neutros), NB, SVM, arvore e k-means, 15 ordens de etapas: recomenda remover stopwords mantendo 'no' e 'not' (sem comparacao numerica com e sem negacao); minusculas com o maior beneficio consistente; ordem e efeitos dependem do conjunto. Inconsistencias internas na ordem recomendada}
+}

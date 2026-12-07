@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+# CD25 (Parte B do script 25): vinculo de documentos e frases aos 346 FIIs e V-N2
+# (proposta_cd25_vinculo_fii_v1.md, Parte B; "ok Z0a a Z8a" do usuario em 03/12/2026, 10h29).
+# Uso (no WSL), na ordem, DEPOIS da cd05_v3 publicada:
+#   bash "<esta pasta>/rodar_cd25.sh" instalar        confere os sha256, self-test e instala o script e o modelo da pagina
+#   bash "<esta pasta>/rodar_cd25.sh" vincular        previa (com a reproducao do sorteio do CD06), confirmacao (SIM) e gravacao
+#   bash "<esta pasta>/rodar_cd25.sh" sortear         previa, confirmacao (SIM), amostra da V-N2 e pagina
+#   bash "<esta pasta>/rodar_cd25.sh" abrir           abre a pagina de novo (as respostas ficam no navegador)
+#   bash "<esta pasta>/rodar_cd25.sh" avaliar [csv]   previa, confirmacao (SIM) e resultado gravado
+# Sem 'csv', o avaliar usa o cd25_vn2_rotulada*.csv mais recente da pasta Downloads do Windows.
+# O espelho recebe so tabelas sem texto (ids, URLs, FIIs e contagens). A pagina e a chave da V-N2 ficam no WSL; a chave
+# so vai ao espelho depois do 'avaliar'.
+set -u
+
+MODO="${1:-}"
+ENT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJ="${CD25_PROJ:-$HOME/projetos/Doutorado_Gilberto}"   # CD25_*: so para o ensaio do roteiro
+cd "$PROJ" 2>/dev/null || { echo "PARE: pasta do projeto nao encontrada: $PROJ"; exit 1; }
+if [ -n "${CD25_PY:-}" ]; then PY="$CD25_PY"; else
+  [ -f .venv_gilberto/bin/activate ] || { echo "PARE: .venv_gilberto nao encontrado"; exit 1; }
+  set +u; source .venv_gilberto/bin/activate; set -u; PY=python
+fi
+SCRIPT=scripts/cd25_vincular_fii.py
+MODELO=scripts/modelo_cd25_vn2.html
+SHA_SCRIPT=$(awk '$2=="cd25_vincular_fii.py"{print $1}' "$ENT/SHA256SUMS" 2>/dev/null)
+SHA_MODELO=$(awk '$2=="modelo_cd25_vn2.html"{print $1}' "$ENT/SHA256SUMS" 2>/dev/null)
+R=data/text_corpus/registry
+SAIDA=$R/cd25_v1
+AMOSTRA=$R/cd25_vn2_amostra
+AVAL=$R/cd25_vn2
+DEST_SAIDA="$(dirname "$ENT")/cd25_v1"
+DEST_AMOSTRA="$(dirname "$ENT")/cd25_vn2_amostra"
+DEST_AVAL="$(dirname "$ENT")/cd25_vn2"
+DOWNLOADS="${CD25_DOWNLOADS:-${ENT%%/Documents/*}/Downloads}"
+LOGS=logs/cd25
+CARIMBO=$(date +%Y%m%d_%H%M%S)
+mkdir -p "$LOGS"
+
+sha() { sha256sum "$1" 2>/dev/null | awk '{print $1}'; }
+copiar_logs() { mkdir -p "$ENT/logs" 2>/dev/null && cp "$LOGS"/*.txt "$ENT/logs/" 2>/dev/null; return 0; }
+pare() {
+  printf '\n\nPARE: %s\n' "$1"
+  [ -n "${2:-}" ] && [ -f "$2" ] && { echo "--- ultimas linhas de $2 ---"; tail -n 20 "$2"; }
+  copiar_logs; echo "Me mande esta tela."; exit 1
+}
+confirma() {
+  local r
+  if [ -n "${CD25_SIM:-}" ]; then r="$CD25_SIM"; else read -r -p "$1 Digite SIM para continuar: " r; fi
+  [ "$r" = "SIM" ]
+}
+etapa() {   # indicador girando com o tempo (quando a porcentagem nao e conhecida)
+  local titulo="$1" log="$2"; shift 2
+  "$@" > "$log" 2>&1 < /dev/null &
+  local pid=$! t0 i=0 giro='|/-\'
+  t0=$(date +%s)
+  trap 'kill -TERM $pid 2>/dev/null' INT TERM
+  while kill -0 "$pid" 2>/dev/null; do
+    printf '\r[%s] %s  %ds\033[K' "${giro:i++%4:1}" "$titulo" "$(( $(date +%s) - t0 ))"
+    sleep 0.2
+  done
+  wait "$pid"; local rc=$?
+  trap - INT TERM
+  printf '\r[%s] %s  %ds\033[K\n' "$( [ $rc -eq 0 ] && echo ok || echo ERRO )" "$titulo" "$(( $(date +%s) - t0 ))"
+  return $rc
+}
+exige_instalado() {
+  [ -n "$SHA_SCRIPT" ] && [ "$(sha "$SCRIPT")" = "$SHA_SCRIPT" ] && [ "$(sha "$MODELO")" = "$SHA_MODELO" ] \
+    || pare "o $SCRIPT (ou o $MODELO) instalado nao e o desta pasta; rode antes 'instalar'."
+}
+espelho() {  # espelho <origem> <destino> <arquivos...>: so tabelas sem texto, com SHA256SUMS_wsl.txt
+  local o="$1" d="$2"; shift 2
+  mkdir -p "$d"
+  for f in "$@"; do cp "$o/$f" "$d/" || pare "nao consegui copiar $o/$f para o espelho"; done
+  ( cd "$d" && sha256sum -- $(ls | grep -v '^SHA256SUMS_wsl.txt$') ) > "$LOGS/sums.tmp" && mv "$LOGS/sums.tmp" "$d/SHA256SUMS_wsl.txt"
+}
+abrir_pagina() {
+  local pag="$AMOSTRA/pagina_vn2.html"
+  [ -f "$pag" ] || pare "a pagina ainda nao existe; rode antes 'sortear'."
+  local win; win=$(wslpath -w "$PROJ/$pag" 2>/dev/null || echo "$PROJ/$pag")
+  if [ -z "${CD25_SEM_ABRIR:-}" ] && command -v explorer.exe >/dev/null 2>&1; then explorer.exe "$win" >/dev/null 2>&1 || true; fi
+  echo "Pagina: $win"
+  echo "Se ela nao abriu sozinha, cole esse endereco na barra do navegador (Edge ou Chrome)."
+  echo "No fim, use 'Baixar CSV' (com todos os itens completos) e rode: bash \"$ENT/rodar_cd25.sh\" avaliar"
+}
+rodar() {  # rodar <log> <argumentos do script...>: na tela (barra unica e indicador girando) e no log
+  local log="$1"; shift
+  "$PY" -u "$SCRIPT" "$@" --root . --log "$log" < /dev/null
+}
+
+case "$MODO" in
+  instalar)
+    echo "CD25: instalacao do cd25_vincular_fii.py e do modelo da pagina da V-N2 (nada e gravado em data/)"
+    ( cd "$ENT" && sha256sum -c --quiet SHA256SUMS ) > "$LOGS/instalar_sha_$CARIMBO.txt" 2>&1 \
+      || pare "os sha256 da pasta do espelho nao conferem" "$LOGS/instalar_sha_$CARIMBO.txt"
+    [ -f scripts/cd06_noticias.py ] || pare "o scripts/cd06_noticias.py (CD06, frases de noticia) nao foi encontrado"
+    [ -f scripts/cd05_selecionar_segmentar_fnet.py ] || pare "o CD05 2.1.0 (scripts/cd05_selecionar_segmentar_fnet.py) nao foi encontrado"
+    "$PY" -c "import sys, numpy, pandas, pyarrow; print('python', sys.version.split()[0], '| numpy', numpy.__version__, '| pandas', pandas.__version__, '| pyarrow', pyarrow.__version__)" \
+      || pare "faltam pacotes no .venv_gilberto"
+    etapa "self-test (copia do espelho; ~15 s)" "$LOGS/selftest_espelho_$CARIMBO.txt" "$PY" -u "$ENT/cd25_vincular_fii.py" --self-test --root .
+    grep -q "CD25-TESTE: APROVADO" "$LOGS/selftest_espelho_$CARIMBO.txt" \
+      || pare "o self-test falhou; nada foi instalado" "$LOGS/selftest_espelho_$CARIMBO.txt"
+    for par in "cd25_vincular_fii.py:$SCRIPT:$SHA_SCRIPT" "modelo_cd25_vn2.html:$MODELO:$SHA_MODELO"; do
+      IFS=: read -r orig dest esperado <<< "$par"
+      if [ -f "$dest" ] && [ "$(sha "$dest")" != "$esperado" ]; then pare "ja existe um $dest diferente; nada foi instalado"; fi
+    done
+    mkdir -p scripts
+    cp "$ENT/cd25_vincular_fii.py" "$SCRIPT" && [ "$(sha "$SCRIPT")" = "$SHA_SCRIPT" ] || pare "a copia do script nao confere"
+    cp "$ENT/modelo_cd25_vn2.html" "$MODELO" && [ "$(sha "$MODELO")" = "$SHA_MODELO" ] || pare "a copia do modelo nao confere"
+    etapa "self-test (instalado)" "$LOGS/selftest_$CARIMBO.txt" "$PY" -u "$SCRIPT" --self-test --root .
+    grep -q "CD25-TESTE: APROVADO" "$LOGS/selftest_$CARIMBO.txt" || pare "o self-test do instalado falhou" "$LOGS/selftest_$CARIMBO.txt"
+    grep -h "TESTE: APROVADO" "$LOGS/selftest_$CARIMBO.txt"
+    copiar_logs
+    echo "INSTALACAO OK. Depois da cd05_v3 publicada: bash \"$ENT/rodar_cd25.sh\" vincular"
+    ;;
+  vincular)
+    exige_instalado
+    [ -d "$SAIDA" ] && { echo "O vinculo ja foi gravado ($SAIDA):"; cat "$SAIDA/cd25_resumo.txt"; exit 0; }
+    [ -f $R/cd05_v3/cd05_manifesto.json ] || pare "a cd05_v3 ainda nao foi publicada; rode antes o 'segmentar' do CD05 v3."
+    echo "--- PREVIA (nada e gravado): vinculo do FNET e das noticias e reproducao do sorteio do CD06 ---"
+    rodar "$LOGS/vincular_previa_$CARIMBO.txt" vincular
+    rc=$?
+    [ $rc -eq 0 ] || pare "a previa parou (codigo $rc); nada foi gravado" "$LOGS/vincular_previa_$CARIMBO.txt"
+    confirma "Gravar o vinculo (cd25_v1)?" || { echo "Nada foi gravado."; exit 0; }
+    echo "--- GRAVACAO ---"
+    rodar "$LOGS/vincular_$CARIMBO.txt" vincular --write || pare "a gravacao parou; nada foi publicado" "$LOGS/vincular_$CARIMBO.txt"
+    espelho "$SAIDA" "$DEST_SAIDA" cd25_manifesto.json cd25_resumo.txt cd25_por_fii.csv cd25_reproducao_cd06.json \
+      cd25_documento_fii.parquet
+    cp "$LOGS/vincular_previa_$CARIMBO.txt" "$LOGS/vincular_$CARIMBO.txt" "$DEST_SAIDA/"
+    copiar_logs
+    echo "Tabelas sem texto copiadas para o espelho: $DEST_SAIDA"
+    echo "Proximo passo: bash \"$ENT/rodar_cd25.sh\" sortear"
+    echo "Me mande esta tela."
+    ;;
+  sortear)
+    exige_instalado
+    [ -d "$AMOSTRA" ] && { echo "A amostra da V-N2 ja foi sorteada ($AMOSTRA)."; abrir_pagina; exit 0; }
+    [ -d "$SAIDA" ] || pare "o vinculo ainda nao foi gravado; rode antes 'vincular'."
+    rodar "$LOGS/sortear_previa_$CARIMBO.txt" sortear-vn2 || pare "a previa do sorteio falhou" "$LOGS/sortear_previa_$CARIMBO.txt"
+    confirma "Gravar a amostra e a pagina da V-N2?" || { echo "Nada foi gravado."; exit 0; }
+    rodar "$LOGS/sortear_$CARIMBO.txt" sortear-vn2 --write || pare "o sorteio falhou" "$LOGS/sortear_$CARIMBO.txt"
+    espelho "$AMOSTRA" "$DEST_AMOSTRA" cd25_vn2_amostra_manifesto.json cd25_vn2_instrucoes.txt cd25_vn2_amostra.csv
+    cp "$LOGS/sortear_$CARIMBO.txt" "$DEST_AMOSTRA/"
+    copiar_logs
+    echo "Amostra (so URL e fundo de cada item) copiada para o espelho: $DEST_AMOSTRA (pagina e chave ficam no WSL)"
+    abrir_pagina
+    ;;
+  abrir)
+    abrir_pagina
+    ;;
+  avaliar)
+    exige_instalado
+    [ -d "$AVAL" ] && { echo "A V-N2 ja foi gravada ($AVAL):"; cat "$AVAL/cd25_vn2_avaliacao_resumo.txt"; exit 0; }
+    ROT="${2:-}"
+    if [ -z "$ROT" ]; then ROT=$(ls -t "$DOWNLOADS"/cd25_vn2_rotulada*.csv 2>/dev/null | head -n 1); fi
+    [ -n "$ROT" ] && [ -f "$ROT" ] || pare "CSV rotulado nao encontrado em $DOWNLOADS (cd25_vn2_rotulada*.csv)"
+    echo "Respostas: $ROT"
+    mkdir -p "$LOGS/rotulos"; cp "$ROT" "$LOGS/rotulos/cd25_vn2_rotulada_$CARIMBO.csv"
+    ROT="$LOGS/rotulos/cd25_vn2_rotulada_$CARIMBO.csv"
+    rodar "$LOGS/avaliar_previa_$CARIMBO.txt" avaliar-vn2 --rotulos "$ROT" \
+      || pare "as respostas nao puderam ser avaliadas (veja acima); complete a pagina e baixe o CSV de novo"
+    confirma "Gravar o resultado da V-N2?" || { echo "Nada foi gravado."; exit 0; }
+    rodar "$LOGS/avaliar_$CARIMBO.txt" avaliar-vn2 --rotulos "$ROT" --write || pare "a gravacao falhou" "$LOGS/avaliar_$CARIMBO.txt"
+    espelho "$AVAL" "$DEST_AVAL" cd25_vn2_avaliacao.json cd25_vn2_avaliacao_resumo.txt cd25_vn2_manifesto.json
+    cp "$AMOSTRA/cd25_vn2_chave.csv" "$DEST_AVAL/" || pare "nao consegui copiar a chave para o espelho"
+    ( cd "$DEST_AVAL" && sha256sum -- $(ls | grep -v '^SHA256SUMS_wsl.txt$') ) > "$LOGS/sums.tmp" && mv "$LOGS/sums.tmp" "$DEST_AVAL/SHA256SUMS_wsl.txt"
+    cp "$LOGS/avaliar_$CARIMBO.txt" "$DEST_AVAL/"
+    copiar_logs
+    echo "Resultado e chave (sem texto e sem as observacoes) copiados para o espelho: $DEST_AVAL"
+    echo "Me mande esta tela."
+    ;;
+  *)
+    sed -n 2,11p "$0"; exit 2
+    ;;
+esac

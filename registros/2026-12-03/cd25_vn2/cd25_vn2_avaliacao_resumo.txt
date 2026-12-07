@@ -1,0 +1,5 @@
+V-N2 (CD25 1.1.0)
+Codigo: CORRETO 200 de 200 (1.0; Wilson 0.9812 a 1.0) | P1 {'CORRETO': 200} | criterio p >= 0.95 e Wilson inferior >= 0.9 -> APROVADA
+Nome (descritivo): CORRETO 23 de 30 (0.7667; Wilson 0.5907 a 0.8821) | P1 {'CORRETO': 23, 'ERRADO': 7}
+P2 (assunto principal, descritivo): codigo {'SIM': 79, 'NAO': 121} | nome {'SIM': 3, 'NAO': 27}
+Proxy de relevancia x P2 (codigo; sem INCERTO): {"proxy_titulo_pp": {"vp": 39, "fp": 0, "fn": 40, "vn": 121, "precisao": 1.0, "cobertura": 0.4937}, "tres_mencoes": {"vp": 43, "fp": 4, "fn": 36, "vn": 117, "precisao": 0.9149, "cobertura": 0.5443}}

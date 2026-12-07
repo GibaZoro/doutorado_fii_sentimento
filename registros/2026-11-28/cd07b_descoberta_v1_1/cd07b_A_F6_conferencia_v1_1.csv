@@ -1,0 +1,38 @@
+host,metodo,url,F6_julgamento,F6_motivo
+economia.estadao.com.br,sitemap,https://www.estadao.com.br/einvestidor/onde-investir/xp-malls-xpml11-reduz-reavaliacao-portfolio-veja-motivos/,sim,noticia ou analise de FII
+economia.estadao.com.br,sitemap,https://www.estadao.com.br/einvestidor/onde-investir/carteiras-recomendadas-fiis-para-agosto/,sim,noticia ou analise de FII
+economia.estadao.com.br,sitemap,https://www.estadao.com.br/einvestidor/onde-investir/fundos-imobiliarios-fiis-carteira-tijolo-papel/,sim,noticia ou analise de FII
+economia.estadao.com.br,sitemap,https://www.estadao.com.br/economia/coluna-da-broad/nivi-real-estate-gestora-de-ex-ceo-da-gafisa-prepara-estreia-com-fundo-imobiliario/,sim,noticia ou analise de FII
+economia.estadao.com.br,sitemap,https://www.estadao.com.br/einvestidor/onde-investir/fundos-imobiliarios-acima-selic-2023/,sim,noticia ou analise de FII
+economia.estadao.com.br,sitemap,https://www.estadao.com.br/economia/seu-dinheiro/bolsa-estuda-indice-para-fundo-imobiliario/,sim,noticia ou analise de FII
+economia.estadao.com.br,sitemap,https://www.estadao.com.br/economia/bolsa-estuda-indice-para-fundo-imobiliario-imp-/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/onde-investir-acima-de-200-mil-fundo-imobiliario-ou-imovel-fisico/,nao,conteudo educativo (comparacao conceitual)
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/fiis-fiagros-e-fi-infras-serao-taxados-vale-a-pena-investir-2/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/fiis-fiagros-e-fi-infras-serao-taxados-vale-a-pena-investir/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/nova-tributacao-nos-fiis-e-como-o-investidor-pode-se-defender-da-inflacao-liga-de-fiis/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/onde-investir-o-seu-dinheiro-investir-dinheiro-investimentos-financas-fundosimobiliarios-fii/,nao,investimentos em geral
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/trxf11-virou-um-hedge-fund-de-tijolo-liga-de-fiis/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/fundo-imobiliario-faz-aquisicao-milionaria-de-imovel-hospitalar-e-muda-o-perfil-do-seu-portfolio/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/onde-investir-em-2025-perspectivas-para-acoes-fiis-exterior-e-dolar/,nao,investimentos em geral
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/onde-investir-em-2025-rendafixa-tesourodireto-fiis/,nao,investimentos em geral
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/fii-tijolo-ou-papel-onde-investir-para-viver-de-renda-em-2026/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/o-que-o-investidor-deve-enxergar-no-futuro-do-gare11/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/o-que-esperar-do-xpml11-gestao-fala-sobre-endividamento-e-resultados-liga-de-fiis/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/faria-lima-esta-cara-pinheiros-e-chucri-zaidan-ganham-espaco-a-visao-do-patria-liga-de-fiis/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/fundo-imobiliario-e-mais-indicado-para-aposentadoria-onde-investir-para-dar-entrada-em-um-apto/,nao,conteudo educativo
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/onde-investir-o-mercado-de-fundos-imobiliarios/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/como-investir-pelo-nubank-do-zeroguia-completo-para-iniciantescaixinhas-renda-fixa-acoes-e-fiis/,nao,tutorial de investimentos em geral
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/os-dois-pontos-no-radar-da-gestao-do-tvri11-liga-de-fiis/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/fundos-imobiliarios-vs-acoes-onde-investir-agora-shorts/,nao,conteudo educativo (comparacao conceitual)
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/qual-o-perfil-de-imoveis-desejados-pelo-fii-tvri11/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/cri-x-debenture-quais-os-riscos-dos-fiis-de-papel/,nao,conteudo educativo (conceito)
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/comprar-um-iphone-ou-investir-em-fundos-imobiliarios-o-erro-que-pode-atrasar-sua-riqueza/,nao,conteudo educativo
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/selic-a-1475-ou-fundos-imobiliarios-onde-investir-r-10-000-hoje/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/janela-historica-kinea-aponta-oportunidade-nos-fiis-de-ipca/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/fiis-base-10-gare11-ou-cpts11-onde-investir-agora/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/quais-sao-os-melhores-investimentos-para-2026-acoes-fiis-bitcoin-ou-renda-fixa/,nao,investimentos em geral
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/onde-investir-em-2026-acoes-fiis-bitcoin-ou-renda-fixa/,nao,investimentos em geral
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/bbas3-vs-hglg11-onde-investir-r10-mil-para-viver-de-dividendos/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/os-8-melhores-fundos-imobiliarios-para-investir-hoje-e-nunca-mais-vender/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/melhores-fundos-imobiliarios-fiis-para-investir-no-2o-semestre-de-2025/,sim,noticia ou analise de FII
+trademarketbrasil.com.br,api_amostra30,https://trademarketbrasil.com.br/como-viver-de-renda-com-fiis-andre-bacci-revela-aprendizados-liga-de-fiis/,nao,conteudo educativo (entrevista sobre como investir)

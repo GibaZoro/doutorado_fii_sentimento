@@ -1,0 +1,23 @@
+{
+ "amostra_sha256": "8c36449bf1a7e23d05fcf78a4f2ba42314e37d1c3e9f9617ca79b93a3b48f321",
+ "auditoria_manifesto_sha256": "db60dd3bfdcb917f154ce2122a289ca4d33860fd2a9775025e6b279c789e269f",
+ "calculo_manifesto_sha256": "df222212b3a113c824e426fb3016cc9c8e0036c3b523f681230dc665f9a034fe",
+ "criado_em_utc": "2026-12-03T13:21:01+00:00",
+ "criterio": 0.9,
+ "etapa": "S4b avaliar",
+ "incerto": "conta como nao",
+ "limiar": 0.7,
+ "lote": "comparar",
+ "observacoes_so_no_wsl": true,
+ "outputs_sha256": {
+  "cd07b_dup_auditoria_respostas.csv": "ef3286e14528c1c030b58c34e4f151cabd4417bbc83e0702bc0ca388346ad952",
+  "cd07b_dup_auditoria_resultado.csv": "4774edee34753b3c73954ed08903418fa8d4773c088bc75a3ae9ad63395932c1",
+  "cd07b_dup_marcas.csv": "6e47ff3f598ce67d91ac3d2f7f7e90d768f0d1527578807f338178da2089beec",
+  "cd07b_dup_resumo.txt": "fdd5bf15fdb8176fb612f73edf0049b5a482c02aa8db53345438d2ee804da655"
+ },
+ "regra": "entre_fontes",
+ "rotulos_sha256": "cf1d1075c04a5fbfea050abfc5e068bdff3f482e9371d32f4986504dcbe3f085",
+ "s4b_aprovada": true,
+ "script_sha256": "9bcdb11ff1898b54e260203f2cfcaa0348b6c03025e11f6435127c29b43b3678",
+ "versao": "1.1.0"
+}

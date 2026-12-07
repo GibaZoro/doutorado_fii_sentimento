@@ -1,0 +1,724 @@
+% REFERENCIAS CONSOLIDADAS - corpus textual de FIIs (doutorado de Gilberto de Melo Junior)
+% PARTE 2: noticias e opinioes (CD07, CD07a), indice de sentimento de mercado e fontes de dados. Acompanha REGISTRO_METODOLOGICO_ARTIGO_P2_NOTICIAS.md.
+% A PARTE 1 (FNET, CD01-CD06) esta em referencias_corpus_textual.bib. Dividido em 15/11/2026; chaves unicas entre as duas partes.
+% Prioridade de busca adotada: Information Sciences > outros periodicos Elsevier > outros periodicos.
+% Campos nao verificados foram omitidos ou marcados em 'note'. Conferir metadados antes da submissao.
+
+% ================= NOTICIAS DE FONTES ABERTAS - PROPOSTA CD07 (15/11/2026)
+% Niveis: [IS] Information Sciences; [Elsevier]; [outro]; [preprint]. Usada em PROPOSTA_CD07_noticias_fontes_abertas_v1.md.
+
+@article{tetlock2011stale,
+  author  = {Tetlock, Paul C.},
+  title   = {All the News That's Fit to Reprint: Do Investors React to Stale Information?},
+  journal = {The Review of Financial Studies},
+  volume  = {24},
+  number  = {5},
+  pages   = {1481--1512},
+  year    = {2011},
+  doi     = {10.1093/rfs/hhq141},
+  note    = {[outro] Staleness = similaridade textual com as 10 noticias anteriores da mesma empresa; retornos reagem menos a noticia velha}
+}
+
+@article{heston2017news,
+  author  = {Heston, Steven L. and Sinha, Nitish Ranjan},
+  title   = {News vs. Sentiment: Predicting Stock Returns from News Stories},
+  journal = {Financial Analysts Journal},
+  volume  = {73},
+  number  = {3},
+  pages   = {67--83},
+  year    = {2017},
+  doi     = {10.2469/faj.v73.n3.3},
+  note    = {[outro] Mais de 900 mil noticias; noticia diaria preve 1-2 dias, semanal preve um trimestre; relevante para o painel semanal}
+}
+
+@article{sinha2022sentfin,
+  author  = {Sinha, Ankur and Kedas, Satishwar and Kumar, Rishu and Malo, Pekka},
+  title   = {{SEntFiN} 1.0: Entity-aware sentiment analysis for financial news},
+  journal = {Journal of the Association for Information Science and Technology},
+  volume  = {73},
+  number  = {9},
+  pages   = {1314--1335},
+  year    = {2022},
+  doi     = {10.1002/asi.24634},
+  note    = {[outro] 10.753 manchetes; 2.847 com varias entidades, muitas com sentimentos conflitantes -> sentimento por entidade}
+}
+
+@article{kruger2017newsopinion,
+  author  = {Kr{\"u}ger, Katarina R. and Lukowiak, Anna and Sonntag, Jonathan and Warzecha, Saskia and Stede, Manfred},
+  title   = {Classifying news versus opinions in newspapers: Linguistic features for domain independence},
+  journal = {Natural Language Engineering},
+  volume  = {23},
+  number  = {5},
+  pages   = {687--707},
+  year    = {2017},
+  doi     = {10.1017/S1351324917000043},
+  note    = {[outro] Separacao noticia x opiniao com atributos linguisticos robustos a troca de jornal/dominio}
+}
+
+@inproceedings{rodier2020neardup,
+  author    = {Rodier, Simon and Carter, Dave},
+  title     = {Online Near-Duplicate Detection of News Articles},
+  booktitle = {Proceedings of the Twelfth Language Resources and Evaluation Conference (LREC 2020)},
+  pages     = {1242--1249},
+  address   = {Marseille, France},
+  publisher = {European Language Resources Association},
+  year      = {2020},
+  url       = {https://aclanthology.org/2020.lrec-1.156},
+  note      = {[outro] Deteccao online (so contra textos anteriores) de quase duplicatas; adapta shingling de Broder (1997)}
+}
+
+@inproceedings{salaheldeen2013carbon,
+  author    = {SalahEldeen, Hany M. and Nelson, Michael L.},
+  title     = {Carbon Dating the Web: Estimating the Age of Web Resources},
+  booktitle = {Proceedings of the 22nd International Conference on World Wide Web (WWW '13 Companion)},
+  pages     = {1075--1082},
+  address   = {Rio de Janeiro, Brazil},
+  year      = {2013},
+  isbn      = {978-1-4503-2038-2},
+  url       = {https://arxiv.org/abs/1304.5213},
+  note      = {[outro] Estimar data de criacao de paginas e dificil: estimativa para 75,90\% das URLs, valor correto em 32,78\%; justifica available_at = captura}
+}
+
+@article{tilly2021macro,
+  author  = {Tilly, Sonja and Ebner, Markus and Livan, Giacomo},
+  title   = {Macroeconomic forecasting through news, emotions and narrative},
+  journal = {Expert Systems with Applications},
+  volume  = {175},
+  pages   = {114760},
+  year    = {2021},
+  doi     = {10.1016/j.eswa.2021.114760},
+  note    = {[Elsevier] Emocoes do GDELT (GCAM) melhoram previsao de producao industrial e precos}
+}
+
+@article{shen2022gdelt,
+  author  = {Shen, Shulin and Xia, Le and Shuai, Yulin and Gao, Da},
+  title   = {Measuring news media sentiment using big data for {C}hinese stock markets},
+  journal = {Pacific-Basin Finance Journal},
+  volume  = {74},
+  pages   = {101810},
+  year    = {2022},
+  doi     = {10.1016/j.pacfin.2022.101810},
+  note    = {[Elsevier] Tom, otimismo, atencao (numero de noticias) e dispersao do GDELT preveem retorno e volatilidade}
+}
+
+@article{asquith2005analyst,
+  author  = {Asquith, Paul and Mikhail, Michael B. and Au, Andrea S.},
+  title   = {Information content of equity analyst reports},
+  journal = {Journal of Financial Economics},
+  volume  = {75},
+  number  = {2},
+  pages   = {245--282},
+  year    = {2005},
+  doi     = {10.1016/j.jfineco.2004.01.002},
+  note    = {[Elsevier] O texto (justificativas) do relatorio de analista traz informacao alem de recomendacao e preco-alvo; base da fase 2}
+}
+
+@article{oliveira2017microblogging,
+  author  = {Oliveira, Nuno and Cortez, Paulo and Areal, Nelson},
+  title   = {The impact of microblogging data for stock market prediction: Using {T}witter to predict returns, volatility, trading volume and survey sentiment indices},
+  journal = {Expert Systems with Applications},
+  volume  = {73},
+  pages   = {125--144},
+  year    = {2017},
+  doi     = {10.1016/j.eswa.2016.12.036},
+  note    = {[Elsevier] Sentimento e volume do Twitter relevantes para alguns retornos; avaliacao com janelas moveis e teste de Diebold-Mariano}
+}
+
+@article{kim2014message,
+  author  = {Kim, Soon-Ho and Kim, Dongcheol},
+  title   = {Investor sentiment from internet message postings and the predictability of stock returns},
+  journal = {Journal of Economic Behavior \& Organization},
+  volume  = {107},
+  pages   = {708--729},
+  year    = {2014},
+  doi     = {10.1016/j.jebo.2014.04.015},
+  note    = {[Elsevier] 32 milhoes de mensagens do Yahoo! Finance; sem evidencia de previsao de retornos (contraponto)}
+}
+
+@article{shapiro2022measuring,
+  author  = {Shapiro, Adam Hale and Sudhof, Moritz and Wilson, Daniel J.},
+  title   = {Measuring news sentiment},
+  journal = {Journal of Econometrics},
+  volume  = {228},
+  number  = {2},
+  pages   = {221--243},
+  year    = {2022},
+  doi     = {10.1016/j.jeconom.2020.07.053},
+  note    = {[Elsevier] Construcao e validacao de indice de sentimento de noticias}
+}
+
+@article{ruscheinsky2018media,
+  author  = {Ruscheinsky, Jessica Roxanne and Lang, Marcel and Sch{\"a}fers, Wolfgang},
+  title   = {Real estate media sentiment through textual analysis},
+  journal = {Journal of Property Investment \& Finance},
+  volume  = {36},
+  number  = {5},
+  pages   = {410--428},
+  year    = {2018},
+  doi     = {10.1108/JPIF-07-2017-0050},
+  note    = {[outro] Sentimento de manchetes antecede movimentos do mercado de REITs; dicionario de dominio supera o geral. Dados (conferido em 15/11/2026, resumo): cerca de 125 mil manchetes de Bloomberg, Financial Times, Forbes e Wall Street Journal, 2005-2015; fontes jornalisticas de acesso pago, sem dataset publicado}
+}
+
+@article{hausler2018news,
+  author  = {Hausler, Jochen and Ruscheinsky, Jessica and Lang, Marcel},
+  title   = {News-based sentiment analysis in real estate: a machine learning approach},
+  journal = {Journal of Property Research},
+  volume  = {35},
+  number  = {4},
+  pages   = {344--371},
+  year    = {2018},
+  doi     = {10.1080/09599916.2018.1551923},
+  note    = {[outro] Sentimento de noticias (SVM) preve retornos do mercado imobiliario securitizado e direto. Dados (conferido em 15/11/2026): manchetes da base S\&P Global Market Intelligence (SNL), cerca de 54 mil, 2005-2016 (versao ERES 2018); base comercial paga, cedida pelo provedor}
+}
+
+@mastersthesis{silva2026sentimentofii,
+  author = {Silva, Gisele Fonseca de Aguiar},
+  title  = {Sentimento do investidor e fundos imobili{\'a}rios brasileiros: uma an{\'a}lise entre tijolo e papel},
+  school = {Universidade Federal da Para{\'i}ba, Programa de P{\'o}s-Gradua{\c{c}}{\~a}o em Administra{\c{c}}{\~a}o},
+  year   = {2026},
+  type   = {Disserta{\c{c}}{\~a}o (Mestrado)},
+  url    = {https://repositorio.ufpb.br/jspui/handle/123456789/39418},
+  note   = {[outro] Dissertacao, sem revisao por pares de periodico. Orientador: Marcio Andre Veras Machado. FIIs do IFIX 2018-2024 (dados Economatica, 471 fundos); sentimento por indice agregado de proxies de mercado (ACP, estilo Baker e Wurgler), sem uso de texto. Consultado em 15/11/2026}
+}
+
+% --- Indice de sentimento de mercado como complemento do FNET (pergunta do usuario, 15/11/2026) ---
+
+@article{baker2006sentiment,
+  author  = {Baker, Malcolm and Wurgler, Jeffrey},
+  title   = {Investor sentiment and the cross-section of stock returns},
+  journal = {The Journal of Finance},
+  volume  = {61},
+  number  = {4},
+  pages   = {1645--1680},
+  year    = {2006},
+  doi     = {10.1111/j.1540-6261.2006.00885.x},
+  note    = {[outro] Indice de sentimento = primeiro componente principal de proxies de mercado (numero e retorno no primeiro dia de IPOs, desconto de fundos fechados, participacao de acoes nas emissoes, premio de dividendos). Conferir DOI}
+}
+
+@article{huang2015aligned,
+  author  = {Huang, Dashan and Jiang, Fuwei and Tu, Jun and Zhou, Guofu},
+  title   = {Investor Sentiment Aligned: A Powerful Predictor of Stock Returns},
+  journal = {The Review of Financial Studies},
+  volume  = {28},
+  number  = {3},
+  pages   = {791--837},
+  year    = {2015},
+  doi     = {10.1093/rfs/hhu080},
+  note    = {[outro] Indice por minimos quadrados parciais (PLS) remove ruido comum das proxies; R2 mensal 1,70\% dentro e 1,23\% fora da amostra, contra 0,30\% e 0,15\% do indice de Baker e Wurgler. Conferir DOI}
+}
+
+@article{jiang2019manager,
+  author  = {Jiang, Fuwei and Lee, Joshua and Martin, Xiumin and Zhou, Guofu},
+  title   = {Manager sentiment and stock returns},
+  journal = {Journal of Financial Economics},
+  volume  = {132},
+  number  = {1},
+  pages   = {126--149},
+  year    = {2019},
+  doi     = {10.1016/j.jfineco.2018.10.001},
+  note    = {[Elsevier] Sentimento dos gestores medido no texto de divulgacoes das empresas; correlacao de 0,13 com o indice alinhado de sentimento do investidor (versao de trabalho), ou seja, informacao complementar. Analogo do FNET (voz dos gestores) contra um indice de mercado. Conferir DOI e numeros na versao publicada}
+}
+
+@article{lin2009reit,
+  author  = {Lin, Crystal Yan and Rahman, Hamid and Yung, Kenneth},
+  title   = {Investor Sentiment and {REIT} Returns},
+  journal = {The Journal of Real Estate Finance and Economics},
+  volume  = {39},
+  number  = {4},
+  pages   = {450--471},
+  year    = {2009},
+  note    = {[outro] Sentimento do investidor afeta retornos de REITs. DOI a conferir}
+}
+
+% --- Artigos recentes achados no Portal CAPES (busca "Manager sentiment and stock returns" e afins, 15/11/2026). Metadados do resumo da lista; conferir volume, paginas e DOI ---
+
+@article{xu2022managernews,
+  author  = {Xu, Yongan and Liang, Chao and Li, Yan and Huynh, Toan L. D.},
+  title   = {News sentiment and stock return: Evidence from managers' news coverages},
+  journal = {Finance Research Letters},
+  year    = {2022},
+  note    = {[Elsevier] Sentimento dos gestores medido no tom das noticias sobre eles; preve o retorno do mes seguinte dentro e fora da amostra e acrescenta informacao aos preditores economicos}
+}
+
+@article{chen2023employee,
+  author  = {Chen, Jian and Tang, Guohao and Yao, Jiaquan and Zhou, Guofu},
+  title   = {Employee sentiment and stock returns},
+  journal = {Journal of Economic Dynamics and Control},
+  year    = {2023},
+  note    = {[Elsevier] Indice de sentimento dos funcionarios que complementa os de investidor e gestor; preve retornos mensais e semanais dentro e fora da amostra. Apoia o argumento de vozes complementares}
+}
+
+@article{gambarelli2025news,
+  author  = {Gambarelli, Luca and Muzzioli, Silvia},
+  title   = {News sentiment indicators and the cross-section of stock returns in the {E}uropean stock market},
+  journal = {International Review of Economics \& Finance},
+  year    = {2025},
+  note    = {[Elsevier] Indicadores de sentimento de noticias e retornos em corte transversal, empresas da zona do euro, 2010-2021}
+}
+
+@article{chiang2023reit,
+  author  = {Chiang, Shu Ling and Tsai, Ming Shann},
+  title   = {Analyses for the effects of investor sentiment on the price adjustment behaviors for stock market and {REIT} market},
+  journal = {International Review of Economics \& Finance},
+  year    = {2023},
+  note    = {[Elsevier] Proxies de sentimento (VIX, VXO, put/call, Google Trends) com efeitos assimetricos no ajuste de precos de REITs e acoes}
+}
+
+@article{reis2020eursent,
+  author  = {Reis, Pedro Manuel Nogueira and Pinho, Carlos},
+  title   = {A new {E}uropean investor sentiment index ({EURsent}) and its return and volatility predictability},
+  journal = {Journal of Behavioral and Experimental Finance},
+  year    = {2020},
+  note    = {[Elsevier] Construcao de indice de sentimento do investidor fora dos EUA a partir de proxies; exemplo de adaptacao do metodo}
+}
+
+@article{vianajunior2020calls,
+  author  = {Viana Junior, Dante Baiardo Cavalcante and Castro, L{\'i}via Arruda and Ponte, Vera Maria Rodrigues and Lima, Maiara Chagas},
+  title   = {Do the words matter? An analysis of the linguistic sentiment of earnings conference calls and abnormal stock returns in {B}razilian companies},
+  journal = {Advances in Scientific and Applied Accounting},
+  volume  = {12},
+  number  = {3},
+  pages   = {144--158},
+  year    = {2019},
+  doi     = {10.14392/asaa.2019120308},
+  url     = {https://asaa.emnuvens.com.br/asaa/article/view/480},
+  note    = {[outro] Acesso aberto. Evidencia brasileira: otimismo no tom das teleconferencias de resultados associado a retornos anormais acumulados. Amostra pequena: 78 teleconferencias de 24 empresas do Novo Mercado, 2016-2017, sentimento pelo IBM Watson. Apoia o uso da voz dos gestores (FNET) no Brasil. O Portal CAPES lista como 2020; o fasciculo e de set./dez. 2019}
+}
+
+@misc{xapi_pricing2026,
+  author = {{X Corp.}},
+  title  = {{X API} -- Pricing},
+  url    = {https://docs.x.com/x-api/getting-started/pricing},
+  note   = {Consultado em 15/11/2026: leitura de posts a US\$ 0,005 por recurso devolvido; limite de 3 milhoes de leituras por ciclo mensal no pagamento por uso; endpoint de contagem do arquivo completo (Counts: All) a US\$ 0,010 por pedido; volumes maiores pelo plano Enterprise; pagina nao menciona busca no arquivo completo nem programa academico. Em 19/11/2026 os precos eram os mesmos, e a pagina de Enterprise (xapi_enterprise2026) confirma a busca no arquivo completo no pagamento por uso}
+}
+
+@misc{xapi_enterprise2026,
+  author = {{X Corp.}},
+  title  = {{X API} -- Enterprise: Enterprise vs. pay-per-use},
+  url    = {https://docs.x.com/enterprise-api/introduction},
+  note   = {Consultado em 19/11/2026: no pagamento por uso, a busca de posts inclui a recente e a do arquivo completo; teto de 3 milhoes de leituras por mes; no Enterprise, teto e limites sob contrato}
+}
+
+@article{paulus2025twitter,
+  author  = {Paulus, Nino Martin and Lautenschlaeger, Lukas and Schaefers, Wolfgang},
+  title   = {Social Media and Real Estate: Do {T}witter Users Predict {REIT} Performance?},
+  journal = {Journal of Real Estate Research},
+  volume  = {47},
+  number  = {3},
+  pages   = {322--355},
+  year    = {2025},
+  doi     = {10.1080/08965803.2024.2340915},
+  note    = {[outro] Relacao significativa entre sentimento mensal do Twitter e retornos de REITs}
+}
+
+@misc{lazzaroni2026infininews,
+  author        = {Lazzaroni, Ruggero Marino and Lasser, Jana and Solovev, Kirill},
+  title         = {Infini-News: Efficiently Queryable Access to 1.3 Billion Processed {C}ommon {C}rawl News Articles},
+  year          = {2026},
+  eprint        = {2605.18337},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2605.18337},
+  note          = {[preprint] Indice de busca sobre o CC-NEWS desde ago/2016}
+}
+
+@misc{infininews2026corpus,
+  title     = {{INFINI-NEWS} Corpus},
+  year      = {2026},
+  publisher = {Hugging Face},
+  url       = {https://huggingface.co/datasets/ruggsea/infini-news-corpus},
+  doi       = {10.57967/hf/8606},
+  note      = {Consultado em 15/11/2026: cerca de 27,1 milhoes de artigos em portugues, ago/2016-abr/2026; acesso mediante pedido, uso academico; texto sob direito dos editores; metadados CC BY 4.0; publish_date pode faltar ou estar errado}
+}
+
+@misc{bandeira2026ptnews,
+  author        = {Bandeira, Leomax and Aguiar, Gabriel and Valadares, Dalton C{\'e}zane Gomes and Pereira, Luiz and Oliveira, Helder Fernando de Ara{\'u}jo and Xavier, Gustavo and Balieiro, Andson M.},
+  title         = {A Large-Scale Dataset for Multi-Class Financial News Classification in {B}razilian {P}ortuguese},
+  year          = {2026},
+  eprint        = {2610.20630},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2610.20630},
+  note          = {[preprint] Aceito no SMC 2026. Cerca de 160 mil noticias financeiras em PT; em 15/11/2026 sem link nem licenca do dataset}
+}
+
+@misc{gdelt_termos,
+  author = {{The GDELT Project}},
+  title  = {About {GDELT} -- Terms of Use},
+  url    = {https://www.gdeltproject.org/about.html},
+  note   = {Consultado em 15/11/2026: datasets de uso ilimitado (academico, comercial, governamental), com citacao e link obrigatorios}
+}
+
+@misc{commoncrawl2016ccnews,
+  author = {{Common Crawl}},
+  title  = {News Dataset Available},
+  year   = {2016},
+  month  = oct,
+  url    = {https://blog.commoncrawl.org/blog/news-dataset-available},
+  note   = {Anuncio do CC-NEWS (WARC em crawl-data/CC-NEWS/)}
+}
+
+@misc{dcn2026commoncrawl,
+  author = {Tobitt, Charlotte},
+  title  = {{US} publishers tell {C}ommon {C}rawl to stop scraping and delete archive},
+  year   = {2026},
+  month  = jun,
+  howpublished = {Press Gazette, 9 jun. 2026},
+  url    = {https://pressgazette.co.uk/media_law/common-crawl-ai-news-publishers-scraping-cease-and-desist-letter/},
+  note   = {Contexto de risco: pedidos de remocao de conteudo do arquivo (NMA 29/04/2026; DCN 03/06/2026)}
+}
+
+@misc{ebc_agenciabrasil_sobre,
+  author = {{Agencia Brasil -- EBC}},
+  title  = {Sobre (politica de reproducao)},
+  url    = {https://agenciabrasil.ebc.com.br/sobre},
+  note   = {Consultado em 15/11/2026: reproducao autorizada a veiculos com fins jornalisticos, citando a fonte; uso comercial via licenciamento; conteudo de parceiros com regra propria}
+}
+
+@misc{lgpd2018,
+  author = {{Brasil}},
+  title  = {Lei n. 13.709, de 14 de agosto de 2018. Lei Geral de Protecao de Dados Pessoais ({LGPD})},
+  year   = {2018},
+  note   = {Art. 7, IV: estudos por orgao de pesquisa, garantida sempre que possivel a anonimizacao; art. 5, XVIII: definicao de orgao de pesquisa}
+}
+
+@techreport{anpd2022pesquisa,
+  author      = {{Autoridade Nacional de Protecao de Dados}},
+  title       = {A {LGPD} e o tratamento de dados pessoais para fins academicos e para a realizacao de estudos por orgao de pesquisa},
+  institution = {ANPD},
+  type        = {Estudo tecnico (Texto para discussao n. 1/2022)},
+  year        = {2022},
+  month       = may,
+  note        = {Publicado em 3 de maio de 2022}
+}
+
+@misc{pl2338_2023,
+  author = {{Senado Federal}},
+  title  = {Projeto de Lei n. 2.338, de 2023 (marco legal da inteligencia artificial)},
+  year   = {2023},
+  note   = {Aprovado no Senado em dez/2024; em tramitacao na Camara; em out/2026 o parecer ainda nao tinha sido apresentado (consulta de 15/11/2026). Art. 63 do texto do Senado: excecao de mineracao de textos e dados para instituicoes de pesquisa, ainda nao em vigor}
+}
+
+% --- Checagem tecnica para a sondagem CD07a (15/11/2026) ---
+
+@misc{infininews2026blog,
+  author = {{Computational Social Science Lab, Universidade de Graz}},
+  title  = {A queryable corpus of (almost) all the news in the world},
+  year   = {2026},
+  url    = {https://cs2.uni-graz.at/blog/infini-news/},
+  note   = {Consultado em 15/11/2026: endpoint de contagem (/api/v1/count) restrito a rede do campus; liberacao externa em andamento; contagens do demo sao de ocorrencias, nao de artigos}
+}
+
+@misc{gdelt2015v2,
+  author = {{The GDELT Project}},
+  title  = {{GDELT} 2.0: Our Global World In Realtime},
+  year   = {2015},
+  url    = {https://blog.gdeltproject.org/gdelt-2-0-our-global-world-in-realtime/},
+  note   = {Listas de arquivos do fluxo em ingles (masterfilelist.txt) e do fluxo traduzido (masterfilelist-translation.txt), atualizadas a cada 15 min}
+}
+
+@misc{waybackcdx_doc,
+  author = {{Internet Archive}},
+  title  = {wayback-cdx-server: {CDX} Server {API}},
+  url    = {https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server},
+  note   = {Documentacao da API CDX: matchType (exact, prefix, host, domain), filtros por expressao regular, collapse; consultado em 15/11/2026}
+}
+
+@misc{cvm_noticias,
+  author = {{Comiss{\~a}o de Valores Mobili{\'a}rios}},
+  title  = {Not{\'i}cias},
+  url    = {https://www.gov.br/cvm/pt-br/assuntos/noticias},
+  note   = {Consultado em 15/11/2026: rodape com licenca CC BY-ND 3.0; listagem com data e resumo, 30 itens por pagina (parametro b_start:int); sem RSS}
+}
+
+@misc{lucasalmda2025ptnews,
+  author    = {{lucasalmda}},
+  title     = {pt-br-financial-news-sentiment: {B}razilian Financial News Dataset (2016--2025)},
+  publisher = {Hugging Face},
+  url       = {https://huggingface.co/datasets/lucasalmda/pt-br-financial-news-sentiment},
+  note      = {Consultado em 15/11/2026: titulos e descricoes de InfoMoney, Valor e Exame com URL e data de publicacao, sem texto completo nem data de captura; licenca MIT declarada, com aviso de que os artigos sao protegidos por direito autoral (uso em pesquisa e ensino); totais divergentes na ficha (43.363 e 56.498). Autor identificado so pelo nome de usuario}
+}
+
+% --- Resposta do orientador: APIs pagas de noticias e cobertura de midia (19/11/2026) ---
+
+@misc{newsapiai_planos2026,
+  author = {{Event Registry}},
+  title  = {{NewsAPI.ai} -- Plans},
+  url    = {https://newsapi.ai/plans},
+  note   = {Consultado em 19/11/2026: planos de US\$ 90/mes (5 mil tokens) a US\$ 3.000/mes (500 mil tokens); arquivo desde 2014 nos planos pagos, a 5 tokens por ano pesquisado; texto completo incluido; desconto para uso exclusivamente academico, mediante pedido; a pagina nao confirma a cobertura em portugues}
+}
+
+@inproceedings{leban2014eventregistry,
+  author    = {Leban, Gregor and Fortuna, Bla{\v{z}} and Brank, Janez and Grobelnik, Marko},
+  title     = {Event Registry: Learning About World Events from News},
+  booktitle = {Proceedings of the 23rd International Conference on World Wide Web (WWW '14 Companion)},
+  pages     = {107--110},
+  year      = {2014},
+  doi       = {10.1145/2567948.2577024},
+  note      = {[outro] Descricao do sistema por tras da NewsAPI.ai. Metadados de memoria: conferir paginas e DOI}
+}
+
+@misc{newsapiorg_precos2026,
+  author = {{NewsAPI.org}},
+  title  = {Pricing},
+  url    = {https://newsapi.org/pricing},
+  note   = {Consultado em 19/11/2026: Business a US\$ 449/mes, com 250 mil pedidos e artigos de ate 5 anos; Advanced a US\$ 1.749/mes; nenhum plano entrega o texto completo}
+}
+
+@article{fang2009media,
+  author  = {Fang, Lily and Peress, Joel},
+  title   = {Media Coverage and the Cross-section of Stock Returns},
+  journal = {The Journal of Finance},
+  volume  = {64},
+  number  = {5},
+  pages   = {2023--2052},
+  year    = {2009},
+  doi     = {10.1111/j.1540-6261.2009.01493.x},
+  note    = {[outro] A cobertura de midia nao e aleatoria e se relaciona com retornos; apoia o cuidado com a subamostra de fundos com noticia. Metadados de memoria: conferir DOI e paginas. Nao houve busca por prioridade de periodico para este ponto}
+}
+
+% --- Links enviados pelo orientador: datasets, ferramentas e portais (20/11/2026) ---
+
+@misc{meier2026finbertimbau,
+  author = {Meier, Luiz Felipe and Althaus Junior, Adalto Acir},
+  title  = {{FinBERTimbau}: Curated Brazilian Portuguese Financial Text Corpus and Sentiment Annotation Data},
+  year   = {2026},
+  publisher = {Zenodo},
+  version = {v1.0},
+  doi    = {10.5281/zenodo.18463339},
+  url    = {https://zenodo.org/records/18463339},
+  note   = {Consultado em 20/11/2026: metadados CC BY 4.0; arquivos restritos por direitos das noticias, acesso a pedido para pesquisa academica nao comercial; documentos da CVM e do BCB e noticias, 2000 a 13/06/2025; rotulos por LLM com validacao humana; cobertura de FIIs nao informada}
+}
+
+@misc{lucasalmda2025ptnewsds,
+  author = {{lucasalmda}},
+  title  = {Pt-BR Financial News Dataset},
+  howpublished = {Hugging Face Datasets},
+  url    = {https://huggingface.co/datasets/lucasalmda/pt-br-financial-news-dataset},
+  note   = {Consultado em 20/11/2026: 56.498 titulos e descricoes de Valor, InfoMoney e Exame, 2016-2025, sem texto completo; licenca MIT declarada; mesmos registros sondados na CD07a (ver lucasalmda2025ptnews)}
+}
+
+@misc{rosa2026finsentpt,
+  author = {Rosa, Heitor de Oliveira},
+  title  = {financial-sentiment-pt},
+  year   = {2026},
+  howpublished = {Hugging Face Datasets},
+  doi    = {10.57967/hf/10643},
+  url    = {https://huggingface.co/datasets/heitorrosa/financial-sentiment-pt},
+  note   = {Consultado em 20/11/2026: cerca de 63 mil manchetes em ingles traduzidas por maquina (MiniCPM5 2B, escore COMET); GPL-3.0; origem dos rotulos nao informada}
+}
+
+@misc{leme2023finbertdataset,
+  author = {{lucas-leme}},
+  title  = {Sentiments-FinBERT-PT-BR},
+  howpublished = {Hugging Face Datasets},
+  url    = {https://huggingface.co/datasets/lucas-leme/Sentiments-FinBERT-PT-BR},
+  note   = {Consultado em 20/11/2026: 661 linhas (503 usadas no treino) anotadas por tres anotadores; concordancia de 90,4\% e alfa de Krippendorff de 0,88; Apache-2.0}
+}
+
+@inproceedings{santos2023finbertptbr,
+  author    = {Santos, Lucas Leme and Bianchi, Reinaldo A. C. and Costa, Anna H. R.},
+  title     = {{FinBERT-PT-BR}: An{\'a}lise de Sentimentos de Textos em Portugu{\^e}s do Mercado Financeiro},
+  booktitle = {Anais do II Brazilian Workshop on Artificial Intelligence in Finance},
+  publisher = {Sociedade Brasileira de Computa{\c{c}}{\~a}o},
+  pages     = {144--155},
+  year      = {2023},
+  note      = {[outro] Citado na pagina do dataset; nomes completos dos autores de memoria: conferir}
+}
+
+@misc{mediacloud_search,
+  author = {{Media Cloud}},
+  title  = {Media Cloud Search},
+  url    = {https://www.mediacloud.org/media-cloud-search},
+  note   = {Consultado em 20/11/2026: busca em fontes e colecoes de mais de 100 paises; devolve URLs, volume ao longo do tempo e palavras-chave; cobertura do Brasil e termos de uso a conferir}
+}
+
+@misc{gdelt_doc2,
+  author = {{The GDELT Project}},
+  title  = {{GDELT} {DOC} 2.0 {API} Debuts!},
+  url    = {https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/},
+  note   = {Consultado em 20/11/2026: busca em textos traduzidos de 65 linguas com palavras em ingles, janela recente; devolve titulos e URLs (ate 250 por consulta) e series de volume e tom}
+}
+
+@misc{b3_cotahist,
+  author = {{B3}},
+  title  = {Cota{\c{c}}{\~o}es hist{\'o}ricas -- mercado {\`a} vista},
+  url    = {https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/},
+  note   = {Indicado pelo orientador em 20/11/2026; fonte oficial para conferir e completar os precos do painel}
+}
+
+@misc{bcb_sgs432,
+  author = {{Banco Central do Brasil}},
+  title  = {432 -- Taxa de juros -- Meta Selic definida pelo Copom},
+  url    = {https://dadosabertos.bcb.gov.br/dataset/432-taxa-de-juros---meta-selic-definida-pelo-copom},
+  note   = {Ja usada no bloco macro do painel (script 06)}
+}
+
+@misc{suno_tag_fii2026,
+  author = {{Suno}},
+  title  = {Not{\'\i}cias sobre Fundos Imobili{\'a}rios ({FIIs})},
+  url    = {https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/},
+  note   = {Consultado em 20/11/2026: 451 paginas com 10 noticias cada, tickers nos titulos; o rodape proibe reproduzir ou distribuir sem autorizacao expressa da Suno}
+}
+
+@misc{moneytimes_termos2023,
+  author = {{Money Times}},
+  title  = {Termos de Uso},
+  url    = {https://www.moneytimes.com.br/termos-de-uso/},
+  note   = {Versao de 09/03/2023, consultada em 20/11/2026: proibe reproduzir sem autorizacao escrita (2.1(xv) e 3.1), compilar bancos de dados (2.1(x)) e usar programas de coleta nao autorizada (2.1(vi)); contato: <e-mail removido>}
+}
+
+@misc{senado2024pl2338,
+  author = {{Ag{\^e}ncia Senado}},
+  title  = {Comiss{\~a}o chega a consenso e aprova regulamenta{\c{c}}{\~a}o da Intelig{\^e}ncia Artificial},
+  year   = {2024},
+  url    = {https://www12.senado.leg.br/noticias/materias/2024/12/05/comissao-chega-a-consenso-e-regulamentacao-da-inteligencia-artificial-vai-a-plenario},
+  note   = {Texto aprovado no Senado (art. 63): mineracao de textos e dados por instituicoes de pesquisa, com acesso licito e sem fins comerciais; ainda em tramitacao na Camara}
+}
+
+@misc{warc_iso28500,
+  author = {{International Organization for Standardization}},
+  title  = {{ISO} 28500:2017 -- Information and documentation -- {WARC} file format},
+  year   = {2017},
+  note   = {[outro] Formato padrao de arquivamento da web: guarda a resposta HTTP completa, o horario da captura e o digest do conteudo. Usado pelo CC-NEWS. Metadados de memoria: conferir}
+}
+
+% --- Proposta CD07b: coleta em portais, extracao, datas e pacote do Zenodo (20/11/2026) ---
+
+@article{gebru2021datasheets,
+  author  = {Gebru, Timnit and Morgenstern, Jamie and Vecchione, Briana and Vaughan, Jennifer Wortman and Wallach, Hanna and Daum{\'e} III, Hal and Crawford, Kate},
+  title   = {Datasheets for Datasets},
+  journal = {Communications of the ACM},
+  volume  = {64},
+  number  = {12},
+  pages   = {86--92},
+  year    = {2021},
+  doi     = {10.1145/3458723},
+  note    = {[outro] Cada dataset acompanhado de documento sobre motivacao, composicao, coleta, pre-processamento, usos, distribuicao e manutencao; modelo do README do pacote do Zenodo}
+}
+
+@article{wilkinson2016fair,
+  author  = {Wilkinson, Mark D. and others},
+  title   = {The {FAIR} Guiding Principles for scientific data management and stewardship},
+  journal = {Scientific Data},
+  volume  = {3},
+  pages   = {160018},
+  year    = {2016},
+  doi     = {10.1038/sdata.2016.18},
+  note    = {[outro] Dados localizaveis, acessiveis, interoperaveis e reutilizaveis. Metadados de memoria: conferir}
+}
+
+@inproceedings{barbaresi2021trafilatura,
+  author    = {Barbaresi, Adrien},
+  title     = {Trafilatura: A Web Scraping Library and Command-Line Tool for Text Discovery and Extraction},
+  booktitle = {Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing: System Demonstrations},
+  pages     = {122--131},
+  year      = {2021},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2021.acl-demo.15},
+  url       = {https://aclanthology.org/2021.acl-demo.15/},
+  note      = {[outro] Extracao do texto principal e de metadados; o autor relata desempenho superior ao de outras ferramentas abertas}
+}
+
+@article{barbaresi2020htmldate,
+  author  = {Barbaresi, Adrien},
+  title   = {htmldate: A Python package to extract publication dates from web pages},
+  journal = {Journal of Open Source Software},
+  volume  = {5},
+  number  = {51},
+  pages   = {2439},
+  year    = {2020},
+  doi     = {10.21105/joss.02439},
+  note    = {[outro] Extrai a data original e a de atualizacao de paginas web por heuristicas no HTML e padroes linguisticos}
+}
+
+@inproceedings{bevendorff2023extraction,
+  author    = {Bevendorff, Janek and Gupta, Sanket and Kiesel, Johannes and Stein, Benno},
+  title     = {An Empirical Comparison of Web Content Extraction Algorithms},
+  booktitle = {Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2023)},
+  pages     = {2594--2603},
+  year      = {2023},
+  publisher = {ACM},
+  doi       = {10.1145/3539618.3591920},
+  note      = {[outro] 14 extratores em 8 conjuntos (3.985 paginas); Readability, Trafilatura e DOM Distiller os mais robustos; modelos neurais com desempenho fraco (conferido nos slides dos autores em 20/11/2026)}
+}
+
+@article{krotov2020scraping,
+  author  = {Krotov, Vlad and Johnson, Leigh and Silva, Leiser},
+  title   = {Tutorial: Legality and Ethics of Web Scraping},
+  journal = {Communications of the Association for Information Systems},
+  volume  = {47},
+  year    = {2020},
+  doi     = {10.17705/1CAIS.04724},
+  note    = {[outro] Questoes legais e eticas que o pesquisador deve responder antes de raspar a web}
+}
+
+@article{krotov2023bigwebdata,
+  author  = {Krotov, Vlad and Johnson, Leigh},
+  title   = {Big web data: Challenges related to data, technology, legality, and ethics},
+  journal = {Business Horizons},
+  volume  = {66},
+  number  = {4},
+  pages   = {481--491},
+  year    = {2023},
+  note    = {[Elsevier] Desafios de dados, tecnologia, legalidade e etica da raspagem para pesquisa. DOI a conferir}
+}
+
+@misc{brown2024scraping,
+  author        = {Brown, Megan A. and others},
+  title         = {Web Scraping for Research: Legal, Ethical, Institutional, and Scientific Considerations},
+  year          = {2024},
+  eprint        = {2410.23432},
+  archivePrefix = {arXiv},
+  note          = {[preprint] Arcabouco para raspagem em pesquisa (foco nos EUA). Lista completa de autores a conferir}
+}
+
+@misc{zenodo_help_upload,
+  author = {{Zenodo}},
+  title  = {Create new upload},
+  url    = {https://help.zenodo.org/docs/deposit/create-new-upload/},
+  note   = {Consultado em 20/11/2026: ate 100 arquivos e 50 GB por registro; metadados sempre publicos; arquivos publicos ou restritos, com opcao de embargo; DOI registrado na publicacao; arquivos podem ser trocados ate 45 dias depois de publicar}
+}
+
+@misc{zenodo_help_records,
+  author = {{Zenodo}},
+  title  = {About records},
+  url    = {https://help.zenodo.org/docs/deposit/about-records},
+  note   = {Consultado em 20/11/2026: para mudar arquivos publicados cria-se nova versao, com identificador proprio; metadados editaveis; arquivos restritos podem ser compartilhados com pessoas especificas}
+}
+
+% --- CD07b revisao 1.0.0: regras do robots.txt (20/11/2026) ---
+
+@techreport{rfc9309_robots,
+  author      = {Koster, Martijn and Illyes, Gary and Zeller, Henner and Sassman, Lizzi},
+  title       = {Robots Exclusion Protocol},
+  institution = {Internet Engineering Task Force (IETF)},
+  type        = {RFC},
+  number      = {9309},
+  year        = {2022},
+  month       = sep,
+  doi         = {10.17487/RFC9309},
+  note        = {[outro] Norma do robots.txt: regras por user-agent, Allow/Disallow; robots.txt inacessivel por erro 4xx permite o acesso, e erro de servidor deve ser tratado como proibicao total. Base do tratamento do robots.txt no CD07b. Metadados de memoria: conferir}
+}
+
+% --- CD07b revisao 1.0.1: API do WordPress como listagem (26/11/2026) ---
+
+@misc{wp_rest_paginacao,
+  author = {{WordPress.org}},
+  title  = {{REST API} Handbook -- Pagination},
+  url    = {https://developer.wordpress.org/rest-api/using-the-rest-api/pagination/},
+  note   = {Consultado em 26/11/2026: per\_page limitado a 100 registros; respostas paginadas trazem X-WP-Total (total de registros) e X-WP-TotalPages (total de paginas); ordem padrao decrescente por data; orderby aceita date, id, title, slug, entre outros}
+}
+
+@misc{wp_rest_posts,
+  author = {{WordPress.org}},
+  title  = {{REST API} Handbook -- Reference: Posts},
+  url    = {https://developer.wordpress.org/rest-api/reference/posts/},
+  note   = {Consultado em 26/11/2026: date = data de publicacao no fuso do site; date\_gmt = data de publicacao em GMT; modified e modified\_gmt = ultima modificacao; parametro tags limita aos posts com os termos indicados}
+}
+
+@misc{ford_corpress,
+  author = {Ford, Geoff},
+  title  = {{CorPress}: create a text corpus from a {WordPress} site using the {WordPress} {API}},
+  howpublished = {Software (Python), PyPI},
+  url    = {https://pypi.org/project/corpress/},
+  note   = {[outro] Software academico, sem revisao por pares; precedente de uso da API do WordPress para montar corpora em pesquisa. O README cita DOI no Zenodo: conferir versao e DOI. Consultado em 26/11/2026}
+}

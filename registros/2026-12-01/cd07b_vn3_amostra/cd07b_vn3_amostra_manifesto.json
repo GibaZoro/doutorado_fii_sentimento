@@ -1,0 +1,20 @@
+{
+ "etapa": "V-N3' sorteio",
+ "versao": "1.0.0",
+ "sha256_script": "e6c7f6bfbbe5031dbe069dbb47e565e4f6c2fe9d7ea4239e957860c3a06501b4",
+ "semente": 20261202,
+ "n_total": 200,
+ "minimo_por_fonte": 3,
+ "quando": "2026-12-01T13:57:14-03:00",
+ "entrada": {
+  "meta_v4": "data/text_corpus/staging/cd07b_textos_v4/cd07b_textos_meta.csv",
+  "sha256_meta_v4": "43052edf1c81fdfa5f636f5a11b94943268e6e9d0be73b3103077a168f35fb6e"
+ },
+ "populacao": 38668,
+ "estratos": 181,
+ "estratos_com_sorteio": 100,
+ "sha256": {
+  "cd07b_vn3_amostra.csv": "97283f629bbf4d966773894fba7bbc48745116074780fffa83d44c5fbeb809e9",
+  "cd07b_vn3_alocacao.csv": "db73768b6b2ea30a4368d97bfaad2b3a5c1adea44a8affd4d522b3fa2c486290"
+ }
+}

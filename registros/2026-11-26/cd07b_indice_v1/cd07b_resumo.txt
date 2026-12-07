@@ -1,0 +1,37 @@
+CD07b_v1 1.0.1 - fase 1 (indice de manchetes) - 2026-11-26T22:50:46+00:00
+duracao: 0.87 h
+
+[suno] pedidos 591; status {200: 590, 404: 1}; robots 200; intervalo 5 s; parada: nao
+  api api_tag_fundos_imobiliarios_fiis: tag 315 (contagem 4780); X-WP-Total inicio 4731, fim 4731; 48 paginas; 4731 ids distintos; 0 fora do dominio; 135 fora do padrao de artigo; parou por ultima_pagina
+  listagem tag_fundos_imobiliarios_fiis: 474 paginas; 4543 URLs distintas; parou por http_404
+  sitemap noticias: 65 filhos lidos (0 mensais na janela; 0 fora); 63847 URLs; 61657 de artigo; 6345 relevantes; 
+  indice: 6673 URLs; relevantes 6673; com FII 5001; datas de publicacao por ano: {'2018': 3, '2019': 33, '2020': 125, '2021': 698, '2022': 725, '2023': 863, '2024': 661, '2025': 749, '2026': 876}
+  origem das datas: {'api_wp': 4731, 'sitemap_lastmod': 1940, 'sitemap_news': 2}
+[infomoney] pedidos 235; status {200: 235}; robots 200; intervalo 5 s; parada: nao
+  api api_tag_fundos_imobiliarios: tag 615 (contagem 3666); X-WP-Total inicio 3194, fim 3194; 32 paginas; 3194 ids distintos; 0 fora do dominio; 86 fora do padrao de artigo; parou por ultima_pagina
+  sitemap posts_mensais: 200 filhos lidos (200 mensais na janela; 116 fora); 395192 URLs; 393905 de artigo; 2486 relevantes; 
+  indice: 3460 URLs; relevantes 3460; com FII 775; datas de publicacao por ano: {'2006': 8, '2007': 1, '2008': 6, '2009': 5, '2010': 19, '2011': 151, '2012': 155, '2013': 192, '2014': 93, '2015': 47, '2016': 42, '2017': 36, '2018': 56, '2019': 52, '2020': 106, '2021': 180, '2022': 466, '2023': 482, '2024': 219, '2025': 405, '2026': 473}
+  origem das datas: {'api_wp': 3194, 'sitemap_lastmod': 266}
+[moneytimes] pedidos 476; status {200: 475, 404: 1}; robots 200; intervalo 5 s; parada: nao
+  api api_tag_fundos_imobiliarios: tag 129168 (contagem 4469); X-WP-Total inicio 4065, fim 4065; 41 paginas; 4065 ids distintos; 0 fora do dominio; 3 fora do padrao de artigo; parou por ultima_pagina
+  listagem tag_fundos_imobiliarios: 432 paginas; 4062 URLs distintas; parou por http_404
+  indice: 4065 URLs; relevantes 4065; com FII 519; datas de publicacao por ano: {'2017': 16, '2018': 41, '2019': 159, '2020': 492, '2021': 202, '2022': 561, '2023': 818, '2024': 526, '2025': 645, '2026': 605}
+  origem das datas: {'api_wp': 4065}
+
+FNET: ok; painel: ok
+FIIs com ao menos 1 noticia no indice: 260 de 346
+FIIs que atingem a meta de 200 documentos (indice + FNET): 12 de 346
+noticias por FII no indice: mediana 3; maximo 390
+V-N1 preliminar (so manchetes, data de publicacao declarada): 10 de 346 FIIs com noticia em >= 25% das semanas elegiveis
+
+Validacoes V-N9 (limiares fixados antes do --write):
+  V-N9a suno/api_tag_fundos_imobiliarios_fiis: 4731 de 4731 (1.0); aprovada: 1
+  V-N9b suno/itens_html_na_api: 4543 de 4543 (1.0); aprovada: 1
+  V-N9b suno/datas_no_minuto: 4516 de 4543 (0.9941); aprovada: 1
+  V-N9a infomoney/api_tag_fundos_imobiliarios: 3194 de 3194 (1.0); aprovada: 1
+  V-N9c infomoney/mes_sitemap_x_api: 2220 de 2220 (1.0); aprovada: 1
+  V-N9a moneytimes/api_tag_fundos_imobiliarios: 4065 de 4065 (1.0); aprovada: 1
+  V-N9b moneytimes/itens_html_na_api: 4062 de 4062 (1.0); aprovada: 1
+  V-N9b moneytimes/datas_no_minuto: 0 de 0 (); aprovada: sem dados
+
+Portao G1: ver cd07b_cobertura_fii.csv, cd07b_fontes_resumo.csv e cd07b_validacoes.csv antes da fase 2.

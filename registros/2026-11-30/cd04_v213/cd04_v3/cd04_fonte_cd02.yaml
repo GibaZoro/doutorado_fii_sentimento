@@ -1,0 +1,11 @@
+# Fonte sugerida para config/fontes_textuais.yaml (CD02). INATIVA: revisar antes de ativar.
+fontes:
+  - id: fnet_cd04_v3
+    ativo: false
+    tipo: relatorios
+    adapter: local_parquet
+    path: data/text_corpus/registry/cd04_v3/cd04_entrada_cd02.parquet
+    language: pt
+    available_equals_published: false
+    availability_evidence: "FNET dataEntrega registrada pelo CD03 (cd03_v2); evidencia por linha"
+    license_note: "Documentos regulatorios publicos do Fundos.Net (B3/CVM)"

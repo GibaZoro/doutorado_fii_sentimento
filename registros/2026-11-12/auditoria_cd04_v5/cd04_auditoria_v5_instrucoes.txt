@@ -1,0 +1,24 @@
+AUDITORIA V5 DO CD04 v2 - paginas lidas por OCR
+
+Cada linha e uma pagina cujo texto foi lido da imagem pelo OCR (Tesseract) e ACEITO pelos
+criterios automaticos. Abra a imagem indicada na coluna "imagem" (pasta auditoria_v5/), compare
+com a coluna "texto_extraido" e escreva UM rotulo na coluna "rotulo".
+
+Texto visivel = tudo o que uma pessoa leria na pagina: titulos, paragrafos, topicos, tabelas,
+rotulos e legendas de graficos. So nao contam logotipos, marcas d'agua, carimbos, assinaturas
+e o numero da pagina.
+
+COMPLETO                   todo o texto visivel aparece no texto extraido (espacos e quebras de linha nao importam)
+FALTA_TEXTO                aparece parte do texto visivel, mas falta algum trecho
+ORDEM_TROCADA              todo o texto aparece, mas a ordem atrapalha a leitura
+LIXO                       no lugar do texto visivel aparecem simbolos ou letras trocadas
+PAGINA_SEM_TEXTO_EXTRAIDO  a pagina tem texto visivel, mas o texto extraido esta vazio ou quase vazio
+PAGINA_SEM_TEXTO           a pagina nao tem NENHUM texto visivel alem de logotipo, numero, carimbo ou assinatura
+
+Regra para erros de OCR (definida antes da auditoria): letras trocadas isoladas em palavras que
+continuam reconheciveis (ex.: "cotístas", "rendirnentos") NAO impedem COMPLETO. Use LIXO quando as
+trocas tornam palavras ou frases irreconheciveis. Se falta um trecho, use FALTA_TEXTO.
+
+Criterio pre-registrado: proporcao de COMPLETO >= 0,80 (intervalo de Wilson de 95% informado).
+Ao terminar, salve como CSV e rode:
+  python scripts/cd04_extrair_texto_fnet.py --estagio avaliar --planilha v5 --auditoria <csv> [--write]

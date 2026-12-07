@@ -1,0 +1,20 @@
+7a8
+> certifi==2026.11.20
+9c10
+< charset-normalizer==3.5.2
+---
+> charset-normalizer==3.5.3
+12a14
+> courlan==1.5.0
+14a17
+> dateparser==1.5.1
+18a22
+> htmldate==1.11.0
+42a47,48
+> pytz==2026.6
+> regex==2026.11.25
+49a56
+> trafilatura==2.4.0
+51a59,60
+> tzlocal==5.4.5
+> urllib3==2.8.0

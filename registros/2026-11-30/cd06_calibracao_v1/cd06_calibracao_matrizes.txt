@@ -1,0 +1,39 @@
+Matrizes de confusao A (linhas) x B (colunas). Q1 nos 40 itens; Q2 a Q5 nos 36 itens com Q1 = OK nos dois.
+
+Q1
+B         CORTADA  GRUDADAS  OK
+A                              
+GRUDADAS        0         1   1
+OK              2         0  36
+
+Q2
+B            AVISO_LEGAL  CORPO  ITEM_LISTA  NOTA_FONTE
+A                                                      
+AVISO_LEGAL            1      0           0           0
+CORPO                  2     21           0           1
+DEFINICAO              0      2           2           0
+ITEM_LISTA             0      3           0           1
+NOTA_FONTE             1      1           0           0
+OUTRO                  0      1           0           0
+
+Q3
+B           AVALIATIVA  FACTUAL
+A                              
+AVALIATIVA           4       10
+FACTUAL              0       21
+INCERTO              0        1
+
+Q4
+B         INCERTO  NEGATIVA  NEUTRA  POSITIVA
+A                                            
+INCERTO         0         0       1         0
+MISTA           0         0       2         0
+NEGATIVA        0         2       4         0
+NEUTRA          0         1      15         0
+POSITIVA        1         0       9         1
+
+Q5
+B                NAO_PROSPECTIVA  PROSPECTIVA
+A                                            
+NAO_PROSPECTIVA               27            1
+PROSPECTIVA                    3            5

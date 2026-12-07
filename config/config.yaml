@@ -1,0 +1,894 @@
+# config.yaml — Mestrado Glaciano
+#
+# FONTE ÚNICA dos parâmetros do projeto. Nenhum script pode ter valor hardcoded;
+# a CLI apenas sobrescreve o que está aqui.
+#
+# A seção 24 da "Arquitetura completa da seção de Resultados" exige que as
+# definições científicas estejam CONGELADAS antes do fechamento dos Resultados,
+# e que os scripts RM01-RM07 apenas as leiam. Enquanto `congelado: false`, os
+# valores abaixo são PROPOSTAS e nao decisoes.
+
+projeto:
+  nome: mestrado_glaciano
+  titulo: >-
+    Previsao explicavel multi-horizonte de retornos em FIIs brasileiros
+    com painel semanal auditavel
+  pergunta_cientifica: >-
+    Quais blocos informacionais melhoram a previsao fora da amostra de
+    retornos de FIIs brasileiros?
+  seed: 42
+
+# ---------------------------------------------------------------------------
+# CONGELAMENTO CIENTIFICO
+# Vire para true somente quando todos os itens de `pendentes` estiverem
+# decididos. O script 22 registra este estado no relatorio de reprodutibilidade.
+congelamento:
+  # CONGELAMENTO CIENTIFICO FORMAL DO PROJETO.
+  #
+  # Todas as decisoes cientificas necessarias as Fases 1 a 4 foram
+  # PRE-ESPECIFICADAS antes da execucao de 15, 16 e 17. Nenhum resultado da
+  # Fase 4 existia quando o desenho da Fase 4 foi fechado.
+  #
+  # A PARTIR DAQUI:
+  #   nova decisao cientifica    PROIBIDA sem incidente e reabertura formal
+  #   correcao de bug            permitida COM incidente e proveniencia
+  #   refatoracao/arquitetura    divida futura, nao reabre desenho
+  #   resultado inesperado       NAO altera o config
+  #
+  # A fronteira e inequivoca: resultado produzido daqui em diante nao pode
+  # retroagir sobre escolha metodologica ja feita.
+  congelado: true
+  congelado_em: "2026-09-09T23:47:33.048690+00:00"
+  congelado_estado:
+    fase_1: FECHADA
+    fase_2: FECHADA
+    fase_3: FECHADA
+    fase_4: especificada_ex_ante_e_sem_resultados
+  congelado_motivo: >-
+    todas as decisoes cientificas necessarias as Fases 1-4 foram
+    pre-especificadas antes da execucao de 15-Fase 4, 16-Fase 4 e 17-Fase 4
+  pendentes: []
+  decididos:
+    finalistas_e_explicabilidade: >-
+      congelado em 2026-09-09, ex ante. Finalistas: fonte VALIDATION do 12,
+      granularidade global, tres familias (xgboost, catboost, lightgbm),
+      criterio mean_rank com desempate median_rank, n_rank1 e lexical; TEST,
+      13_metricas_oos e inferencia do 17 PROIBIDOS na selecao. Explicabilidade:
+      top_k principal 20, sensibilidades 10 e 50, K fixo dentro de cada analise,
+      desempate no corte pela identificacao canonica da feature
+    inferencia_17: >-
+      congelada em 2026-09-09. Escopo contra_referencia_principal com 120
+      hipoteses primarias, nao 780 de todos-contra-todos; unidade temporal
+      SEMANA com d_t = media transversal da diferenca de perdas quadraticas em
+      suporte pareado; DM na variante Harvey-Leybourne-Newbold como principal e
+      DM sem correcao como diagnostico; Newey-West com kernel Bartlett e lag
+      minimo horizonte-1; Holm com familia target_x_horizonte, 10 familias de 12
+      hipoteses; stationary bootstrap sobre d_t com comprimento de bloco por
+      Politis-White automatico, piso no horizonte, 10.000 replicacoes e
+      confianca 0,95; autocorrelacao de d_t auditada e reportada
+    taxonomia_ablacao: >-
+      decidida em 2026-09-09. Seis blocos C/P/D/A/I/M; 14 configuracoes
+      informacionais (C_ONLY, P_ONLY, CORE=C+P, CORE_PLUS_D/A/I/M, FULL e os seis
+      FULL_MINUS_*); DOIS contrastes por bloco, adicao em contexto reduzido e
+      remocao em contexto completo, tratados como NAO equivalentes; metrica
+      primaria MSE OOS, coerente com o criterio de tuning do 12; modelo portador
+      escolhido SO por VALIDATION do 12 e distinto de finalista do artigo;
+      hiperparametros FIXOS do 12 na analise principal, sem novo Optuna; FULL do
+      portador reaproveitado do 12 sem retreino; bloco sem feature ativa produz
+      BLOCO_SEM_FEATURE_ATIVA com efeito nulo, nunca efeito zero
+    metricas_oos_13: >-
+      rankic_metodo spearman, rankic_minimo_fundos 10, n_minimo_por_metrica 30 e
+      acerto_direcional_tratamento_zero excluir_zeros, decidido em 2026-09-09.
+      Spearman mede a ordenacao transversal que o RankIC pretende capturar, e nao
+      relacao linear entre magnitudes; 10 fundos evita correlacao semanal sobre
+      transversal degenerado; 30 observacoes e trava minima de estabilidade para
+      metricas escalares, sem peso material dado o suporte OOS do painel; excluir
+      zeros evita premiar ou punir previsao neutra por convencao arbitraria, com a
+      consequencia INTENCIONAL de deixar o baseline retorno_zero sem suporte
+      direcional em vez de lhe atribuir 0% ou 100%
+    janela_temporal_analitica: "2010-01-04 a 2026-08-10, decidido em 2026-08-13"
+    regra_adjudicacao_proventos: >-
+      identidade_instrumento_v1, decidido em 2026-09-03 apos a caracterizacao
+      dos 481 casos AMBIGUO e a auditoria dos 14 sem criterio objetivo
+    regra_nao_resolvido_proventos: >-
+      preservar_nao_imputar_propagar_contaminacao_v1, decidido em 2026-09-03
+      apos a auditoria dos 22 fundos com mais de 25% do valor nao resolvido
+    criterios_extremo_auditoria: >-
+      z_score 5,0 e percentil 0,001-0,999 ativos; IQR implementado e desligado,
+      decidido em 2026-09-03 apos o IQRx3 classificar 681.345 observacoes
+    protocolo_tuning_12: >-
+      Optuna TPE com orcamento por numero de trials (6.768 no total), seed
+      derivada por SHA-256, um estudo por model x target x horizon x window,
+      selecao por MSE de VALIDATION e refit final em TRAIN+VALIDATION sem early
+      stopping; LightGBM e CatBoost em CPU por reprodutibilidade, XGBoost em CUDA
+      somente apos preflight aprovado, decidido em 2026-09-04
+    linhas_referencia_11: >-
+      referencia_principal media_historica_train_global; minimo de 26 observacoes
+      elegiveis no TRAIN do fundo para a media por FII, sem fallback para a media
+      global; IFIX apenas como ifix_lag_h, baseline preditivo retrospectivo;
+      grade de regularizacao por modelo com alpha_max calculado no TRAIN,
+      decidido em 2026-09-03
+    targets_e_horizontes: >-
+      horizontes_principais [1, 4, 13, 26], primario retorno_total, secundario
+      retorno_preco, S4 com 12 semanas, decidido em 2026-09-03
+    preprocessamento_antivazamento: >-
+      imputacao pela mediana do treino, winsorizacao q0.001-q0.999 do treino e
+      z-score do treino, nesta ordem; feature sem suporte ou com variancia zero no
+      treino fica inativa na janela, decidido em 2026-09-03
+    esquema_walk_forward: >-
+      treino minimo 260 semanas, validacao 52, teste 52, passo 52, teste nao
+      sobreposto e embargo por horizonte, decidido em 2026-09-03
+    regra_universo_minimo: >-
+      26/13/1 prospectiva (U0_26_13), com S5_sem_atividade_recente retirando
+      somente o criterio 13/26, decidido em 2026-09-03 com o diagnostico do 04
+
+# ---------------------------------------------------------------------------
+# COLETA (script 01) - ja executado
+coleta:
+  fonte: okanebox
+  base_url: https://www.okanebox.com.br/api
+  csv_fundos: data/external/fundosListados-18-02-26.csv
+  coluna_codigo: "Codigo"
+  bearer_env: OKANEBOX_BEARER
+  credenciais: config/credenciais.json
+  # A camada bruta nao recorta: sentinelas largas de proposito.
+  data_inicio: "19900101"
+  data_fim: "20261231"
+  workers: 4
+  tentativas: 4
+  timeout: 60
+
+# ---------------------------------------------------------------------------
+# PROVENTOS (script 02c) - DECIDIDAS em 2026-09-03
+#
+# Duas politicas distintas, porque os problemas sao de naturezas diferentes:
+# AMBIGUO tem evidencia com mais de um candidato plausivel; NAO_RESOLVIDO nao
+# tem evidencia alguma. Ver NOTA_PROVENTOS_DUPLICADOS.md e os diagnosticos
+# 02c_ambiguos_caracterizacao.csv e 02c_alto_impacto_valor_auditoria.csv.
+proventos:
+  # Hierarquia de identidade objetiva. Nenhum passo escolhe por conveniencia:
+  # cada um exige um discriminador documental. Sem discriminador, AMBIGUO.
+  #   1. codigo de negociacao do FNET aponta 1 candidato e ele e cota principal
+  #   2. FNET nao discrimina, mas ha exatamente 1 cota principal
+  #   3. nenhum candidato e cota principal — ELEGIBILIDADE ECONOMICA VEM ANTES DE
+  #      IDENTIDADE. Se a identidade estiver confirmada (ticker ou CVM apontam 1),
+  #      sai VALIDADO_IDENTIDADE_NAO_ELEGIVEL; senao, NAO_ELEGIVEL_INSTRUMENTO.
+  #      Nos dois casos usar_no_painel=0: confirmar QUEM recebeu nao torna o
+  #      recibo o instrumento do painel.
+  #   4. CVM associa ao CNPJ do fundo exatamente 1 candidato QUE SEJA cota
+  #      principal (identificar um recibo nao resolve o provento da cota)
+  #   5. varios ISINs sob o MESMO CNPJ: campos economicos iguais -> colapsa como
+  #      evento unico da entidade, preservando todos os ISINs na proveniencia;
+  #      valores diferentes -> AMBIGUO
+  #   6. sem discriminador objetivo -> AMBIGUO
+  regra_adjudicacao: identidade_instrumento_v1
+
+  # NAO imputar, NAO assumir zero, NAO escolher maximo, NAO somar e NAO excluir
+  # o fundo inteiro. O evento fica armazenado com usar_no_painel=0 e a incerteza
+  # e propagada ao nivel do TARGET, no script 08: janela de retorno total que
+  # contenha evento NAO_RESOLVIDO recebe NA e elegibilidade 0, com motivo
+  # PROVENTO_NAO_RESOLVIDO. Retorno de preco e features sem provento seguem
+  # utilizaveis. Evidencia: HOSI11 tem 46,3% do valor nao resolvido mas perderia
+  # 0,3% das origens em h=1 e 8,3% em h=26 — excluir o fundo destruiria serie valida.
+  regra_nao_resolvido: preservar_nao_imputar_propagar_contaminacao_v1
+
+# ---------------------------------------------------------------------------
+# JANELA ANALITICA (script 03) - DECIDIDA
+periodo:
+  inicio: "2010-01-04"
+  fim: "2026-08-10"
+  observacao: >-
+    DECIDIDO em 2026-08-13: sem recorte em 2016. A janela analitica acompanha a
+    cobertura real da camada bruta - do primeiro pregao disponivel na API ate o
+    ultimo dia coletado. Preserva o historico de 42 fundos que negociavam antes
+    de 2016, incluindo KNRI11 (2010-12-01) e HGLG11 (2011-03-02).
+
+calendario:
+  frequencia: "W-FRI"
+  fuso: "America/Sao_Paulo"
+
+# ---------------------------------------------------------------------------
+# PAINEL (script 03) e UNIVERSO (script 05)
+painel:
+  stale_fill_max_semanas: 1
+  forward_fill_blocos: [demonstrativos, ativos, imoveis]
+
+# ---------------------------------------------------------------------------
+# AUDITORIA DO PAINEL (script 04) - DECIDIDA em 2026-09-03
+#
+# EXTREMO DETECTADO NAO SIGNIFICA OBSERVACAO EXCLUIDA. O 04 audita: nao
+# winsoriza, nao remove e nao corrige. Qualquer transformacao pertence ao 10 e e
+# ajustada somente na janela de treino.
+#
+# iqr fica ATIVO: false, e nao apagado. Na execucao de 2026-09-03 o IQR x 3
+# classificou 681.345 observacoes e marcou 12 a 16% de dezenas de variaveis:
+# no painel atual ele nao separa ocorrencia excepcional, captura parte
+# substancial da cauda natural das distribuicoes financeiras. Manter a
+# capacidade implementada e desligada torna a escolha reproduzivel e reversivel;
+# apagar o codigo faria a decisao desaparecer junto. Evidencia arquivada em
+# archive/04_pre_config_criterios_extremo/.
+auditoria:
+  criterios_extremo:
+    z_score:
+      ativo: true
+      limite: 5.0
+    percentil:
+      ativo: true
+      inferior: 0.001
+      superior: 0.999
+    iqr:
+      ativo: false
+      multiplicador: 3.0
+
+# UNIVERSO OPERACIONAL (script 05) - DECIDIDA em 2026-09-03
+#
+# 26/13/1 aplicada PROSPECTIVAMENTE em cada (FII, week): a elegibilidade de t usa
+# somente informacao conhecida ate t. Nenhum fundo e excluido por informacao
+# futura, e nenhuma semana e excluida so por nao ter negociado nela - o painel
+# preve stale fill de uma semana, e painel amplo nao e universo operacional.
+#
+#   elegivel(t) = preco_valido(t)
+#                 AND idade_preco_semanas(t) <= 1
+#                 AND n_negociadas_acumuladas_ate_t >= 26
+#                 AND n_negociadas_em_[t-25, t] >= 13
+#
+# Os 80 fundos que nunca negociaram nao precisam de exclusao global: eles
+# simplesmente nunca satisfazem a regra, em semana nenhuma.
+#
+# ATENCAO A UMA INVERSAO DE CONVENCAO. Em todo o resto deste arquivo, `null`
+# significa DECISAO PENDENTE e o script falha. Dentro de um cenario de universo,
+# `null` significa CRITERIO NAO APLICADO NAQUELE CENARIO - e o que define o S5. O
+# 05 exige que janela_atividade_recente_semanas e minimo_semanas_negociadas_recentes
+# sejam nulos JUNTOS; um so nulo e erro, nao cenario.
+universo:
+  regra:
+    principal:
+      scenario_id: U0_26_13
+      minimo_semanas_negociadas_acumuladas: 26
+      janela_atividade_recente_semanas: 26
+      minimo_semanas_negociadas_recentes: 13
+      idade_preco_maxima_semanas: 1
+      exigir_preco_valido: true
+      modo_temporal: as_of_week
+
+    # S5 da RM07: retira SOMENTE a exigencia de atividade recente, mantendo todo
+    # o resto. Responde a uma pergunta especifica - os resultados dependem de
+    # exigir negociacao em ao menos metade das ultimas 26 semanas? - sem
+    # introduzir outro limiar arbitrario como 6/26 ou 20/26.
+    sensibilidade_s5:
+      scenario_id: S5_sem_atividade_recente
+      minimo_semanas_negociadas_acumuladas: 26
+      janela_atividade_recente_semanas: null
+      minimo_semanas_negociadas_recentes: null
+      idade_preco_maxima_semanas: 1
+      exigir_preco_valido: true
+      modo_temporal: as_of_week
+
+  observacao: >-
+    DECIDIDO em 2026-09-03 com o diagnostico do 04 na mao: 39,9% das observacoes
+    sem negociacao na semana, 8,1% com idade de preco acima do limite e 80 fundos
+    que nunca negociaram. A logica 26/13/1 vem do prototipo v11 e foi confirmada,
+    nao herdada.
+
+# ---------------------------------------------------------------------------
+# MACRO (script 06) - PENDENTE
+# Cada serie precisa de fonte, identificador na fonte, frequencia de origem,
+# regra de agregacao para W-FRI e defasagem de divulgacao. A defasagem NAO e
+# detalhe operacional: alocar o IPCA na semana a que ele se refere, e nao na de
+# divulgacao, entrega ao modelo um numero que ninguem tinha - vazamento que
+# produz serie plausivel e desempenho melhor, sem aparecer em metrica alguma.
+# Proposta anotada no DESENHO_ESTRUTURA §8.6: SELIC, CDI, IPCA e dolar pela API
+# SGS do Banco Central; IFIX e Ibovespa pela B3. Proposta, nao decisao.
+macro:
+  # DECIDIDA em 2026-09-03. Seis series. A defasagem de divulgacao NAO e detalhe
+  # operacional: alocar o IPCA na semana de referencia, e nao na de divulgacao,
+  # entrega ao modelo um numero que ninguem tinha - vazamento que produz serie
+  # plausivel e desempenho melhor sem aparecer em metrica alguma.
+  #
+  # Meta Selic (432) e nao Selic efetiva (1178): a 432 representa a postura de
+  # politica monetaria definida pelo Copom. O CDI (12) permanece porque mede
+  # outra dimensao - remuneracao diaria do interbancario, em % ao dia. Usar 1178
+  # junto do CDI acrescentaria variavel quase colinear sem ganho conceitual.
+  series:
+
+    - series_id: SELIC_META
+      source: BCB_SGS
+      source_id: 432
+      frequencia_origem: diaria
+      agregacao_semanal: last_available
+      disponibilidade: data_observacao
+      inicio_disponibilidade: "1999-03-05"
+
+    # D+1 util e regra CONSERVADORA do estudo, nao caracteristica da fonte: a
+    # taxa de um dia entra na semana seguinte se o proximo dia util cair depois
+    # da sexta. Atrasa de proposito; nunca antecipa.
+    - series_id: CDI
+      source: BCB_SGS
+      source_id: 12
+      frequencia_origem: diaria
+      agregacao_semanal: compound
+      disponibilidade: proximo_dia_util
+      lag_divulgacao_dias_uteis: 1
+
+    # A serie 433 do SGS e indexada pelo MES DE REFERENCIA e nao sabe quando o
+    # numero foi conhecido. A data efetiva vem do calendario do IBGE (competencia
+    # 2016-12 em diante) e dos releases da Agencia de Noticias (2010-01 a
+    # 2016-11), reconstruidos em 2026-09-03: 199 competencias DIVULGADAS e 1
+    # AGENDADA. PROIBIDA qualquer formula do tipo mes de referencia + N dias.
+    - series_id: IPCA
+      source: BCB_SGS
+      source_id: 433
+      source_disponibilidade: IBGE_CALENDARIO_E_AGENCIA_RELEASES
+      frequencia_origem: mensal
+      agregacao_semanal: last_released
+      disponibilidade: data_divulgacao
+      lag_divulgacao_fixo: null
+
+    - series_id: USD_BRL_PTAX_VENDA
+      source: BCB_SGS
+      source_id: 1
+      frequencia_origem: diaria
+      agregacao_semanal: last_available
+      disponibilidade: data_observacao
+
+    # A B3 fornece 418 fechamentos RETROATIVOS do IFIX anteriores a estreia
+    # publica de 03/09/2012 - 1 em 2010, 249 em 2011 e 168 em 2012. A serie tem
+    # data-base em 30/12/2010, mas passou a ser divulgada so em 03/09/2012:
+    # valor retroativo nao era informacao disponivel na epoca.
+    - series_id: IFIX
+      source: B3
+      source_id: IFIX
+      frequencia_origem: diaria
+      agregacao_semanal: last_close
+      disponibilidade: fechamento
+      inicio_disponibilidade: "2012-09-03"
+      valores_retroativos_anteriores_proibidos: true
+
+    - series_id: IBOV
+      source: B3
+      source_id: IBOV
+      frequencia_origem: diaria
+      agregacao_semanal: last_close
+      disponibilidade: fechamento
+
+  observacao: >-
+    O 06 NAO cria retorno, diferenca, media movel nem lag. A unica composicao
+    permitida e a do CDI, que e a propria agregacao temporal da taxa diaria.
+    Transformacao preditiva pertence ao 07.
+
+# ---------------------------------------------------------------------------
+# TAXONOMIA DA ABLACAO (script 14, RM04) - PENDENTE
+# Os cinco blocos brutos sao C, P, D, A, I (ver DICIONARIO_VARIAVEIS.md) mais o
+# bloco macro. Agrupar ou separar A e I e decisao cientifica do projeto, nao
+# do agente. Deixado explicitamente nulo.
+ablacao:
+  taxonomia: null
+  observacao: "PENDENTE - definir agrupamento dos blocos C/P/D/A/I e macro"
+
+# ---------------------------------------------------------------------------
+# FEATURES, TARGETS, SPLITS - PENDENTES
+# FEATURES (script 07) - ESCALAS TEMPORAIS DECIDIDAS em 2026-09-03
+#
+# Escalas economicamente interpretaveis na grade semanal W-FRI:
+#   1 semana imediato · 4 ~1 mes · 13 ~1 trimestre · 26 ~1 semestre · 52 ~1 ano
+#
+# 2 e 8 NAO entram: com 121 colunas ja no painel, malha mais densa multiplica
+# dimensionalidade e redundancia antes mesmo de media movel, volatilidade,
+# momentum e ranks. O projeto avalia ganho informacional POR BLOCO, nao procura
+# milhares de defasagens ate alguma funcionar.
+#
+# Janela movel de 1 semana nao entra porque nao agrega informacao. Trimestre e
+# 13 e nao 12: na grade semanal, 13 semanas representa melhor o trimestre.
+#
+# ATENCAO: as escalas estao congeladas, a EXECUCAO do 07 nao. Falta fechar a
+# availability_rule dos blocos D, A e I - DTREF e data de REFERENCIA, nao de
+# disponibilidade. Ver a sondagem CVM/FNET.
+features:
+  lags: [1, 4, 13, 26, 52]
+  janelas_movel: [4, 13, 26, 52]
+
+# TARGETS (script 08) - DECIDIDOS em 2026-09-03
+#
+# Horizontes na grade semanal W-FRI: 1 semana, ~1 mes, ~1 trimestre, ~1 semestre.
+# 13 e nao 12 pelo mesmo motivo ja adotado nas janelas moveis: 13 semanas
+# representam melhor um trimestre numa grade semanal. O v11 usava 12; e
+# antecedente metodologico, nao norma - e 12 nao desaparece, vira o S4.
+#
+# PRIMARIO retorno_total. A pergunta do mestrado e previsao de RETORNOS de FIIs, e
+# o desenho preve provento como bloco informacional; usar so valorizacao da cota
+# excluiria parcela economicamente relevante do retorno do investidor. E e o que
+# da funcao direta a reconciliacao do 02c e a propagacao de incerteza do 08.
+#
+#   retorno_total(t,h) = (P[t+h] - P[t] + proventos elegiveis em (t, t+h]) / P[t]
+#   sem presumir reinvestimento intermediario
+#
+# SECUNDARIO retorno_preco = P[t+h]/P[t] - 1. Teste de robustez: permite verificar
+# se o ganho informacional do retorno_total aparece tambem sem os proventos.
+#
+# Yield futuro, risco futuro e ranking transversal saem como ARTEFATOS AUXILIARES
+# do 08, nao como alvos de modelagem: multiplicar 11-17 por cinco tipos de target
+# inflaria a multiplicidade inferencial sem responder nada a mais. O RankIC ja e
+# metrica OOS sobre a previsao continua, e nao exige treinar modelo de rank.
+targets:
+  primario: retorno_total
+  secundarios: [retorno_preco]
+  horizontes_principais: [1, 4, 13, 26]
+  # S4 da RM07: 12 semanas, para comparabilidade com o prototipo v11.
+  horizontes_sensibilidade: [12]
+
+# SPLITS WALK-FORWARD (script 09) - DECIDIDOS em 2026-09-03
+#
+# Anual e NAO SOBREPOSTO na avaliacao:
+#   260 semanas de treino minimo   ~5 anos, expoe o modelo a regimes distintos
+#    52 semanas de validacao       tuning e selecao sobre um ciclo anual completo
+#    52 semanas de teste           cada janela OOS e um ano, o que facilita leitura
+#                                  temporal, estabilidade SHAP e comparacao entre janelas
+#    52 semanas de passo           blocos de teste sem sobreposicao
+#
+# passo == teste no cenario principal: varias avaliacoes quase repetidas do mesmo
+# periodo inflariam a multiplicidade sem acrescentar evidencia. Janela movel com
+# frequencia maior, se um dia interessar, e SENSIBILIDADE, nao especificacao.
+#
+# Teste de 26 semanas foi considerado e recusado: dobraria o numero de
+# treinamentos e fragmentaria a analise temporal com ganho cientifico pequeno.
+#
+# Treino minimo NAO foi elevado a sete ou oito anos para dar mais cobertura a
+# D/A/I: isso mudaria a pergunta empirica em silencio, descartando anos em que
+# mercado, proventos e macro ja existiam. A disponibilidade desigual dos blocos e
+# fato documentado e deve aparecer na caracterizacao e na ablacao, nao ser
+# eliminada pelo split.
+#
+# EMBARGO POR HORIZONTE, nunca constante: o target em t realiza em t+h, entao as
+# h ultimas semanas de treino ja contem realizacao do periodo seguinte. h=1, h=4,
+# h=13 e h=26 nao podem compartilhar um mesmo numero arbitrario.
+splits:
+  esquema: walk_forward
+  embargo: por_horizonte
+  treino_min_semanas: 260
+  validacao_semanas: 52
+  teste_semanas: 52
+  passo_semanas: 52
+
+# PRE-PROCESSAMENTO (script 10) - DECIDIDO em 2026-09-03
+#
+# ORDEM CONGELADA, e nao ha outra:
+#   1. selecionar features ativas no split
+#   2. ajustar imputacao no TREINO   3. imputar
+#   4. ajustar winsorizacao no TREINO 5. winsorizar
+#   6. ajustar padronizacao no TREINO 7. padronizar
+#   8. transformar validation/test com os parametros ja congelados
+#
+# Mediana e nao media na imputacao: ha caudas pesadas e missingness expressiva.
+# Proibidos: media/mediana global, forward fill adicional no 10, KNN, MICE,
+# qualquer informacao de validation/test e valor vindo de outra janela.
+#
+# FEATURE SEM SUPORTE NO TREINO nao e imputada, winsorizada nem padronizada: ela
+# fica INATIVA naquela janela e vale 0 depois da transformacao. Vale para D/A/I
+# nas primeiras janelas, porque esses blocos so comecam em 2016/2017 - calcular
+# mediana de nada, ou aproveitar valor que so aparece em validation/test, seria
+# vazamento disfarcado de imputacao. Variancia zero no treino tambem inativa a
+# feature: nao se inventa escala nem se divide por zero.
+preprocessamento:
+  # Anti-vazamento: toda estatistica e ajustada SOMENTE na janela de treino.
+  ajuste: apenas_treino
+
+  imputacao:
+    metodo: mediana_treino
+    # A mascara de imputacao e AUDITORIA. O modelo nao deve aprender diretamente
+    # quais celulas foram preenchidas.
+    adicionar_indicador_ao_modelo: false
+
+  winsorizacao:
+    metodo: quantil_treino
+    inferior: 0.001
+    superior: 0.999
+
+  padronizacao:
+    metodo: zscore_treino
+
+# ---------------------------------------------------------------------------
+# MODELAGEM E AVALIACAO - PENDENTES
+# LINHAS DE REFERENCIA (script 11)
+#
+# `media_historica` foi desdobrada em duas: a media do TRAIN inteiro e a media do
+# TRAIN do proprio fundo. Sao referencias diferentes - a primeira pergunta se o
+# modelo supera o mercado medio, a segunda se ele supera a propria historia do
+# fundo - e colapsa-las numa so esconderia qual delas o artigo usou.
+#
+# IFIX como linha de referencia usa o retorno do indice nas h semanas ANTERIORES
+# a t para prever o retorno do fundo nas h semanas seguintes. A leitura
+# alternativa - comparar contra o retorno FUTURO do indice - nao e previsao: usa
+# informacao que nao existia em t. PENDENTE de confirmacao.
+modelos:
+  baselines:
+    - retorno_zero
+    - media_historica_train_global
+    - media_historica_train_por_fii
+    - ifix_lag_h
+    - ols
+    - ridge
+    - lasso
+    - elasticnet
+
+  # DECIDIDA em 2026-09-03. Grade POR MODELO: Ridge, Lasso e ElasticNet penalizam
+  # em escalas distintas, e uma lista unica de alpha seria adequada a no maximo
+  # um deles.
+  #
+  # Ridge usa alpha absoluto. Lasso e ElasticNet usam fator RELATIVO a alpha_max,
+  # calculado exclusivamente no TRAIN, porque o alpha absoluto que zera os
+  # coeficientes depende da escala do target - fixa-lo sem isso amarraria a grade
+  # a uma unidade que muda entre targets e horizontes.
+  #
+  #   alpha_max = max(|X_train' y_train|) / (n_train * l1_ratio)
+  #   com l1_ratio = 1 no Lasso, que reduz a max(|X'y|)/n
+  #
+  # Selecao pela menor MSE de VALIDATION. Empate: vence o mais regularizado,
+  # isto e, o maior alpha; persistindo, a menor complexidade efetiva (menos
+  # coeficientes nao nulos). O TEST nunca desempata.
+  grade_regularizacao:
+    # CORRECAO de 04/09/2026. O Ridge do scikit-learn minimiza
+    # ||y - Xw||^2 + alpha*||w||^2, SEM dividir por n; Lasso e ElasticNet
+    # normalizam a perda por n. Uma grade fixa de alpha nao representa a mesma
+    # intensidade de regularizacao quando o TRAIN cresce entre janelas - de ~9 mil
+    # observacoes na j01 a ~66 mil na j09. Por isso a grade e de lambda
+    # normalizado, convertido em cada split:
+    #
+    #   alpha_estimador = n_train * lambda_ridge
+    #
+    # Lasso e ElasticNet NAO mudam de convencao: continuam relativos a alpha_max,
+    # porque a funcao objetivo deles ja normaliza por n. Nao misturar as duas.
+    ridge:
+      lambda:
+        - 1.0e-8
+        - 1.0e-7
+        - 1.0e-6
+        - 1.0e-5
+        - 1.0e-4
+        - 1.0e-3
+        - 1.0e-2
+        - 1.0e-1
+        - 1.0
+        - 10.0
+        - 100.0
+        - 1000.0
+        # EXTENSAO UNICA E CONTROLADA, 04/09/2026: 34 de 94 selecoes ficaram em
+        # lambda=1000, o teto anterior. Os quatro menores valores da grade nunca
+        # foram escolhidos, entao a busca nao esta truncada por baixo.
+        - 10000.0
+        - 100000.0
+    lasso:
+      alpha_relativo_alpha_max:
+        - 1.0
+        - 0.5
+        - 0.2
+        - 0.1
+        - 0.05
+        - 0.02
+        - 0.01
+        - 0.005
+        - 0.002
+        - 0.001
+        - 0.0005
+        - 0.0002
+        - 0.0001
+    elasticnet:
+      l1_ratio:
+        - 0.1
+        - 0.25
+        - 0.5
+        - 0.75
+        - 0.9
+      alpha_relativo_alpha_max:
+        - 1.0
+        - 0.5
+        - 0.2
+        - 0.1
+        - 0.05
+        - 0.02
+        - 0.01
+        - 0.005
+        - 0.002
+        - 0.001
+        - 0.0005
+        - 0.0002
+        - 0.0001
+
+  # COORDINATE DESCENT (Lasso e ElasticNet) - DECIDIDO em 04/09/2026.
+  # A tolerancia NAO foi relaxada: relaxar tol faria o aviso sumir sem que a
+  # solucao melhorasse. O que sobe e o teto de iteracoes. O caminho de alpha e
+  # percorrido do maior para o menor, com warm start DENTRO da trajetoria - nunca
+  # entre janelas, targets, horizontes ou l1_ratio diferentes.
+  #
+  # Candidato que nao converge NAO pode ser selecionado. Combinacao sem nenhum
+  # candidato convergido derruba a execucao.
+  coordinate_descent:
+    max_iter: 100000
+    warm_start_path: true
+    selection: cyclic
+
+  # CLASSIFICACAO CIENTIFICA DOS MODELOS - DECIDIDA em 04/09/2026.
+  # Declarada, nunca inferida. `padrao` vale para todo modelo nao listado.
+  classificacao:
+    padrao:
+      status_modelo: ADMISSIVEL
+      admissivel_comparacao_principal: 1
+      admissivel_interpretacao_coeficientes: 1
+      admissivel_finalista: 1
+      admissivel_ablacao: 1
+      justificativa: "linha de referencia admissivel na comparacao cientifica"
+    ridge:
+      status_modelo: SHRINKAGE_ASSINTOTICO
+      admissivel_comparacao_principal: 1
+      admissivel_interpretacao_coeficientes: 1
+      admissivel_finalista: 1
+      admissivel_ablacao: 1
+      justificativa: >-
+        A validacao favorece com frequencia regularizacao forte o bastante para
+        aproximar o modelo da previsao constante dada por
+        media_historica_train_global. Com lambda crescente, validation_mse
+        converge para o limite constante e a norma L2 dos coeficientes vai a
+        zero - de 11,83 em lambda=1e-8 para 3,0e-6 em lambda=1e5. O salto de
+        1000 para 100000, com 10000 nunca selecionado, decorre do desempate numa
+        regiao praticamente plana: a diferenca entre os dois e de cerca de
+        2e-6. NAO interpretar lambda=100000 como intensidade economicamente
+        otima especifica. Grade NAO sera ampliada novamente.
+        O Ridge nao produz esparsidade: reportar norma L2 dos coeficientes,
+        distribuicao absoluta, distancia do MSE ao limite constante e lambda
+        selecionado - NUNCA contagem relativa de coeficientes relevantes.
+    ols:
+      status_modelo: DIAGNOSTICO_NUMERICO
+      admissivel_comparacao_principal: 0
+      admissivel_interpretacao_coeficientes: 0
+      admissivel_finalista: 0
+      admissivel_ablacao: 0
+      justificativa: >-
+        74 de 94 ajustes com deficiencia de posto; numero de condicao mediano
+        aproximadamente 1,5e18; MSE OOS medio aproximadamente 349,16; razao
+        mediana de MSE frente a referencia aproximadamente 18,94; 0 de 94
+        combinacoes superaram a referencia principal. Os resultados NAO sao
+        descartados: ficam como evidencia transparente de que a regressao linear
+        nao regularizada e numericamente instavel na matriz de features adotada.
+        A RM03 reporta o OLS em separado, sem deixar seus valores extremos
+        distorcerem escala, media ou ranking dos modelos admissiveis.
+
+  # Minimo de observacoes no TRAIN para calcular a media historica do proprio
+  # fundo. Abaixo disso a previsao sai NaN e o fundo e registrado em
+  # 11_fallbacks_media_por_fii.csv - nao ha queda silenciosa para a media global,
+  # porque isso trocaria uma referencia por outra sem que nada acusasse.
+  minimo_obs_treino_por_fii: 26
+  arvores: [rf, extratrees, xgboost, lightgbm, catboost, histgb]
+  # DECIDIDA em 2026-09-03. A media do TRAIN inteiro, recalculada em cada janela.
+  # Nao e a media por FII: fundo novo ou com pouco historico geraria cobertura
+  # desigual do proprio benchmark entre observacoes e janelas, e a referencia
+  # deixaria de ser comparavel entre elas.
+  referencia_principal: media_historica_train_global
+  # PROTOCOLO DE TUNING (script 12) - CONGELADO em 04/09/2026.
+  #
+  # ORCAMENTO POR NUMERO DE TENTATIVAS, nunca por tempo de execucao. Tempo de
+  # maquina nao e criterio cientifico de selecao: se o Colab interromper, retoma-se
+  # o estudo a partir do checkpoint ate completar o numero congelado de trials.
+  #
+  # Um estudo INDEPENDENTE por model x target x horizon x window. Com 94
+  # combinacoes: 6.768 trials de tuning e 564 refits finais.
+  #
+  # n_jobs=1 dentro de cada estudo: a documentacao do Optuna alerta que a
+  # otimizacao paralela dificulta reproduzir a sequencia exata de amostragem.
+  protocolo_tuning:
+    metodo: optuna_tpe
+    metrica_selecao: mse_validacao
+    seed_base: 20260907
+    n_startup_trials: 4
+    trials_paralelos_por_estudo: 1
+
+    orcamento_trials:
+      random_forest: 8
+      extra_trees: 8
+      hist_gradient_boosting: 12
+      xgboost: 16
+      lightgbm: 16
+      catboost: 12
+
+    # Backend por familia. LightGBM e CatBoost em CPU por REPRODUTIBILIDADE, nao
+    # por desempenho: o LightGBM so oferece deterministic=true em CPU e a
+    # documentacao do CatBoost declara o treino em GPU como nao deterministico.
+    # XGBoost pode usar CUDA, mas SO depois de preflight que treine duas vezes a
+    # mesma configuracao e compare as previsoes. Sem aprovacao no preflight, NAO
+    # ha fallback silencioso para CPU: para e reporta.
+    backend:
+      random_forest: cpu
+      extra_trees: cpu
+      hist_gradient_boosting: cpu
+      lightgbm: cpu_deterministico
+      catboost: cpu
+      xgboost: cuda_apos_preflight
+
+    # AMBIENTE REMOTO do XGBoost - decidido em 04/09/2026. A escolha da Vast nao e
+    # por desempenho bruto: e por CONTROLE OPERACIONAL. A execucao la permanece
+    # integrada ao fluxo de checkpoints, manifestos e retomada; o Colab, nao.
+    # Para matrizes de no maximo ~50 mil linhas x 569 features, os 24 GB da 4090
+    # sao folgados - a A100 traz vantagens que este problema nao usa.
+    #
+    # UM ESTUDO NAO SE DIVIDE ENTRE AMBIENTES. Se a Vast falhar e for preciso
+    # migrar para a contingencia, PARA antes, registra a mudanca e recomeca o
+    # estudo inteiro no novo ambiente.
+    #
+    # SERVICO PAGO: se a execucao exigir nova recarga de creditos, PARE e avise
+    # antes de iniciar a carga completa.
+    backend_xgboost_principal: vast_rtx4090
+    backend_xgboost_contingencia: colab_a100
+    tolerancia_reprodutibilidade_max_abs: 1.0e-10
+
+    # Seed por estudo, derivada de seed_base + model + target + horizon + window
+    # por SHA-256. NAO usar hash() nativo do Python: ele nao e identificador
+    # persistente entre ambientes nem entre execucoes.
+    derivacao_seed: sha256
+
+    refit_final:
+      dados: train_mais_validation
+      early_stopping: false
+      n_estimators_de: best_iteration_mais_um
+
+    # Falha operacional nao vira resultado ausente em silencio. Estudo que
+    # acumular 3 trials falhos por causa operacional para e reporta.
+    max_trials_falhos_por_estudo: 3
+  # FINALISTAS DO ARTIGO — congelado em 2026-09-09, ANTES de qualquer resultado
+  # da Fase 4. Selecionar por TEST e depois testar no mesmo TEST e circular: o 17
+  # mediria a significancia de uma superioridade que a propria selecao garantiu.
+  # E o 17 deve TESTAR uma selecao definida, nunca CRIAR retrospectivamente o
+  # conjunto que depois sera explicado.
+  #
+  # Tres, e nao um: a VALIDATION separa nitidamente um grupo de tres familias das
+  # demais (mean_rank 1,96 / 2,26 / 2,31 contra 4,45 do quarto), mas nao separa os
+  # tres entre si. Escolher so o primeiro converteria uma diferenca pequena dentro
+  # do grupo superior numa decisao binaria forte demais. Com tres, o 15 responde
+  # uma pergunta melhor: a explicacao e coerente tambem ENTRE arquiteturas de
+  # boosting competitivas? Convergencia fortalece; divergencia tambem e resultado.
+  #
+  # sd_rank NAO entra na regra de ordenacao: e informativo para caracterizar
+  # estabilidade, mas nao e necessario, e a cascata ja usada e auditada basta.
+  criterios_selecao_finalistas:
+    fonte: validation_12
+    granularidade: global
+    numero_finalistas: 3
+    criterio_primario: mean_rank
+    desempate: [median_rank, n_rank1_desc, lexical]
+    finalistas: [xgboost, catboost, lightgbm]
+    proibido: [test, 13_metricas_oos, inferencia_17]
+
+avaliacao:
+  metrica_principal: mse
+  metricas: [mae, mse, rmse, r2_oos, acerto_direcional, rankic]
+
+  # DECISOES QUE O 13 EXIGE E QUE OS DOCUMENTOS NORMATIVOS NAO FECHAM.
+  # A Arquitetura define QUAIS metricas e que o RankIC preserva a dimensao
+  # transversal por semana; nao define as quatro abaixo. Enquanto nulas, o 13
+  # para e reporta, em vez de fixar convencao no codigo.
+
+  # Correlacao de posto entre previsto e realizado no transversal da semana.
+  # spearman ou kendall. A Arquitetura cita Spearman para os rankings da RM06 e
+  # deixa Kendall "se previamente configurado" — nao estende a escolha ao RankIC
+  # da RM03, e as duas nao precisam coincidir.
+  rankic_metodo: spearman
+
+  # Minimo de fundos numa semana para o RankIC daquela semana ser calculado.
+  # Com poucos fundos a correlacao transversal fica degenerada e domina a media
+  # temporal. Semana abaixo do minimo NAO vira zero nem e descartada em silencio:
+  # entra em 13_rankic_semanal.parquet com rankic nulo e motivo declarado.
+  rankic_minimo_fundos: 10
+
+  # Minimo de previsoes OOS para uma metrica ser reportada, por celula
+  # target x horizon x window x model. Abaixo disso a metrica sai nula com motivo,
+  # e nao um numero que parece valido. Vai para a coluna n_minimo de
+  # 13_definicao_metricas.csv.
+  n_minimo_por_metrica: 30
+
+  # Acerto direcional precisa de regra para empate — y_true == 0 ou y_pred == 0.
+  # excluir_zeros, contar_como_acerto ou contar_como_erro. A escolha muda a base
+  # de calculo e o valor, e nao ha convencao unica na literatura.
+  acerto_direcional_tratamento_zero: excluir_zeros
+
+  # R2_OOS e calculado contra a referencia ja congelada em
+  # modelos.referencia_principal (media_historica_train_global), usando as
+  # previsoes que o 11 produziu para ela. NAO e decisao nova: e consequencia da
+  # referencia principal fechada em 2026-09-03.
+  r2_oos_referencia: modelos.referencia_principal
+
+inferencia:
+  # CONGELADA EM 09/09/2026, antes de qualquer execucao do 17.
+  #
+  # ESCOPO. A pergunta inferencial principal e se cada modelo admissivel melhora
+  # a REFERENCIA congelada, nao se todos os modelos diferem entre si. Todos
+  # contra todos daria 780 hipoteses e responderia uma pergunta mais ampla que o
+  # artigo nao faz, inflando a multiplicidade sem funcao central. Resultados
+  # modelo-contra-modelo ficam DESCRITIVOS na RM03; inferencia par-a-par entre
+  # finalistas, se vier a ser necessaria, sera familia SECUNDARIA declarada em
+  # separado, nunca misturada as 120 primarias.
+  escopo_comparacoes: contra_referencia_principal
+  referencia: media_historica_train_global
+  # 12 modelos admissiveis nao-referencia x 2 targets x 5 horizontes
+  n_hipoteses_primarias: 120
+
+  # UNIDADE TEMPORAL INFERENCIAL = SEMANA. Aplicar DM as centenas de milhares de
+  # linhas FII x semana como se fossem uma serie temporal seria pseudorreplicacao:
+  # milhares de observacoes tratadas como temporalmente independentes. Para cada
+  # modelo x referencia x target x horizonte, monta-se primeiro o diferencial
+  #     d_t = media transversal entre FIIs [ erro_modelo^2 - erro_referencia^2 ]
+  # no suporte PAREADO daquela semana, e so entao se concatenam cronologicamente
+  # as janelas OOS, exigindo semana duplicada = 0 e ordem temporal estrita.
+  unidade_temporal: semana
+  diferencial: media_transversal_semanal_perda_quadratica_suporte_pareado
+  exigir_semana_duplicada_zero: true
+  exigir_ordem_temporal_estrita: true
+
+  # DM na variante Harvey-Leybourne-Newbold como PRINCIPAL. O DM nao corrigido
+  # fica como diagnostico. Retornos multi-horizonte se sobrepoem e induzem
+  # autocorrelacao no diferencial; a correcao HLN foi proposta exatamente para o
+  # comportamento do teste de igualdade de MSE nessas condicoes.
+  dm_variante_principal: harvey_leybourne_newbold
+  dm_variante_diagnostico: diebold_mariano_sem_correcao
+
+  # NEWEY-WEST com lag explicito, nunca implicito. O piso h-1 vem da sobreposicao
+  # dos retornos de h passos a frente.
+  newey_west:
+    kernel: bartlett
+    lag_minimo: horizonte_menos_um
+    lag_regra: max(horizonte_menos_um, lag_automatico)
+
+  # METODO e FAMILIA sao decisoes cientificas DISTINTAS e ambas alteram
+  # p_adjusted. A familia define o conjunto de hipoteses dentro do qual a
+  # correcao e aplicada. Com escopo contra-referencia, cada familia tem 12
+  # hipoteses e ha 10 familias.
+  #
+  # Holm controla FWER como Bonferroni, e uniformemente mais poderoso e nao
+  # exige independencia entre os testes. target_x_horizonte porque as afirmacoes
+  # do artigo sao POR HORIZONTE: juntar horizontes numa familia unica corrigiria
+  # uma afirmacao com evidencia de outra pergunta.
+  correcao_multiplas_comparacoes:
+    metodo: holm
+    familia: target_x_horizonte
+    n_familias: 10
+    n_hipoteses_por_familia: 12
+  nivel_confianca: 0.95
+
+  # BOOTSTRAP sobre a serie semanal d_t, NUNCA sobre linhas FII x semana.
+  # Stationary bootstrap de Politis-Romano, criado para observacoes fracamente
+  # dependentes, com blocos aleatorios de observacoes consecutivas. Comprimento
+  # do bloco por selecao automatica de Politis-White, com piso no horizonte;
+  # falha numerica do seletor cai para o piso e e REGISTRADA, nunca silenciosa.
+  bootstrap_metodo: stationary
+  bootstrap_block_length_method: politis_white_automatic
+  bootstrap_block_length_piso: horizonte
+  bootstrap_block_length_fallback: horizonte
+  bootstrap_replicacoes: 10000
+
+  # A dependencia forte pode prejudicar o comportamento do DM. A autocorrelacao
+  # de d_t e AUDITADA e reportada, nao presumida.
+  auditar_autocorrelacao_de_dt: true
+
+explicabilidade:
+  # K FIXO, congelado em 2026-09-09. Conjuntos de tamanho variavel contaminam o
+  # proprio Jaccard, que depende do tamanho dos conjuntos comparados: K
+  # proporcional daria 22 features numa celula e 57 noutra, e a estabilidade
+  # deixaria de ser comparavel entre celulas. Restricao dura: K <= 217, o minimo
+  # de features ativas observado.
+  #
+  # top_k NAO seleciona features do modelo, NAO retreina, NAO altera previsao.
+  # Define apenas o conjunto usado nas metricas de estabilidade do 16.
+  top_k: 20
+  # Sensibilidade, NAO alternativas para escolher o resultado mais conveniente. A
+  # interpretacao principal permanece K=20; 10 e 50 servem so para verificar se a
+  # conclusao muda materialmente. K fixo DENTRO de cada analise: Jaccard de K=10
+  # so se compara com K=10, nunca agregado com os outros.
+  top_k_sensibilidade: [10, 50]
+  top_k_ordenacao: shap_absoluto_agregado_conforme_contrato_do_15
+  top_k_desempate_no_corte: identificacao_canonica_da_feature
+
+# ---------------------------------------------------------------------------
+# APRESENTACAO
+# Precisao integral ate o script 19; arredondamento apenas em 20 e 21.
+apresentacao:
+  precisao_csv_cientifico: integral
+  arredondamento: somente_scripts_20_21
+  figuras:
+    formato: pdf
+    largura_cm: 16

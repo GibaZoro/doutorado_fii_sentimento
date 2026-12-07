@@ -1,0 +1,134 @@
+# CD07b - fontes da fase 1 (indice de manchetes). Revisao 1.0.1, 26/11/2026.
+# Proposta aprovada: PROPOSTA_CD07b_coleta_portais_v2.md ("aprovado", 20/11/2026 16h45).
+# Revisao 1.0.1 aprovada: PROPOSTA_CD07b_rev101_ajustes_fase1.md ("ok", 26/11/2026 18h41), com F1a e F2a.
+#
+# contato: e-mail que vai na identificacao do coletor (user-agent). OBRIGATORIO e escolhido pelo usuario.
+#          Enquanto estiver vazio, o script nao faz nenhum pedido aos sites.
+# intervalo_min_s: pausa minima entre pedidos ao mesmo dominio. Se o robots.txt pedir mais (Crawl-delay),
+#                  vale o maior valor.
+# Para cada fonte:
+#   apis:      lista de posts da tag de FIIs pela API publica do WordPress (F1a). "tag_id" e "tag_slug" foram
+#              conferidos em 26/11/2026 (diagnostico em registros/2026-11-26/diag_cd07b_r2/); o script confere
+#              os dois antes de ler os posts. "padrao_artigo" so marca os links fora do padrao (nao exclui).
+#   listagens: paginas de tag ou secao de FIIs, mantidas como conferencia da API (V-N9b). "escopo" e o seletor CSS
+#              da lista principal: so os links dentro dele contam (menu, barra lateral e rodape ficam de fora); se o
+#              seletor nao achar nada, a coleta do portal para. "pagina" e o modelo da pagina N; "padrao_paginas"
+#              acha os numeros de pagina nos links; "padrao_artigo" diz quais links sao noticias; "min_hifens"
+#              descarta enderecos curtos demais para serem noticia (secoes, categorias).
+#   sitemaps:  indices de sitemap. "filhos" escolhe os sitemaps de posts; "filhos_mensais" (grupos de ano e mes)
+#              escolhe os sitemaps mensais, so os da janela do painel (F2a); relevancia "fii" guarda so enderecos com
+#              ticker ou termo de FII.
+#   exemplos_sim / exemplos_nao: enderecos reais conferidos em 20/11 e 26/11/2026; o --self-test verifica que o
+#              padrao aceita os primeiros e recusa os segundos.
+
+versao_config: 2
+contato: ""
+intervalo_min_s: 5
+
+fontes:
+  - id: suno
+    dominio: www.suno.com.br
+    ativo: true
+    apis:
+      - nome: api_tag_fundos_imobiliarios_fiis
+        tipo: wp_posts_tag
+        base: "https://www.suno.com.br/noticias/wp-json/wp/v2/"
+        tag_id: 315
+        tag_slug: fundos-imobiliarios-fiis
+        por_pagina: 100
+        tema_fii: true
+        padrao_artigo: '^https://www\.suno\.com\.br/noticias/(?!tags/|page/|autor/|autores/|categoria/|categorias/|colunistas?/)[a-z0-9-]+/$'
+        min_hifens: 3
+    listagens:
+      - nome: tag_fundos_imobiliarios_fiis
+        url: "https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/"
+        pagina: "{url}page/{n}/"
+        padrao_paginas: '/noticias/tags/fundos-imobiliarios-fiis/page/(\d+)/'
+        escopo: "div.cardsPage__listCard"
+        padrao_artigo: '^https://www\.suno\.com\.br/noticias/(?!tags/|page/|autor/|autores/|categoria/|categorias/|colunistas?/)[a-z0-9-]+/$'
+        min_hifens: 3
+        tema_fii: true
+        max_paginas: 2000
+        exemplos_sim:
+          - "https://www.suno.com.br/noticias/trxf11-simulacao-renda-mensal-500/"
+          - "https://www.suno.com.br/noticias/cnes11-sem-dividendos-novembro-quarto-mes-seguido/"
+          - "https://www.suno.com.br/noticias/hglg11-compra-fatia-imovel-itupeva-aluguel-2027/"
+        exemplos_nao:
+          - "https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/"
+          - "https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/page/2/"
+    sitemaps:
+      - nome: noticias
+        url: "https://www.suno.com.br/noticias/sitemap_index.xml"
+        filhos: '(?:post|noticia|noticias|news)-sitemap\d*\.xml'
+        padrao_artigo: '^https://www\.suno\.com\.br/noticias/(?!tags/|page/|autor/|autores/|categoria/|categorias/|colunistas?/)[a-z0-9-]+/$'
+        min_hifens: 3
+        relevancia: fii
+
+  - id: infomoney
+    dominio: www.infomoney.com.br
+    ativo: true
+    apis:
+      - nome: api_tag_fundos_imobiliarios
+        tipo: wp_posts_tag
+        base: "https://www.infomoney.com.br/wp-json/wp/v2/"
+        tag_id: 615
+        tag_slug: fundos-imobiliarios
+        por_pagina: 100
+        tema_fii: true
+        padrao_artigo: '^https://www\.infomoney\.com\.br/(?!tudo-sobre/|autor/|page/|colunistas/|guias/|cotacoes/|ferramentas/)(?:[a-z0-9-]+/){1,2}[a-z0-9-]+/$'
+        min_hifens: 3
+    # Sem listagem HTML: a pagina "tudo sobre fundos imobiliarios" e um guia com 7 cartoes, o resto carrega por
+    # JavaScript e a pagina 2 repete os mesmos cartoes (diagnostico de 26/11/2026). A lista da tag vem da API.
+    listagens: []
+    sitemaps:
+      - nome: posts_mensais
+        url: "https://www.infomoney.com.br/sitemap_index.xml"
+        filhos_mensais: 'msm-post-sitemap-(\d{4})-(\d{2})\.xml'
+        so_janela: true
+        padrao_artigo: '^https://www\.infomoney\.com\.br/(?!tudo-sobre/|autor/|page/|colunistas/|guias/|cotacoes/|ferramentas/)(?:[a-z0-9-]+/){1,2}[a-z0-9-]+/$'
+        min_hifens: 3
+        relevancia: fii
+        exemplos_sim:
+          - "https://www.infomoney.com.br/onde-investir/estrangeiros-volume-negociado-fiis-b3/"
+          - "https://www.infomoney.com.br/onde-investir/fii-pmll11-negocia-venda-de-participacao-em-shopping-no-recife-por-r-45-milhoes/"
+        exemplos_nao:
+          - "https://www.infomoney.com.br/tudo-sobre/fundos-imobiliarios/"
+          - "https://www.infomoney.com.br/onde-investir/"
+
+  - id: moneytimes
+    dominio: www.moneytimes.com.br
+    ativo: true
+    apis:
+      - nome: api_tag_fundos_imobiliarios
+        tipo: wp_posts_tag
+        base: "https://www.moneytimes.com.br/wp-json/wp/v2/"
+        tag_id: 129168
+        tag_slug: fundos-imobiliarios
+        por_pagina: 100
+        tema_fii: true
+        padrao_artigo: '^https://www\.moneytimes\.com\.br/(?!tag/|page/|autor/|categoria/|category/|wp-|tempo-real-|central-de-|plantao-de-noticias)[a-z0-9-]+/$'
+        min_hifens: 3
+    listagens:
+      - nome: tag_fundos_imobiliarios
+        url: "https://www.moneytimes.com.br/tag/fundos-imobiliarios/"
+        pagina: "{url}page/{n}/"
+        padrao_paginas: '/tag/fundos-imobiliarios/page/(\d+)/'
+        escopo: "main .news-list"
+        padrao_artigo: '^https://www\.moneytimes\.com\.br/(?!tag/|page/|autor/|categoria/|category/|wp-|tempo-real-|central-de-|plantao-de-noticias)[a-z0-9-]+/$'
+        min_hifens: 3
+        tema_fii: true
+        max_paginas: 2000
+        exemplos_sim:
+          - "https://www.moneytimes.com.br/maior-fii-de-energia-renovavel-vai-recomprar-ate-10-das-proprias-cotas-veja-o-porque-igdl/"
+          - "https://www.moneytimes.com.br/fii-encerra-disputa-judicial-e-tera-impacto-negativo-de-r-265-por-cota-ifix-se-recupera-jcav/"
+          - "https://www.moneytimes.com.br/fundo-imobiliario-quer-negociar-ativos-ligados-a-propria-gestora-e-convoca-cotistas-para-decidir-igdl/"
+        exemplos_nao:
+          - "https://www.moneytimes.com.br/tag/fundos-imobiliarios/"
+          - "https://www.moneytimes.com.br/tag/fundos-imobiliarios/page/2/"
+          - "https://www.moneytimes.com.br/mercados/"
+          - "https://www.moneytimes.com.br/central-de-fundos-imobiliarios/"
+          - "https://www.moneytimes.com.br/tempo-real-26-11-2026-davs/"
+          - "https://www.moneytimes.com.br/plantao-de-noticias-da-b3/"
+    # Sem sitemap: em 26/11/2026 o sitemap_index.xml declarado no robots.txt redirecionava (301, Yoast) para a pagina
+    # inicial e o news-sitemap.xml declarado respondia 404 (diagnostico em registros/2026-11-26/diag_cd07b/).
+    sitemaps: []

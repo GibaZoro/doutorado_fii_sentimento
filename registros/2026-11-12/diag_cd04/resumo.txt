@@ -1,0 +1,19 @@
+originais: 4604 | atribuidos: 4582 | nao atribuidos: 22
+formatos (atribuidos): {"pdf": 4576, "xml": 6}
+classe_diag (atribuidos): {"TEXTO": 4356, "TEXTO_SUSPEITO": 59, "MISTO": 41, "SEM_TEXTO": 120, "XML": 6}
+paginas por PDF: mediana 3.0 | p95 27 | max 722 | total 37686
+tempo de perfil por PDF (pdfium): mediana 0.015s
+
+por categoria: n | paginas mediana | chars/pag mediana | TEXTO | MISTO | SEM_TEXTO | SUSPEITO | ERRO
+  Assembleia: 998 | 2.0 | 1916.0 | 910 | 11 | 76 | 1 | 0
+  Atos de Deliberação do Administrador: 149 | 6 | 2317 | 130 | 1 | 17 | 1 | 0
+  Aviso aos Cotistas: 245 | 1 | 866 | 244 | 1 | 0 | 0 | 0
+  Comunicado ao Mercado: 507 | 2 | 1752 | 497 | 3 | 7 | 0 | 0
+  Fato Relevante: 508 | 2.0 | 1845.0 | 501 | 2 | 5 | 0 | 0
+  Outras Informações: 448 | 1.0 | 2734.0 | 400 | 2 | 0 | 40 | 0
+  Relatórios: 1727 | 12 | 1499.0 | 1674 | 21 | 15 | 17 | 0
+
+SEM_TEXTO por ano: {"2016": 9, "2017": 7, "2018": 19, "2019": 24, "2020": 12, "2021": 3, "2022": 18, "2023": 11, "2024": 10, "2025": 6, "2026": 1}
+produtores mais frequentes: [["Microsoft® Word para Microsoft 365", 873], ["Microsoft® PowerPoint® para Microsoft 365", 697], ["Microsoft® PowerPoint® for Microsoft 365", 332], ["Microsoft® Word 2010", 303], ["Microsoft: Print To PDF", 269], ["Microsoft® Word for Microsoft 365", 217], ["Microsoft® Word 2016", 212], ["Microsoft® Excel® para Microsoft 365", 154], ["PDF Printer / www.bullzip.com / FPG / Freeware Edition (max 10 users)", 125], ["Microsoft® Word para Office 365", 112], ["iLovePDF", 100], ["Microsoft® Excel® for Microsoft 365", 69]]
+erros de abertura: 0 []
+XML: [[317660, "Outras Informações", "FormularioPerfil", 6973], [333405, "Outras Informações", "FormularioPerfil", 7817], [342010, "Outras Informações", "FormularioPerfil", 5296], [398091, "Outras Informações", "FormularioPerfil", 7670], [450907, "Outras Informações", "FormularioPerfil", 7892], [712583, "Outras Informações", "FormularioPerfil", 4321]]

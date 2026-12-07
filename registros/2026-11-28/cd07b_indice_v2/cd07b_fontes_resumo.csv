@@ -1,0 +1,20 @@
+fonte,dominio,robots_status,crawl_delay_s,intervalo_usado_s,pedidos,status_http,parada,itens_indice,itens_relevantes,itens_com_fii,itens_setoriais,data_publicacao_min,data_publicacao_max,datas_por_origem,bytes_baixados
+fiis,fiis.com.br,200,,5.0,131,"{""200"": 131}",,11148,11148,9304,1844,2018-10-08,2026-08-10,"{""api_wp"": 11148}",4430266
+daytradebrasil,daytradebrasil.com.br,200,,5.0,31,"{""200"": 31}",,2882,2882,398,2484,2021-03-19,2026-07-10,"{""api_wp"": 2882}",1047763
+monitordomercado,monitordomercado.com.br,200,,5.0,168,"{""200"": 86, ""301"": 1, ""500"": 81}",,236,236,9,227,,,"{""sitemap_lastmod"": 236}",137205774
+fundsexplorer,www.fundsexplorer.com.br,200,,5.0,19,"{""200"": 19}",,1476,1476,1304,172,2025-09-25,2026-08-10,"{""api_wp"": 1476}",603582
+orionresearch,orionresearch.com.br,200,,5.0,12,"{""200"": 12}",,967,967,757,210,2023-11-07,2026-08-10,"{""api_wp"": 967}",345093
+capitalizo,capitalizo.com.br,200,,5.0,17,"{""200"": 17}",,817,817,0,817,2021-04-01,2026-08-04,"{""api_wp"": 817}",442445
+investnews,investnews.com.br,200,,5.0,345,"{""200"": 340, ""429"": 5}",,252,252,37,215,2020-01-16,2026-08-05,"{""api_wp"": 252}",12353365
+nordesteinvesting,nordesteinvesting.com.br,200,,5.0,11,"{""200"": 11}",,648,648,466,182,2023-07-13,2026-08-10,"{""api_wp"": 648}",256984
+exame,exame.com,200,,5.0,17,"{""200"": 9, ""308"": 8}",,615,615,22,593,2010-10-10,2026-08-06,"{""api_wp"": 615}",211485
+empiricus,www.empiricus.com.br,200,,5.0,16,"{""200"": 16}",,559,559,348,211,,,"{""sitemap_lastmod"": 559}",5360015
+nordinvestimentos,www.nordinvestimentos.com.br,200,,5.0,2,"{""200"": 2}",,431,431,192,239,,,"{""sitemap_lastmod"": 431}",1180917
+bpmoney,bpmoney.com.br,200,,5.0,7,"{""200"": 7}",,411,411,145,266,2021-06-15,2026-08-08,"{""api_wp"": 411}",142643
+clubefiinews,clubefiinews.com.br,404_sem_restricao,,5.0,2,"{""200"": 1, ""404"": 1}",,1491,1491,1059,432,2026-11-26,2026-11-27,"{""sitemap_lastmod"": 1488, ""sitemap_news"": 3}",458312
+mercadohoje,mercadohoje.uai.com.br,200,,5.0,8,"{""200"": 8}",,305,305,4,301,2022-02-15,2026-08-10,"{""api_wp"": 305}",112148
+borainvestir,borainvestir.b3.com.br,200,,5.0,14,"{""200"": 13, ""301"": 1}",,202,202,0,202,,,"{""sitemap_lastmod"": 202}",2999051
+guiadoinvestidor,guiadoinvestidor.com.br,200,,5.0,4,"{""200"": 4}",,191,191,25,166,2018-06-20,2026-07-08,"{""api_wp"": 191}",70774
+capitalist,capitalist.com.br,200,,5.0,6,"{""200"": 6}",,166,166,6,160,2020-08-04,2026-06-15,"{""api_wp"": 166}",82427
+forbes,forbes.com.br,200,,5.0,4,"{""200"": 4}",,125,125,33,92,2018-06-13,2026-08-06,"{""api_wp"": 125}",47525
+neofeed,neofeed.com.br,200,,5.0,5,"{""200"": 5}",,100,100,2,98,2020-07-15,2026-07-20,"{""api_wp"": 100}",43092

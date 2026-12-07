@@ -1,0 +1,46 @@
+CD07b_v1 1.2.0 - fase 2, extrair - 2026-11-30T10:54:11+00:00
+duracao: 5.7 min
+
+situacao das 42484 paginas do plano: {'externo': 2, 'ok': 42315, 'pendente': 5, 'redirecionamentos_demais': 40, 'removida': 122}
+paginas extraidas: 42315
+caracteres por pagina: mediana 2446; p10 1307; p90 5072
+origem da data de publicacao: {'jsonld_artigo': 10811, 'htmldate_original': 30, 'api_wp': 31472, 'jsonld_outro': 2}
+janela pela data da pagina: {'dentro': 41298, 'depois': 1017}
+
+Marcas F4a por fonte (precisa de regra propria se marcadas > 10%):
+  acionista: extraidas 2731 de 2731; curto 7; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0026; paywall 0; fora da janela 0; conflito API x pagina 0
+  borainvestir: extraidas 202 de 202; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 43; conflito API x pagina 0
+  bpmoney: extraidas 411 de 411; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  capitalist: extraidas 166 de 166; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  capitalizo: extraidas 815 de 817; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  clicagoias: extraidas 184 de 184; curto 1; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0054; paywall 0; fora da janela 0; conflito API x pagina 0
+  clubefiinews: extraidas 1484 de 1488; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 139; conflito API x pagina 0
+  daytradebrasil: extraidas 2882 de 2882; curto 96; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0333; paywall 0; fora da janela 0; conflito API x pagina 0
+  empiricus: extraidas 559 de 559; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 17; conflito API x pagina 0
+  exame: extraidas 453 de 615; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 1
+  fiis: extraidas 11148 de 11148; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  forbes: extraidas 125 de 125; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  fundsexplorer: extraidas 1476 de 1476; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  guiadoinvestidor: extraidas 191 de 191; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  infomoney: extraidas 3304 de 3304; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 7; conflito API x pagina 0
+  investidor10: extraidas 1098 de 1099; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 121; conflito API x pagina 0
+  investnews: extraidas 252 de 252; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  mercadohoje: extraidas 305 de 305; curto 0; sem titulo 0; sem data 0; trecho repetido 254; marcadas 0.8328 -> REGRA PROPRIA; paywall 0; fora da janela 0; conflito API x pagina 0
+  moneytimes: extraidas 3858 de 3858; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 1
+  monitordomercado: extraidas 236 de 236; curto 1; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0042; paywall 0; fora da janela 3; conflito API x pagina 0
+  neofeed: extraidas 100 de 100; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  nordesteinvesting: extraidas 648 de 648; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  nordinvestimentos: extraidas 431 de 431; curto 1; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0023; paywall 0; fora da janela 15; conflito API x pagina 0
+  orionresearch: extraidas 967 de 967; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 0; conflito API x pagina 0
+  statusinvest: extraidas 1896 de 1896; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 463; conflito API x pagina 0
+  suno: extraidas 6393 de 6393; curto 0; sem titulo 0; sem data 0; trecho repetido 0; marcadas 0.0; paywall 0; fora da janela 209; conflito API x pagina 1
+
+V-N7 (integridade; limiar 100%):
+  registro_warc_response: 42315 de 42315; aprovada: 1
+  uri_do_warc_igual_url_final: 42315 de 42315; aprovada: 1
+  sha256_original_igual_diario: 42315 de 42315; aprovada: 1
+  sha256_texto_reproduzido: 42315 de 42315; aprovada: 1
+  extracao_deterministica_amostra: 50 de 50; aprovada: 1
+  paginas_do_plano_com_situacao: 42484 de 42484; aprovada: 1
+
+Portao G2: V-N6 (conferencia do usuario), V-N2 e V-N7 antes de qualquer uso no CD02.

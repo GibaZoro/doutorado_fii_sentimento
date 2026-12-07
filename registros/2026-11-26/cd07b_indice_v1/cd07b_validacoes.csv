@@ -1,0 +1,9 @@
+validacao,fonte,item,n,n_ok,proporcao,limiar,aprovada
+V-N9a,suno,api_tag_fundos_imobiliarios_fiis,4731,4731,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9b,suno,itens_html_na_api,4543,4543,1.0,>= 0.99,1
+V-N9b,suno,datas_no_minuto,4543,4516,0.9941,>= 0.99,1
+V-N9a,infomoney,api_tag_fundos_imobiliarios,3194,3194,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9c,infomoney,mes_sitemap_x_api,2220,2220,1.0,>= 0.99,1
+V-N9a,moneytimes,api_tag_fundos_imobiliarios,4065,4065,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9b,moneytimes,itens_html_na_api,4062,4062,1.0,>= 0.99,1
+V-N9b,moneytimes,datas_no_minuto,0,0,,>= 0.99,

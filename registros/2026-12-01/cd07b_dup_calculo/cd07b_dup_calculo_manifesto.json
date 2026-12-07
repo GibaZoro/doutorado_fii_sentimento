@@ -1,0 +1,101 @@
+{
+ "criado_em_utc": "2026-12-01T23:10:23+00:00",
+ "entrada": {
+  "fora_da_janela": 1017,
+  "janelas": [
+   "dentro",
+   "sem_data"
+  ],
+  "paginas": 41298,
+  "pasta": "data/text_corpus/staging/cd07b_textos_v5",
+  "sem_data": 0,
+  "sha256": {
+   "manifesto": "48f79c16af1855d3e90fe2868f5a0e8a8bd213eff87bf1cac4131b080e12cdab",
+   "meta": "032f5479400ee3b287f95ed174b11385f2ccb56605eb677a71b56dbcde912b3f",
+   "parquet": "12ff99e52bdab848267e7f2962ad4dd9e1f079af53dc20e1fadcee0cea03699e"
+  },
+  "urls_sem_texto_no_parquet": 0
+ },
+ "estatisticas": {
+  "candidatos": 22921,
+  "lote": "comparar",
+  "paginas": 41298,
+  "pares_piso": 16240,
+  "por_limiar": {
+   "principal": {
+    "050": {
+     "abaixo_com_digitos": 692,
+     "outra_fonte": 872,
+     "paginas_mesmo_lote": 55,
+     "pares_mesmo_lote": 55,
+     "quase_dup": 2103
+    },
+    "070": {
+     "abaixo_com_digitos": 169,
+     "outra_fonte": 660,
+     "paginas_mesmo_lote": 53,
+     "pares_mesmo_lote": 53,
+     "quase_dup": 1079
+    }
+   },
+   "secundario": {
+    "050": {
+     "abaixo_com_digitos": 2,
+     "outra_fonte": 0,
+     "paginas_mesmo_lote": 1,
+     "pares_mesmo_lote": 1,
+     "quase_dup": 141
+    },
+    "070": {
+     "abaixo_com_digitos": 1,
+     "outra_fonte": 0,
+     "paginas_mesmo_lote": 1,
+     "pares_mesmo_lote": 1,
+     "quase_dup": 103
+    }
+   },
+   "video": {
+    "050": {
+     "abaixo_com_digitos": 3,
+     "outra_fonte": 0,
+     "paginas_mesmo_lote": 1,
+     "pares_mesmo_lote": 1,
+     "quase_dup": 471
+    },
+    "070": {
+     "abaixo_com_digitos": 13,
+     "outra_fonte": 0,
+     "paginas_mesmo_lote": 1,
+     "pares_mesmo_lote": 1,
+     "quase_dup": 380
+    }
+   }
+  },
+  "sem_texto": 19
+ },
+ "etapa": "S calcular",
+ "outputs_sha256": {
+  "cd07b_dup_paginas.csv": "42268fbf63a60bc88e572fdbbd673903f094c4fce7e800cac28dd86bcd76ca10",
+  "cd07b_dup_pares.csv": "7664038504e59e59fa6c72d071170f0585737cf012d490d2591e2b424cb5abf7",
+  "cd07b_dup_resumo.txt": "940a4c5033ed36fb5cf3d37e9e7d82f68c5d2e969d6b9923e1e234c8b6906466"
+ },
+ "parametros": {
+  "limiares": [
+   0.5,
+   0.7
+  ],
+  "lote": "comparar",
+  "lsh_faixas": 32,
+  "lsh_linhas": 4,
+  "minhash_funcoes": 128,
+  "normalizacao": "NFKC, minusculas, digitos -> 0",
+  "piso_pares": 0.3,
+  "por_escopo": true,
+  "semente_minhash": 20261201,
+  "shingle_palavras": 5,
+  "texto": "corpo (sem titulo)"
+ },
+ "proposta": "claude/proposta_paralelo_vn3_copia_dup_v1.md, item S; ok em 01/12/2026, 10h18 (S1 + S2a)",
+ "script_sha256": "35cbdab9c5bbd4fd4ca293fae8c15b6d990077205bc591b5d935e2d4ad0feca4",
+ "versao": "1.0.0"
+}

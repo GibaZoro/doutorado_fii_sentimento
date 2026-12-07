@@ -1,0 +1,15 @@
+V-N3' 1.0.0 - validacao das datas declaradas (pre-registro CD07b v2, secao 5)
+Amostra: 200 noticias (semente 20261202); coleta terminada em 2026-12-02T06:58:54-03:00
+Classes: confirma 63, tardia 99, sem evidencia 38, incompleto 0
+Criterio (entre as com evidencia): 63 de 162 = 0.389; Wilson 95% 0.317 a 0.466; exige >= 0.90 e Wilson inferior >= 0.85
+V-N3': REPROVADA
+Descritivo:
+  pior caso (sem evidencia e incompletas contadas como falha): 63 de 200 = 0.315; Wilson 0.255 a 0.382
+  ponderado por fonte x ano (entre as com evidencia): 0.413
+  sem data de atualizacao: 14 de 29 = 0.483
+  evidencia antes da data declarada (mais de 1 dia): 1
+  evidencia pela propria URL (E1): 151; por listagem (E2): 11
+  T - data declarada: mediana 23.9 d, p10 0.0 d, p90 433.8 d
+  titulo na captura mais antiga (E1): nao 15, sim 146
+  pedidos: {'rede': 15, 'cache': 642, 'falhas': 0, '429': 0}
+Regra pre-registrada: a analise principal usa so as noticias com evidencia, datadas por ela.

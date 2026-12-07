@@ -1,0 +1,3 @@
+53
+diferenca em relacao ao freeze de 27/11 (DuckDB), so para registro:
+nenhuma

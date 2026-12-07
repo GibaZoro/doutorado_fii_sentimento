@@ -1,0 +1,28 @@
+CD07b duplicatas 1.1.0 - calcular (lote: comparar; regra S4b: so entre fontes diferentes)
+Entrada: data/text_corpus/staging/cd07b_textos_v5 (meta 032f5479400e, parquet 12ff99e52bda)
+Paginas no corpus: 41.298; sem texto (fora da comparacao): 19; fora da janela: 1.017; sem data: 0
+Candidatos do LSH: 22.921; maior balde: 67; pares com Jaccard >= 0,3: 16.240
+Chance de um par virar candidato (LSH 32 x 4): J 0,3: 0,229; J 0,4: 0,564; J 0,5: 0,873; J 0,6: 0,988; J 0,7: 1,000; J 0,8: 1,000
+Escopo principal: 37.601 paginas
+  limiar 0,5: 890 quase duplicatas (2,37%); mesma fonte da original 19, outra fonte 871; dias ate a original: mediana 0,48, p90 1,76, maximo 1043,1
+    pares no mesmo instante com J >= 0,5: 55 (55 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,5: 15
+    por fonte: nordesteinvesting 495, fiis 183, suno 83, borainvestir 31, bpmoney 25, orionresearch 22, moneytimes 21, investnews 6, empiricus 4, statusinvest 4, acionista 3, forbes 3, exame 2, fundsexplorer 2, infomoney 2, capitalist 1, guiadoinvestidor 1, investidor10 1, monitordomercado 1
+  limiar 0,7: 665 quase duplicatas (1,77%); mesma fonte da original 5, outra fonte 660; dias ate a original: mediana 0,51, p90 1,03, maximo 33,1
+    pares no mesmo instante com J >= 0,7: 53 (53 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,7: 3
+    por fonte: nordesteinvesting 484, fiis 71, suno 28, borainvestir 26, bpmoney 24, moneytimes 13, empiricus 4, investnews 3, orionresearch 3, acionista 2, infomoney 2, capitalist 1, exame 1, forbes 1, fundsexplorer 1, guiadoinvestidor 1
+Escopo secundario: 1.067 paginas
+  limiar 0,5: 0 quase duplicatas (0,00%); mesma fonte da original 0, outra fonte 0; dias ate a original: mediana nan, p90 nan, maximo nan
+    pares no mesmo instante com J >= 0,5: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,5: 0
+  limiar 0,7: 0 quase duplicatas (0,00%); mesma fonte da original 0, outra fonte 0; dias ate a original: mediana nan, p90 nan, maximo nan
+    pares no mesmo instante com J >= 0,7: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,7: 0
+Escopo video: 2.630 paginas
+  limiar 0,5: 0 quase duplicatas (0,00%); mesma fonte da original 0, outra fonte 0; dias ate a original: mediana nan, p90 nan, maximo nan
+    pares no mesmo instante com J >= 0,5: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,5: 0
+  limiar 0,7: 0 quase duplicatas (0,00%); mesma fonte da original 0, outra fonte 0; dias ate a original: mediana nan, p90 nan, maximo nan
+    pares no mesmo instante com J >= 0,7: 1 (1 paginas) - comparados
+    marcadas cuja semelhanca com os numeros originais (sem trocar digitos) fica abaixo de 0,7: 0

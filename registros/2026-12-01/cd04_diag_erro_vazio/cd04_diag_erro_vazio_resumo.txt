@@ -1,0 +1,35 @@
+CD04 - diagnostico dos documentos ERRO e VAZIO 1.0.0 (so leitura; nenhum texto de documento sai daqui)
+Publicacoes: data/text_corpus/registry/cd04_v3 (67.635 documentos) e data/text_corpus/registry/cd04_v4 (67.635), conferidas pelos manifestos
+Documentos diagnosticados: ERRO 44, VAZIO 7 (total 51); os mesmos nas duas publicacoes
+OCR de teste: tesseract por | tinta: pixel < 128 a 72 dpi, pagina com tinta se >= 0,001
+
+Motivo do ERRO na cd04_v3:
+  PDFIUM: 44
+  (VAZIO): 7
+
+Diagnostico (classe da cd04_v3 entre parenteses) e caminho de recuperacao:
+  OUTRO_FORMATO_SEM_TEXTO_LIDO: 35 (ERRO 35) -> sem leitor neste diagnostico; relatar como limitacao
+  TINTA_SEM_TEXTO_OCR_LE: 7 (VAZIO 7) -> OCR das paginas numa revisao do CD04 (o desenho tem letras)
+  OUTRO_FORMATO_COM_TEXTO: 5 (ERRO 5) -> extrator proprio do formato numa revisao do CD04
+  PDF_CORROMPIDO: 4 (ERRO 4) -> sem recuperacao: nenhum leitor abre
+
+Tipo real pelo conteudo: vazio_0_bytes 29, pdf 11, desconhecido 5, texto 4, docx 2
+  extensao diferente do conteudo: .pdf com texto 4, .pdf com docx 2, .pdf com vazio_0_bytes 29, .pdf com desconhecido 5
+
+Categoria do documento no FNET:
+  Relatórios / Relatório Gerencial: 13
+  Aviso aos Cotistas / -: 10
+  Comunicado ao Mercado / Outros Comunicados Não Considerados Fatos Relevantes: 7
+  Assembleia / AGE: 6
+  Fato Relevante / -: 5
+  Relatórios / Outros Relatórios: 2
+  Atos de Deliberação do Administrador / Instrumento Particular de Alteração do Regulamento: 2
+  Assembleia / AGO: 2
+  Assembleia / AGO/E: 1
+  Outras Informações / Outros Documentos: 1
+  Atos de Deliberação do Administrador / Instrumento Particular de Emissão de Cotas: 1
+  Comunicado ao Mercado / Esclarecimentos de consulta B3 / CVM: 1
+
+FIIs afetados: 36; mais documentos num FII: 4 | anos de entrega: 2017 a 2026
+Com caminho de recuperacao (estimativa deste diagnostico): 12 de 51
+Nada foi alterado no CD04 nem em data/.

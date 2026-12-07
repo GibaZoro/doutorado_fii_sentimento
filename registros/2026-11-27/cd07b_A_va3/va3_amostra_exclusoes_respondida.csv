@@ -1,0 +1,21 @@
+n,host,criterio,motivo,concorda
+1,tapology.com,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",sim
+2,colegioanaliafranco.com.br,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,sim
+3,celebracaoparamentos.com.br,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",sim
+4,agorarn.com.br,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),sim
+5,realestate.patria.com,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",sim
+6,rbrasset.com.br,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",sim
+7,paulopes.com.br,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",sim
+8,bndes.gov.br,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,sim
+9,itatiaia.com.br,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),sim
+10,parana.pr.gov.br,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,sim
+11,chart.fundsexplorer.com.br,C1,"subdomínio técnico (homologação, desenvolvimento ou gráfico) de outro host da lista; não é veículo à parte",sim
+12,universoreligioso.com.br,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",sim
+13,garimpodeouro.com.br,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",sim
+14,tudojoias.com.br,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",sim
+15,local10.com,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",sim
+16,barrettmedia.com,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",sim
+17,creativejoias.com.br,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",sim
+18,inl.int,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",sim
+19,rnp.br,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",sim
+20,santacrisbiju.com.br,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",sim

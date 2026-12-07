@@ -1,0 +1,34 @@
+CD07b_v1 1.2.0 - fase 2, coletar - sessao 20261129T125415Z
+duracao: 15.52 h; interrompida: nao
+
+[acionista.com.br] passada 1: 2731 de 2731 paginas; {'ok': 2731}; parada: nao
+[borainvestir.b3.com.br] passada 1: 202 de 202 paginas; {'ok': 202}; parada: nao
+[bpmoney.com.br] passada 1: 411 de 411 paginas; {'ok': 411}; parada: nao
+[capitalist.com.br] passada 1: 166 de 166 paginas; {'ok': 166}; parada: nao
+[capitalizo.com.br] passada 1: 817 de 817 paginas; {'externo': 2, 'ok': 815}; parada: nao
+[clicagoias.com.br] passada 1: 184 de 184 paginas; {'ok': 184}; parada: nao
+[daytradebrasil.com.br] passada 1: 2882 de 2882 paginas; {'ok': 2882}; parada: nao
+[exame.com] passada 1: 615 de 615 paginas; {'falha': 4, 'ok': 453, 'redirecionamentos_demais': 40, 'removida': 118}; parada: nao
+[fiis.com.br] passada 1: 11148 de 11148 paginas; {'ok': 11148}; parada: nao
+[forbes.com.br] passada 1: 125 de 125 paginas; {'ok': 125}; parada: nao
+[guiadoinvestidor.com.br] passada 1: 191 de 191 paginas; {'ok': 191}; parada: nao
+[investidor10.com.br] passada 1: 1099 de 1099 paginas; {'falha': 1, 'ok': 1098}; parada: nao
+[investnews.com.br] passada 1: 252 de 252 paginas; {'ok': 252}; parada: nao
+[mercadohoje.uai.com.br] passada 1: 305 de 305 paginas; {'ok': 305}; parada: nao
+[monitordomercado.com.br] passada 1: 236 de 236 paginas; {'ok': 236}; parada: nao
+[neofeed.com.br] passada 1: 100 de 100 paginas; {'ok': 100}; parada: nao
+[nordesteinvesting.com.br] passada 1: 648 de 648 paginas; {'ok': 648}; parada: nao
+[orionresearch.com.br] passada 1: 967 de 967 paginas; {'ok': 967}; parada: nao
+[statusinvest.com.br] passada 1: 1896 de 1896 paginas; {'ok': 1896}; parada: nao
+[www.clubefiinews.com.br] passada 1: 1488 de 1488 paginas; {'ok': 1484, 'removida': 4}; parada: nao
+[www.empiricus.com.br] passada 1: 559 de 559 paginas; {'ok': 559}; parada: nao
+[www.fundsexplorer.com.br] passada 1: 1476 de 1476 paginas; {'ok': 1476}; parada: nao
+[www.infomoney.com.br] passada 1: 3304 de 3304 paginas; {'ok': 3304}; parada: nao
+[www.moneytimes.com.br] passada 1: 3858 de 3858 paginas; {'ok': 3858}; parada: nao
+[www.nordinvestimentos.com.br] passada 1: 431 de 431 paginas; {'ok': 431}; parada: nao
+[www.suno.com.br] passada 1: 6393 de 6393 paginas; {'ok': 6393}; parada: nao
+
+nesta sessao: {'externo': 2, 'falha': 5, 'ok': 42315, 'redirecionamentos_demais': 40, 'removida': 122}
+situacao acumulada das 42484 paginas do plano: {'externo': 2, 'falha': 5, 'ok': 42315, 'redirecionamentos_demais': 40, 'removida': 122}
+  exame.com: 4 paginas abertas; passada 2 pode continuar agora
+  investidor10.com.br: 1 paginas abertas; passada 2 pode continuar agora

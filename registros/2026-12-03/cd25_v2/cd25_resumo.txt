@@ -1,0 +1,14 @@
+CD25 1.1.1 - vinculo aos 346 FIIs (FNET pelo CNPJ; noticias pelo codigo e, a parte, pelo nome)
+Reproducao do sorteio do CD06: APROVADA | noticias 37419 (CD06 37419) | com frase elegivel 30523 (CD06 30523) | frases 164197 (CD06 164197) | sorteadas 250 de 250
+  falhas: nenhuma
+  a retirada dos invisiveis muda as frases elegiveis de 551 noticias
+FNET: 67635 documentos; 67635 vinculos de emissor (CNPJ); 0 documentos sem FII; 14469296 unidades ligadas ao emissor; Z4a: 90581 pares documento-FII citado (129911 unidades, sem sentimento)
+Noticias: 42315 paginas (principal 38618, video 2630, secundario 1067)
+  nivel 1 (codigo): 157121 vinculos pagina-FII; 193596 frases elegiveis
+  nivel 2 (nome, fora da contagem): 1645 vinculos; nomes usados 1458, excluidos por serem de mais de um fundo 2; sem letra ou com menos de 4 caracteres (NM1a) 1 (RBVA11: '59')
+  so depois de tirar os invisiveis: 1 codigos no titulo e 0 no corpo; paginas com invisiveis 631
+  variantes (12, 13, 14) que nao ligam: 954; fracionarios (F): 0; codigos fora dos 346: 58927
+  contagem principal (nivel 1, escopo principal, dentro da janela do painel, sem as 80 'nao e noticia'): 151795 vinculos em 31685 paginas; fora da janela do fundo (Z5a): 135; quase duplicatas (S4b): 1900
+  relevancia (descritiva): codigo no titulo 26051; no primeiro paragrafo 20405; 3 ou mais mencoes 35580
+  frases elegiveis com mais de um fundo: 40724 de 189086
+Janelas dos fundos (Z5a): 92 de 346 abertas para tras (primeira entrega antes de 01/07/2016)

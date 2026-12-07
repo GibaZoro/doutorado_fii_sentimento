@@ -1,0 +1,21 @@
+{
+ "amostra_sha256": "9d2234309443eed89d75af20008c094321911e917502fd5ba2e8f2723d3d4a89",
+ "auditoria_manifesto_sha256": "5409499261700ad672cc729b6fc96130514595244f0d1d2cea28fe2ddfcb9b88",
+ "calculo_manifesto_sha256": "27e75dff088d44cdbda955522523ecb4b8404fc1c2a260b1c30f711a97415507",
+ "criado_em_utc": "2026-12-01T23:56:35+00:00",
+ "criterio": 0.9,
+ "etapa": "S2a avaliar",
+ "incerto": "conta como nao",
+ "limiar": null,
+ "lote": "comparar",
+ "observacoes_so_no_wsl": true,
+ "outputs_sha256": {
+  "cd07b_dup_auditoria_respostas.csv": "e1186bdd7a1628d598e92ea903c84059055a900b3e7e5a5927d8b9b3897be9f8",
+  "cd07b_dup_auditoria_resultado.csv": "d7965b8dea2135cc81a5265584498ee17a5a70384aa371006b1acb41f6dcfec4",
+  "cd07b_dup_resumo.txt": "0e3a0c00800e7c0328b4805e63d5f7d40a0fc4d7feb574d6c5c5f8ccd46ccff1"
+ },
+ "rotulos_sha256": "73ec067e854221f5bc41b2b5efe2ec592cffb5709310073bb2d2f74f90fb44be",
+ "s2a_aprovada": false,
+ "script_sha256": "35cbdab9c5bbd4fd4ca293fae8c15b6d990077205bc591b5d935e2d4ad0feca4",
+ "versao": "1.0.0"
+}

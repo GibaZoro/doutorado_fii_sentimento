@@ -1,0 +1,7 @@
+"validacao","item","n","n_ok","proporcao","limiar","aprovada","detalhe"
+"V-E2","paginas_lidas_sem_erro","42315","42315","1.0","1.0","1",""
+"V-E2","original_do_warc_igual_v1","42315","42315","1.0","1.0","1",""
+"V-E2","ve2a_sem_regra_texto_v2_igual_v1_menos_molde","36447","36447","1.0","1.0","1","fontes sem regra de site e paginas das 5 fontes sem regra aplicada"
+"V-E2","ve2b_reextracao_sem_regra_igual_v1_texto","6014","6014","1.0","1.0","1","capitalizo, daytradebrasil, investidor10, investnews, orionresearch"
+"V-E2","ve2b_reextracao_sem_regra_igual_v1_titulo","6014","6014","1.0","1.0","1",""
+"V-E2","extracao_deterministica_amostra","50","50","1.0","1.0","1","semente 20261139"

@@ -1,0 +1,18 @@
+V-N2 - precisao do vinculo noticia-fundo (CD25 1.0.0)
+
+Cada item mostra uma noticia (titulo, inicio do texto e a frase onde o fundo aparece, com o codigo ou o nome
+destacado) e o fundo ligado a ela. Duas perguntas:
+
+P1. Este texto fala deste fundo?  (criterio pre-registrado)
+  CORRETO   o texto fala do fundo indicado, mesmo que de passagem (numa lista, numa tabela, num ranking)
+  ERRADO    o codigo ou o nome nao se refere a este fundo (outro ativo, outra empresa, codigo de exemplo...)
+  INCERTO   so em duvida real, com observacao; conta como nao correto
+  Criterio: CORRETO >= 0,95 e limite inferior de Wilson >= 0,90, nos 200 vinculos por codigo.
+
+P2. O fundo e o assunto principal da noticia?  (descritiva, fora do criterio)
+  SIM       a noticia e sobre este fundo (ou sobre ele e mais um ou dois)
+  NAO       o fundo aparece de passagem (resumo de varios fundos, lista, comparacao)
+  INCERTO   so em duvida real
+
+Os itens marcados como "nome" (30) sao vinculos pelo nome do fundo, sem o codigo: so descritivos.
+Atalhos: 1 a 3 respondem a P1; 4 a 6 respondem a P2; setas mudam de item. O progresso fica salvo no navegador.

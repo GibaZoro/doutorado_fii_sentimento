@@ -1,0 +1,6 @@
+im_sitemap_index status=200 tipo=text/xml; charset=UTF-8 bytes=57497 redir=
+im_tudo_sobre status=200 tipo=text/html; charset=UTF-8 bytes=409847 redir=
+mt_sitemap_index status=301 tipo=text/html; charset=UTF-8 bytes=0 redir=https://www.moneytimes.com.br/
+mt_news_sitemap status=404 tipo=text/html; charset=UTF-8 bytes=62123 redir=
+mt_tag_p1 status=200 tipo=text/html; charset=UTF-8 bytes=95947 redir=
+mt_tag_p6 status=200 tipo=text/html; charset=UTF-8 bytes=89863 redir=

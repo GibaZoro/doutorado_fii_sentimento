@@ -1,0 +1,30 @@
+{
+  "ambiente": {
+    "python": "3.12.3"
+  },
+  "aprovacao": "G1a, ok 28/11/2026 11h48",
+  "contato_sha256": "100cbed55e2a1507836002c283e69dceee6290ca93c30ba1a3dc8458992a44a9",
+  "entradas_sha256": {
+    "manifesto_r4c": "8eb500890d25fd62db4a3a2a8ac3613179b8756c2beb9c5dde9bb84cfda5227b",
+    "r4c_amostra_urls.csv": "7cb1023447a6d11ee2e664e811c0faad4674fb0ea9550cf57ba6d3fa3d4fb79e",
+    "r4c_hosts.csv": "e6ca6fedf2a8bbdab160b4f4612315b0678af3cec22c776b4d2094c6cf64be60"
+  },
+  "fim_utc": "2026-11-28T14:52:23+00:00",
+  "hosts": [
+    "economia.estadao.com.br",
+    "investidor10.com.br"
+  ],
+  "inicio_utc": "2026-11-28T14:51:43+00:00",
+  "outputs_sha256": {
+    "c2_capturas.csv": "4cab0e9bba502a06539b194778f6e784243af64a618d6ac18a4fda5d3fab08e1",
+    "c2_hosts.csv": "e656788310e2178c7d2fcc194cb890a12f1cc09786d75708e13c374dfce3200e",
+    "c2_noticias.csv": "aab7ede68a46c24e99c6d3cbea9b246497f62d10d118aeb4243595ab0225ec32",
+    "warc/estadao.com.br.warc.gz": "a10a2319a68dfcdddab66c1668190522288d95772ad5c574e7a4ff64bd250fb3",
+    "warc/investidor10.com.br.warc.gz": "f43fd0636d294c2d5889d35f9c7a779dd453da27f895ef13156a6d58c7a8011f"
+  },
+  "r4c_sha256": "fc309ff5936aff2013b2012fc78781197464da8efc09ad3fa4c4edebe32925cb",
+  "regra": "plano noticias3 do r4c (3 URLs sorteadas com semente fixa entre as contadas)",
+  "revisao_script": "1.0.0",
+  "script_sha256": "1d51fb1f09c033e451860cc0887d7efa6b4f3609d1c582f23b32da322e4369a0",
+  "versao": "CD07b_A_conferir_c2"
+}

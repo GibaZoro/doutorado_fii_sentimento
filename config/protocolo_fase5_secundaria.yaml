@@ -1,0 +1,675 @@
+# =============================================================================
+# PROTOCOLO DE ANÁLISE SECUNDÁRIA — FASE 5
+#
+# Aberto em 10/09/2026, DEPOIS do fechamento formal da Fase 4
+# (archive/CONGELAMENTO_FASE4_20260910.json).
+#
+# NATUREZA: PÓS-HOC E SECUNDÁRIA. Nada aqui foi pré-especificado antes de ver os
+# resultados da Fase 4, e o texto do artigo tem de dizer isso. Esta declaração
+# existe para que a distinção sobreviva à redação: o que é pré-registrado é a
+# Fase 4; o que é motivado pelos resultados é esta camada.
+#
+# NÃO REABRE as Fases 1 a 4 e NÃO sobrescreve nenhum produto delas. O
+# congelamento científico (config.yaml: congelado = true) permanece intacto: as
+# análises abaixo consomem previsões, métricas e agregados JÁ GRAVADOS.
+#
+# PROIBIÇÕES EXPLÍCITAS, decididas pelo orientador em 10/09/2026:
+#   - não treinar nenhum modelo novo
+#   - não mudar horizonte
+#   - não mudar target
+#   - não refazer tuning
+#   - não procurar significância
+# Estender o espaço de busca depois de ver os resultados destruiria exatamente o
+# que torna o desenho auditável.
+#
+# CONVENÇÃO DO PROJETO: decisão metodológica não decidida entra como `null` e o
+# script FALHA em vez de assumir um padrão. Nenhum `null` abaixo pode virar
+# heurística no código.
+# =============================================================================
+
+protocolo:
+  nome: fase5_analise_secundaria
+  aberto_em: '2026-09-10'
+  pre_especificado: false
+  motivado_por: resultados da Fase 4
+  reabre_congelamento: false
+  reabre_fases_1_a_4: false
+  sobrescreve_produtos_das_fases_1_a_4: false
+  camada: secundária, datada depois do fechamento da Fase 4
+  ordem_unica_registrada_em: >-
+    "Especificação metodológica para construção dos resultados.md", seção 21,
+    anexada em 10/09/2026 sem alterar as seções 1 a 20
+  namespace:
+    S01-Fase 5: sensibilidade ao benchmark
+    S02-Fase 5: inferência formal do RankIC
+    S03-Fase 5: decomposição nível x dispersão x ordenação
+    S04-Fase 5: SHAP x utilidade preditiva por ablation
+    S05-Fase 5: zero-padding e top-K (FORA da linha crítica)
+    S06-Fase 5: sensibilidade da conclusão ao protocolo publicado
+  ordem_de_execucao: [ETAPA 0, S03, S01, S02, S04, S06]
+  s05_fora_da_linha_critica: true
+  cada_produto_fecha_antes_do_seguinte: true
+
+  proibicoes:
+    treinar_modelo_novo: false
+    mudar_horizonte: false
+    mudar_target: false
+    refazer_tuning: false
+    buscar_significancia: false
+
+# -----------------------------------------------------------------------------
+# ITEM 1 — HARMONIZAÇÃO DOS BENCHMARKS
+#
+# A conclusão "ML prevê retornos" pode depender de qual benchmark define
+# sucesso. O R²_OOS do projeto usa a média histórica fora da amostra como
+# referência; parte da literatura usa previsão zero, cujo denominador é a soma
+# dos retornos ao quadrado. São grandezas diferentes com o mesmo nome.
+# Responde-se com as previsões que JÁ existem — nenhum ajuste novo.
+# -----------------------------------------------------------------------------
+item_1_harmonizacao_benchmarks:
+  status: DECIDIDO           # três pendências fechadas pelo orientador em 10/09/2026
+  formula_r2_oos_zero: '1 - soma((y - y_hat)^2) / soma(y^2)'
+  benchmarks:
+    - retorno_zero
+    - media_historica_train_global
+    - media_historica_train_por_fii
+    - ifix_lag_h
+  nao_criar_benchmark_novo: true
+  usa_apenas_previsoes_existentes: true
+
+  unidade_de_agregacao:
+    principal: modelo x target x horizonte x benchmark
+    chave_observacional: FII x semana
+    proibido: >-
+      media dos R2 das janelas. R2 e nao linear: primeiro constroi-se o suporte
+      OOS, depois calcula-se o SSE. Media de razoes nao e a razao das somas.
+
+  suporte:
+    SUPORTE_PRINCIPAL: >-
+      intersecao, DENTRO de cada modelo x target x horizonte, das observacoes
+      validas de y, da predicao do modelo e das predicoes dos QUATRO benchmarks
+    razao: >-
+      METODOLOGICAMENTE CRUCIAL. Se cada benchmark usar suporte diferente, uma
+      mudanca no R2 podera decorrer tanto da REFERENCIA quanto da AMOSTRA, e
+      contaminaria exatamente a pergunta de benchmark sensitivity.
+    diagnostico_secundario: SUPORTE_MAXIMO_PAREADO_POR_BENCHMARK
+    diagnostico_nao_e_analise_principal: true
+    fallback: PROIBIDO
+
+  inferencia: false
+  natureza: DESCRITIVA_SECUNDARIA
+  razao_de_nao_inferir: >-
+    ja existe inferencia primaria rigorosa no 17-Fase 4 contra a referencia
+    principal. Aqui se demonstra se a CLASSIFICACAO APARENTE de desempenho muda
+    com a definicao do benchmark, nao se abrem mais quatro familias de testes
+    depois de observar os resultados.
+  linguagem_permitida:
+    'R2 > 0': menor SSE que o benchmark naquele suporte
+    'R2 = 0': mesmo SSE
+    'R2 < 0': maior SSE que o benchmark
+  linguagem_proibida:
+    - superior estatisticamente
+    - significativamente melhor
+  fonte_das_afirmacoes_inferenciais: 17-Fase 4
+
+  celulas_inadmissiveis:
+    n_minimo_por_metrica: 30          # criterio ja congelado na Fase 2
+    estados:
+      OK: suporte suficiente e denominador positivo
+      SUPORTE_COMUM_INSUFICIENTE: n_obs_suporte_principal < 30
+      DENOMINADOR_ZERO: 'soma(y - yhat_benchmark)^2 = 0 -> R2 = NaN'
+      NAO_FINITO: falha de integridade se surgir depois da filtragem declarada
+      REFERENCIA: 'modelo == benchmark -> R2 = 0, linha preservada'
+    epsilon_para_fabricar_denominador: PROIBIDO
+    eliminar_celula_em_silencio: PROIBIDO
+    referencia_conta_na_proporcao_de_vitorias: false
+
+  produtos_derivados:
+    - sign_matrix          # modelo x celula x benchmark -> NEGATIVO | ZERO | POSITIVO
+    - sign_transition      # ex.: R2_zero > 0 mas R2_media_historica < 0
+    - ranking_sensitivity  # quanto o ranking dos modelos muda ao mudar o benchmark
+
+  trava_contra_o_piso_ex_post: >-
+    NAO chamar o 0,514% derivado da Tabela 11 de Leow e Lindenthal de "piso
+    gratuito" nem de benchmark valido. Uma constante igual a media REALIZADA do
+    proprio periodo de teste seria EX POST. O que o nosso desenho tem de valido e
+    a media_historica_train_global, construida so com informacao anterior. O
+    contraste limpo e "benchmark zero versus benchmark historico EX ANTE", nao
+    "zero versus media realizada ex post".
+
+# -----------------------------------------------------------------------------
+# ITEM 2 — INFERÊNCIA FORMAL DO RankIC
+#
+# Hoje só é lícito escrever "observou-se RankIC predominantemente positivo".
+# Para escrever "há previsibilidade transversal" é preciso inferência.
+#
+# A direção positiva JÁ FOI OBSERVADA. Por isso o teste é BILATERAL e o sinal é
+# reportado: escolher agora um teste unilateral na direção já vista seria
+# construir a hipótese depois do resultado.
+#
+# Testar TODAS as células elegíveis, não só as melhores.
+# -----------------------------------------------------------------------------
+item_2_inferencia_rankic:
+  status: FECHADO            # tecnica e metodologicamente, em 10/09/2026
+  calibracao_nula:
+    rejeicoes: 6/60
+    taxa_observada: 0.10
+    conclusao: INCONCLUSIVA_POR_BAIXO_NUMERO_DE_REPLICACOES
+    razao: >-
+      com 60 replicas o erro Monte Carlo e grande e 5% permanece compativel com
+      6 rejeicoes. NAO autoriza dizer que o tamanho real e 10%, nem que as 30
+      rejeicoes sejam "limite superior".
+    impacto_sobre_p_values_reais: nenhum
+    impacto_sobre_holm: nenhum
+    recalibracao: nenhuma
+    aumentar_simulacoes_agora: false
+    razao_de_nao_aumentar: >-
+      comecaria outra rodada de auditoria sem evidencia de defeito
+  claim_final: >-
+    Statistically detectable cross-sectional ranking information is present in a
+    subset of FORECASTING SPECIFICATIONS, concentrated at the one-week horizon,
+    despite little or no aggregate squared-error improvement relative to strong
+    benchmarks.
+  por_que_specifications_e_nao_ml_models: >-
+    entre os melhores por numero de rejeicoes esta a media_historica_train_por_fii,
+    que nao e modelo de aprendizado. Chamar o conjunto de "machine-learning
+    models" atribuiria a ML um resultado que uma referencia tambem produz.
+  estrutura_temporal_e_parte_do_resultado: '18/20 em h=1 e 0/20 em h=26'
+           # sete pendências fechadas pelo orientador em 10/09/2026
+  fonte: 13_rankic_semanal.parquet (séries semanais já gravadas)
+  natureza: POS_HOC_CONFIRMATORIA_SECUNDARIA
+  escopo: todas as 100 células elegíveis já existentes (10 modelos x 2 targets x 5 horizontes)
+  lateralidade: bilateral
+  reporta_sinal: true
+  estimando: média temporal do RankIC semanal
+  mediana: descritiva, nunca estimando
+
+  proibicoes:
+    selecionar_so_modelos_com_rankic_positivo: false
+    excluir_celula_por_magnitude_do_efeito: false
+    teste_unilateral: false
+
+  # 1 - MÉTODO
+  metodo_principal: teste da média com erro-padrão Newey-West/HAC
+  reutiliza_motor_do_17: true
+  razao_do_reuso: >-
+    não introduzir graus de liberdade novos depois de observar o RankIC. O motor
+    do 17-Fase 4 já foi validado; criar outra regra automática aqui seria uma
+    escolha feita com o resultado à vista.
+  kernel: Bartlett
+  lag_automatico: exatamente a regra já implementada e testada no 17-Fase 4
+  lag_final: max(horizonte - 1, lag_automatico)
+  criar_outra_regra_automatica: false
+  robustez: stationary bootstrap da média temporal do RankIC
+
+  # 2 - FAMÍLIAS
+  definicao_das_familias: target x horizonte
+  n_familias: 10
+  n_hipoteses_por_familia_esperado: 10
+  n_hipoteses_total_esperado: 100
+  razao_da_familia: >-
+    responde à comparação conjunta dos modelos para a MESMA tarefa econômica.
+    Correção global das 100 responderia a outra pergunta.
+
+  # 3 - MULTIPLICIDADE
+  correcao_multiplicidade: Holm
+  fdr_como_principal: false
+  razao: controle FORTE do family-wise error, e as famílias são pequenas
+  corrigir_so_com_a_familia_completa: true
+
+  # 4 - SIGNIFICÂNCIA
+  alpha: 0.05
+  aplica_a: [newey_west, holm, bootstrap_confidence_interval]
+  ic_bootstrap: 0.95
+  niveis_10_ou_1_como_criterio_decisorio: false
+
+  # 5 - REPLICAÇÕES
+  n_replicacoes: 10000
+  razao: mesma escala já validada no 17-Fase 4
+  seed: determinística e registrada no manifesto
+
+  # 6 - COMPRIMENTO DE BLOCO
+  block_length_estimado: Politis-White automático
+  block_length_final: max(horizonte, block_length_estimado)
+  fallback_se_politis_white_falhar: block_length_final = horizonte, com fallback registrado
+  escolha_manual_apos_observar_autocorrelacao_ou_significancia: false
+
+  # 7 - SUPORTE MÍNIMO
+  n_semanas_validas_minimo: 30
+  rankic_semanal_minimo_de_fiis: 10        # critério congelado no 13-Fase 2
+  cascata_de_elegibilidade: >-
+    menos de 10 fundos na semana -> a semana NÃO entra na série;
+    menos de 30 semanas válidas na célula -> hipótese NÃO testável
+  fallback_para_limiar_menor: false
+
+  # TRAVA DE PLANEJAMENTO DA MULTIPLICIDADE
+  planejar_as_100_celulas_antes_de_calcular_p_values: true
+  estados_de_celula: [TESTAVEL, INELEGIVEL_SUPORTE_TEMPORAL]
+  familia_estruturalmente_completa: >-
+    quando as 10 células planejadas têm um dos dois estados. Holm é aplicado só
+    às TESTAVEL, mas a célula inelegível continua materializada e documentada:
+    não desaparece do denominador conceitual do planejamento.
+
+  diagnostico_descritivo:
+    - proporcao_semanas_rankic_positivo
+    - proporcao_semanas_rankic_zero
+    - proporcao_semanas_rankic_negativo
+  diagnostico_nao_e_teste: true
+
+  preflight:
+    celulas: [xgboost x retorno_total x h13, random_forest x retorno_preco x h4]
+    escolhidas_por: regra determinística, para exercitar modelos, targets e horizontes diferentes
+    nao_escolhidas_pelo_valor_observado: true
+
+  interpretacao_proibida:
+    frase: 'ML predicts FII returns'
+    razao: >-
+      o S02 testa INFORMAÇÃO TRANSVERSAL DE RANKING, não previsão correta do
+      nível do retorno. Mesmo que 70 ou 80 das 100 células sobrevivam ao Holm, a
+      frase continua proibida.
+  formulacao_permitida_se_sustentada: >-
+    The models contain statistically detectable cross-sectional ranking
+    information despite providing little or no improvement in aggregate
+    squared-error forecasting relative to strong benchmarks.
+
+# -----------------------------------------------------------------------------
+# ITEM 3 — DECOMPOSIÇÃO NÍVEL x ORDENAMENTO
+#
+# "Acertam a ordem e erram a escala" é hipótese interpretativa, não resultado.
+# Este item a demonstra ou a derruba, dando MECANISMO ao resultado nulo.
+#
+# DIAGNÓSTICO APENAS. Não recalibrar previsão: recalibrar seria produzir um
+# modelo novo depois de ver o erro.
+# -----------------------------------------------------------------------------
+item_3_decomposicao:
+  status: EXECUTADO
+  incidente_S03_I01: >-
+    o terceiro termo NAO e "ordenacao": mede desacordo por CORRELACAO LINEAR de
+    Pearson agrupada no painel. O RankIC e Spearman TRANSVERSAL SEMANAL - outra
+    grandeza, outro estimando, outra unidade - e permanece como dimensao
+    separada, jamais como termo. Corrigido na fonte e nos artefatos, com
+    max_abs_diferenca = 0, sem recalculo.
+  evidencia_de_encolhimento: >-
+    dispersion_ratio = sd_pred / sd_y < 1, e SO ela. calibration_slope < 1 NAO
+    serve: o slope e rho * sd_y/sd_pred e depende ao mesmo tempo da correlacao e
+    da razao de dispersoes.
+  natureza: diagnóstico pós-hoc sobre previsões existentes
+  recalibra_previsao: false
+  granularidade: janela x horizonte x modelo
+  medidas:
+    - vies_medio
+    - razao_sd_predicao_sobre_sd_realizado
+    - covariancia
+    - correlacao
+    - calibration_slope
+    - calibration_intercept
+    - decomposicao_do_mse
+
+# -----------------------------------------------------------------------------
+# ITEM 4 — CONCORDÂNCIA SHAP x ABLATION, ALINHADA
+#
+# O confronto tem de ser PAREADO. O 14-Fase 3 usa XGBoost como portador, logo
+# comparar a ablation do XGBoost com SHAP agregado das três finalistas mediria
+# discordância entre modelos, não entre conceitos.
+#
+# O contraste de REMOÇÃO é o limpo: âncora e alternativo referem-se ao mesmo
+# modelo FULL.
+# -----------------------------------------------------------------------------
+item_4_shap_versus_ablation:
+  status: DECIDIDO           # quatro pendências fechadas pelo orientador em 10/09/2026
+  familia: xgboost
+  razao_da_restricao: >-
+    XGBoost é o portador declarado do 14-Fase 3. Attribution e predictive utility
+    têm de ser comparadas DENTRO do mesmo carrier; misturar SHAP de CatBoost ou
+    LightGBM com ablation do XGBoost mediria discordância entre MODELOS.
+  desenho_principal: XGBoost FULL SHAP x XGBoost removal ablation
+  contraste: remocao
+
+  estatistica_de_concordancia: Spearman
+  unidade_de_analise: target x horizonte x janela
+  fonte_do_shap: 15_shap_janela.parquet     # e nao o global, pois a unidade tem janela
+
+  lado_esquerdo: 'S_bc = soma_{j in b} mean|SHAP_jc| / soma_j mean|SHAP_jc|'
+  lado_direito: 'U_bc = MSE(FULL_MINUS_b, c) - MSE(FULL, c)'
+  interpretacao_de_U: >-
+    U > 0 significa APENAS que retirar o bloco elevou o erro fora da amostra.
+    Linguagem causal é proibida.
+
+  tratamento_bloco_sem_feature_ativa:
+    estado: NAO_ESTIMAVEL_ESTRUTURAL
+    preservar_linha: true
+    excluir_do_calculo_de_concordancia: true
+    converter_para_zero: false
+  tratamento_ancora_vazia:
+    estado: NAO_ESTIMAVEL_ESTRUTURAL
+    preservar_linha: true
+    excluir_do_calculo_de_concordancia: true
+    converter_para_zero: false
+
+  DISTINCAO_CRITICA:
+    shap_share_zero_em_bloco_ATIVO: >-
+      resultado VÁLIDO — o modelo tinha o bloco disponível e não o usou. ENTRA
+      na análise.
+    bloco_sem_feature_ativa: >-
+      ausência estrutural — o bloco não existia na matriz daquela janela. NÃO
+      entra. Confundir os dois é a mesma família de erro do 16-I02.
+
+  minimo_blocos_estimaveis: 3
+  se_menos_de_tres: 'rho = NaN, status = SUPORTE_BLOCOS_INSUFICIENTE'
+
+  inferencia: false
+  razao_de_nao_inferir: >-
+    com até seis blocos por célula, p-values individuais seriam pouco úteis e
+    abririam uma nova família pós-hoc desnecessária.
+
+  top1_agreement:
+    definicao: >-
+      top_shap = TODOS os blocos empatados no maior SHAPShare;
+      top_utility = TODOS os blocos empatados no maior U;
+      concordancia = 1 se a interseção for não vazia
+    desempate_lexical: PROIBIDO
+    razao: não transformar empate científico em vencedor artificial
+
+  saida_principal:
+    - mediana_rho
+    - iqr_rho
+    - proporcao_rho_positivo
+    - proporcao_rho_negativo
+    - top1_agreement
+    - resultados_por_horizonte
+    - n_blocos_estimaveis_por_celula
+
+  contraste_de_adicao:
+    papel: análise complementar da utilidade informacional do bloco
+    misturar_na_correlacao_principal_com_shap: false
+    razao: >-
+      a comparação conceitualmente alinhada é SHAP do FULL contra deterioração ao
+      remover B do FULL
+
+# -----------------------------------------------------------------------------
+# ITEM 5 — GENERALIZAÇÃO DO PROBLEMA DE TOP-K (16-I02)
+#
+# REIVINDICAÇÃO CALIBRADA. O que está demonstrado é DISTORÇÃO neste experimento,
+# não inflação sistemática na literatura. Zero-padding não precisa sempre inflar
+# o Jaccard; conforme os zeros selecionados, distorce em outras direções.
+#
+# Caso analítico verificado numericamente em 10/09/2026: duas janelas com q < K
+# features não nulas, sem nenhuma em comum, e desempate determinístico que
+# escolhe os mesmos K-q zeros nas duas:
+#
+#     J_correto = 0        J_padded = (K - q) / (K + q)
+#
+#     K=50 q=5  -> 0,8182      K=20 q=5  -> 0,6000
+#     K=50 q=20 -> 0,4286      K=10 q=2  -> 0,6667
+#
+# Medido no corpus (K=20, 1.180 pares estimáveis): a tradução "o par típico
+# compartilha 1 de 20" vale SÓ nos 758 pares (64,2%) com k_effective = 20 dos
+# dois lados, e mesmo neles 241 pares (31,8%) não compartilham nenhuma feature.
+# Nos 422 pares restantes o Jaccard mediano é 0,0000.
+# -----------------------------------------------------------------------------
+item_5_generalizacao_topk:
+  status: decidido_parcialmente
+  reivindicacao: distorção demonstrada neste experimento
+  reivindicacao_proibida: inflação sistemática na literatura
+  caso_analitico_verificado: 'J_padded = (K - q) / (K + q) quando não há sobreposição entre as não nulas'
+  independente_do_mercado_brasileiro: true
+  # PENDENTES
+  grade_de_simulacao: null          # q/K, tamanho do universo, sobreposição verdadeira
+  n_replicacoes: null
+  datasets_externos: null
+  pertence_a_qual_artigo: null      # principal, ou segundo artigo metodológico
+  busca_bibliografica_sistematica_de_novidade: null   # exigida antes de reivindicar
+
+
+# =============================================================================
+# ANCORAGEM NA LITERATURA — cinco artigos lidos em 10/09/2026
+#
+# Cada item do protocolo passa a ter um interlocutor nomeado. Isto NÃO é uma
+# revisão bibliográfica: é o registro de qual afirmação de qual artigo cada
+# análise responde, para que a contribuição seja verificável e não retórica.
+# =============================================================================
+literatura:
+  leow_lindenthal_2025:
+    onde: Real Estate Economics 53(3):574-606
+    o_que_faz: 486 REITs dos EUA, 1990-2021, mensal, 863 preditores, 14 modelos
+    benchmark: 'previsão ZERO — R2_oos = 1 - soma((r - r_hat)^2) / soma(r^2)'
+    tuning: nenhum; hiperparâmetros default, declarado pelos autores como limite inferior
+    validacao: divisão única 50/50, refit anual, sem amostra de validação
+    inferencia_de_acuracia: ausente; sem Diebold-Mariano e sem correção de multiplicidade
+    xai: importância por zerar o preditor no treino; sem SHAP
+    resultado: R2_oos de 5,01% (NN1), 4,52% (ERT), 3,37% (ENet)
+    status_do_achado_da_tabela_11: >-
+      MOTIVAÇÃO EXPLORATÓRIA APENAS. Os números da Tabela 11 são arredondados;
+      esta conta NÃO pode ser usada como resultado científico. O resultado de
+      benchmark no NOSSO corpus é calculado exatamente no S01-Fase 5.
+    ACHADO_DERIVADO_DA_TABELA_11: >-
+      a Tabela 11 dá média 0,85% e desvio 11,83% dos retornos realizados. Logo
+      E[r^2] = 140,67 e uma previsão CONSTANTE igual à média incondicional
+      alcança R2_zero = 0,514%. Isso é MAIOR que os R2_zero reportados de OLS-2
+      (0,36%), OLS-3 (0,31%) e PCR (0,28%). Além disso o desvio das previsões é
+      de 0,15 a 2,14 contra 11,83 do realizado — razão de 1,3% a 18,1%. O
+      denominador soma(r^2) concede um piso gratuito a qualquer previsor que
+      apenas encolha para a média. NN1, com 5,01%, supera esse piso com folga;
+      três modelos não superam. A conta usa estatísticas descritivas da Tabela 11
+      como aproximação e precisa ser refeita sobre os dados dos autores antes de
+      ir ao texto.
+  jenett_nagl_nagl_price_schaefers_2025:
+    onde: Journal of Real Estate Finance and Economics 72:1-40
+    o_que_faz: 151 REITs, SEMANAL, 114.806 observações, 1991-2022, 24 variáveis, XGBoost
+    xai: SHAP + ALE, calculado sobre o conjunto de TREINO
+    benchmark: LASSO; os autores declaram que comparar com regressão tradicional não é o foco
+    estabilidade: >-
+      afirmam que nenhuma variável domina consistentemente e que a importância
+      varia no tempo, mas demonstram isso por inspeção visual — top-10 em quatro
+      subperíodos e séries anuais de dois agregados (macro x REIT-specific). Não
+      há métrica de estabilidade entre janelas, nem contabilidade de suporte,
+      nem inferência. A Tabela 4 traz Spearman, mas entre os drivers de RETORNO e
+      os de VOLATILIDADE, não entre janelas de tempo.
+    e_o_artigo_mais_proximo_do_nosso: true
+  habbab_kampouridis_papastylianou_2025:
+    onde: Artificial Intelligence Review 58:70
+    o_que_faz: 30 REITs mais 30 ações e 30 títulos; LR, SVR, kNN, XGBoost, LSTM; indicadores de análise técnica
+    alvo: PREÇO, não retorno
+    xai: SHAP e SAGE
+    observacao: >-
+      prever preço, série fortemente autocorrelacionada, torna a taxa de erro
+      pouco informativa sobre habilidade preditiva de retorno
+  goswami_uddin_2026:
+    onde: Annals of Operations Research 357:223-257
+    o_que_faz: 10.075 firmas, 166 preditores mais 3 fatores macro latentes, LR/RF/XTR/XGB/DNN
+    xai: SHAP confrontado com LOOM (leave-one-out, ao estilo de Gu et al. 2020)
+    ACHADO_QUE_ABRE_O_NOSSO_ITEM_4: >-
+      relatam que a importância por SHAP difere da obtida por LOOM, com beta e
+      roaq classificados como importantes pelo SHAP e não importantes pelo LOOM.
+      Chamam a diferença de leve e não a quantificam sistematicamente, não a
+      testam e não a organizam por blocos informacionais.
+  wu_wang_2024:
+    onde: Finance Research Letters 59:104837
+    o_que_faz: causalidade de Granger de Fourier em quantis, índice NAREIT, 1994-2019
+    resultado: GDP causa retorno de REIT em quase todos os quantis; índice acionário com efeito negativo; inflação esperada não significativa
+    limite: causalidade DENTRO da amostra, no nível do índice, sem previsão fora da amostra
+    por_que_importa: >-
+      o bloco M é o único que ajuda de forma consistente na nossa ablation.
+      Este artigo dá fundamento econômico ao bloco e, ao mesmo tempo, delimita o
+      que ele NÃO mostra: causalidade em quantis não é previsibilidade OOS.
+
+# -----------------------------------------------------------------------------
+# ITEM 6 — SENSIBILIDADE DA CONCLUSÃO AO PROTOCOLO DE AVALIAÇÃO
+#
+# A ideia mais forte que a leitura dos cinco artigos produziu.
+#
+# As previsões estão CONGELADAS. O que varia é só o protocolo com que se decide
+# se houve sucesso preditivo. Reproduzir sobre as MESMAS previsões o protocolo de
+# cada artigo — denominador, unidade de agregação, presença ou ausência de
+# inferência — e mostrar a que conclusão cada protocolo levaria.
+#
+# NÃO É BUSCA POR ESPECIFICAÇÃO FAVORÁVEL. O conjunto de protocolos é definido
+# pela literatura publicada, não escolhido por nós, e é fixado ANTES de rodar.
+# Nenhum protocolo é acrescentado depois de ver o resultado que produz.
+# -----------------------------------------------------------------------------
+item_6_sensibilidade_ao_protocolo:
+  status: decidido_parcialmente
+  previsoes: congeladas; nenhum ajuste novo
+  formulacao_correta: >-
+    aplicar às previsões congeladas SOMENTE os componentes de AVALIAÇÃO
+    exatamente harmonizáveis. NÃO dizer "reproduzir o protocolo de cada artigo":
+    não se reproduz o treinamento com hiperparâmetros default de Leow e
+    Lindenthal sem retreinar, e a formulação frouxa exporia o artigo a uma
+    crítica metodológica óbvia.
+  nao_emular_sobre_nossas_previsoes:
+    - tuning
+    - frequência de refit
+    - composição original das features
+    - target diferente
+  eixos_do_protocolo:
+    - denominador do R2 (zero x média histórica OOS)
+    - unidade de agregação (painel agrupado x célula)
+    - presença de inferência e de correção de multiplicidade
+    - tuning (default x orçamentado)
+    - desenho temporal (divisão única x walk-forward com embargo)
+  conjunto_de_protocolos: fixado pelos cinco artigos lidos, não pesquisado por nós
+  fixado_antes_de_rodar: true
+  proibido: acrescentar protocolo depois de ver o resultado que ele produz
+  assimetria_ja_observada: >-
+    nos nossos dados o retorno_zero tem R2_OOS mediano de +0,011 contra a média
+    histórica, ou seja ZERO vence a MÉDIA. Na amostra de Leow e Lindenthal a
+    conta da Tabela 11 indica o contrário, com a média vencendo o zero em 0,51
+    ponto percentual. A ordem dos dois benchmarks ingênuos parece inverter entre
+    os mercados, e isso é achado empírico, não apenas crítica metodológica.
+  # DECIDIDO em 10/09/2026. Os dois campos abaixo JÁ EXISTIAM como null; as
+  # decisões do orientador foram mapeadas semanticamente neles, sem criar uma
+  # terceira decisão só para acomodar o nome do campo.
+  quais_protocolos_reproduzir:
+    regra_de_inclusao_numerica: SOMENTE_REPRODUZIVEL_EXATAMENTE
+    por_estado_da_matriz_da_ETAPA_0:
+      REPRODUZIVEL_EXATAMENTE: pode gerar resultado numérico no S06
+      REPRODUZIVEL_PARCIALMENTE: documentar a diferença, NÃO emular
+      NAO_HARMONIZAVEL: documentar a diferença, NÃO calcular
+      INFORMACAO_INSUFICIENTE: NÃO calcular
+    cohen: fora da reprodução quantitativa
+    nunca_forcar_os_artigos_a_produzir_resultado_numerico: true
+
+  como_reportar_a_divergencia:
+    inferencia: false
+    nomenclatura_correta:
+      - evaluation-protocol harmonization
+      - sensitivity to published evaluation conventions
+    nomenclatura_proibida: replicação do artigo externo
+    pode_alterar_apenas:
+      - denominador do R2
+      - benchmark
+      - pooling
+      - métrica de erro
+    nao_pode_alterar:
+      - dados
+      - período
+      - target
+      - features
+      - modelo
+      - hiperparâmetros
+      - treinamento
+      - frequência de refit
+    DISTINCAO_EXIGIDA_PELO_S01:
+      sensibilidade_ao_benchmark: >-
+        DEMONSTRADA no nosso corpus — 49 de 130 células mudaram de sinal entre
+        referências
+      zero_versus_media_historica_global: >-
+        NÃO produziu essa sensibilidade — zero discordâncias de sinal nas 110
+        comparações pertinentes
+      consequencia: >-
+        o S06 NÃO deve tentar demonstrar que Leow e Lindenthal chegaram a outra
+        conclusão "porque usaram benchmark zero". O nosso próprio S01 rejeitou
+        essa explicação simples. Isso MELHORA o trabalho: não construímos uma
+        crítica retrospectiva aos autores.
+      formulacao_permitida: >-
+        Forecast conclusions were sensitive to benchmark choice, but this
+        sensitivity was not driven by the zero-return benchmark alone: zero and
+        the global historical-mean benchmark produced nearly identical
+        classifications, whereas fund-specific historical means and market-index
+        references materially changed the sign of out-of-sample R2.
+    invariancia_do_ranking:
+      onde_vai: método e auditoria
+      onde_NAO_vai: contribuição
+      razao: >-
+        não é achado empírico de estabilidade; é consequência matemática de uma
+        transformação monótona sobre suporte comum
+
+# -----------------------------------------------------------------------------
+# FORA DE ESCOPO — decidido em 10/09/2026
+# -----------------------------------------------------------------------------
+fora_de_escopo:
+  carteiras_long_short_por_rankic:
+    razao: >-
+      o desenho do mestrado termina em previsão, ablação e explicabilidade, e
+      alocação dinâmica está reservada ao doutorado. Trazer carteira para cá
+      queimaria a contribuição do doutorado para salvar um resultado que não
+      precisa ser salvo.
+
+# -----------------------------------------------------------------------------
+# DESTINO EDITORIAL — orientação, não decisão de código
+# -----------------------------------------------------------------------------
+destino_editorial:
+  tese: >-
+    predictive accuracy, cross-sectional ranking skill and explanation
+    reliability are distinct dimensions of machine-learning validity in
+    asset-return forecasting
+  primeira_tentativa: International Journal of Forecasting
+  nucleo_para_ijf: >-
+    strong benchmarks -> failure of level forecasting -> residual
+    cross-sectional skill -> instability of explanations
+  segundo_artigo_possivel: Expert Systems with Applications, se o item 5 se generalizar
+  contraste_contemporaneo: >-
+    Leow & Lindenthal (Real Estate Economics, 2025) — 486 REITs norte-americanos,
+    1990-2021, R2_OOS até 5,01% contra previsão zero. NÃO se afirma refutação:
+    mercado, frequência, features e benchmark diferem. Demonstra-se uma boundary
+    condition da generalização dos ganhos de ML em listed real estate.
+  verificar_antes_de_submeter:
+    - JIF no próprio JCR, não em agregadores
+    - busca sistemática de novidade do item 5
+
+# -----------------------------------------------------------------------------
+# PENDÊNCIA ESTRUTURAL
+# -----------------------------------------------------------------------------
+estrutura:
+  numeracao_dos_scripts_da_camada_secundaria: null   # onde entram no manifesto
+  declarados_no_contrato: false
+
+# -----------------------------------------------------------------------------
+# PENDÊNCIA BLOQUEANTE DA ETAPA 0
+# -----------------------------------------------------------------------------
+etapa_0_matriz_literatura:
+  produto: outputs/reports/fase5_matriz_literatura_protocolos.csv
+  sha256_registrado_antes_de_S01_a_S06: true
+  estados_por_elemento:
+    - REPRODUZIVEL_EXATAMENTE
+    - REPRODUZIVEL_PARCIALMENTE
+    - NAO_HARMONIZAVEL
+    - INFORMACAO_INSUFICIENTE
+  nao_completar_lacuna_por_conhecimento_geral: true
+  total_de_trabalhos: 6
+  com_documento_primario: 5
+  com_resumo_estruturado: 1
+  cohen_burinskas_fateye_2026:
+    status: MATERIAL_DISPONIVEL_COMO_RESUMO_FORNECIDO_PELO_USUARIO
+    bloqueia_fechamento_da_matriz: false
+    documento_primario_disponivel: false
+    fonte_secundaria_fornecida_pelo_usuario: true
+    restricao_de_extracao: SOMENTE_CONTEUDO_EXPLICITO_DO_RESUMO
+    source_type: USER_PROVIDED_STRUCTURED_SUMMARY
+    usable_for_matrix: true
+    proibido_inferir:
+      - formula
+      - numero de observacoes
+      - criterios de selecao
+      - especificacao ARDL nao descrita
+      - detalhes de robustez
+      - resultados de tabelas nao fornecidos
+    entra_no_S06: false
+    razao_de_nao_entrar_no_S06: >-
+      o protocolo de avaliacao completo nao e conhecido; usar Cohen no S06 como
+      se fosse conhecido inventaria a harmonizacao. Cohen sustenta a DISCUSSAO
+      do artigo principal, dialogando com o bloco M ser o unico que ajuda de
+      forma consistente na nossa ablation.
+    documento_primario_obtido_depois: >-
+      podera enriquecer a matriz bibliografica, mas NAO modifica retroativamente
+      os protocolos secundarios ja congelados

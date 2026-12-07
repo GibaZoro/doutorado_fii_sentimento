@@ -1,0 +1,7 @@
+host,evidencia,url,status_final,url_final,host_final,historico_no_dominio_atual
+exame.abril.com.br,evidencia_1,http://exame.abril.com.br/mercados/cotacoes-bovespa/fundos/ABCP11,host_inacessivel,http://exame.abril.com.br/mercados/cotacoes-bovespa/fundos/ABCP11,exame.abril.com.br,indeterminado
+exame.abril.com.br,evidencia_2,http://exame.abril.com.br/mercados/cotacoes-bovespa/fundos/BBRC11,host_inacessivel,http://exame.abril.com.br/mercados/cotacoes-bovespa/fundos/BBRC11,exame.abril.com.br,indeterminado
+sunoresearch.com.br,evidencia_1,https://www.sunoresearch.com.br/artigos/02-fundos-imobiliarios-que-sao-alternativa-renda-fixa/,200,https://www.suno.com.br/artigos/,www.suno.com.br,nao_redireciona_para_outra_pagina
+sunoresearch.com.br,evidencia_2,https://www.sunoresearch.com.br/artigos/2-fundos-imobiliarios-para-voce-superar-o-cdi/,200,https://www.suno.com.br/artigos/,www.suno.com.br,nao_redireciona_para_outra_pagina
+valor.com.br,evidencia_1,http://www.valor.com.br/empresas/3322504/fundos-imobiliarios-sofrem-com-juros-em-alta-e-perdem-11,200,https://valor.globo.com/empresas/noticia/2013/10/31/fundos-imobiliarios-sofrem-com-juros-em-alta-e-perdem-11.ghtml,valor.globo.com,nao_redireciona_para_outra_pagina
+valor.com.br,evidencia_2,http://www.valor.com.br/empresas/3794940/fundo-imobiliario-padece-com-juros-e-perde-investidor,200,https://valor.globo.com/empresas/noticia/2014/11/27/fundo-imobiliario-padece-com-juros-e-perde-investidor.ghtml,valor.globo.com,nao_redireciona_para_outra_pagina

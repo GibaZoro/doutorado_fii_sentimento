@@ -1,0 +1,121 @@
+# =============================================================================
+# IDENTIDADE VISUAL DAS FIGURAS — FONTE ÚNICA
+#
+# Nenhum script de figura escolhe cor ou marcador localmente. Se um modelo usa
+# círculo vermelhão na F1, usa círculo vermelhão até a última figura do artigo.
+#
+# Paleta Okabe-Ito, segura para daltonismo. Os oito hexadecimais aparecem UMA
+# vez aqui e são reutilizados por referência.
+#
+# COR POR FAMÍLIA, MARCADOR POR MODELO. São 14 modelos e 8 cores: dar uma cor a
+# cada um esgotaria a paleta e produziria pares indistinguíveis. A cor carrega a
+# família — referência, linear, árvore — e o marcador identifica o modelo. As
+# duas associações são estáveis, que é o que os itens 07 e 08 exigem.
+# =============================================================================
+
+paleta_okabe_ito:
+  preto:      '#000000'
+  laranja:    '#E69F00'
+  azul_ceu:   '#56B4E9'
+  verde:      '#009E73'
+  amarelo:    '#F0E442'
+  azul:       '#0072B2'
+  vermelhao:  '#D55E00'
+  purpura:    '#CC79A7'
+
+familias:
+  referencia:  {cor: '#000000', descricao: 'baselines nao ajustados'}
+  linear:      {cor: '#0072B2', descricao: 'ridge, lasso, elasticnet'}
+  arvore:      {cor: '#D55E00', descricao: 'seis familias de arvore'}
+  diagnostico: {cor: '#CC79A7', descricao: 'OLS, fora do escopo principal'}
+
+modelos:
+  retorno_zero:                  {rotulo_en: 'Zero return', familia: referencia,  marcador: 'o', linha: '-',  ordem: 1}
+  media_historica_train_global:  {rotulo_en: 'Global hist. mean', familia: referencia,  marcador: 's', linha: '-',  ordem: 2}
+  media_historica_train_por_fii: {rotulo_en: 'Fund hist. mean', familia: referencia,  marcador: '^', linha: '-',  ordem: 3}
+  ifix_lag_h:                    {rotulo_en: 'IFIX lag', familia: referencia,  marcador: 'D', linha: '-',  ordem: 4}
+  ols:                           {rotulo_en: 'OLS', familia: diagnostico, marcador: 'X', linha: ':',  ordem: 5}
+  ridge:                         {rotulo_en: 'Ridge', familia: linear,      marcador: 'v', linha: '--', ordem: 6}
+  lasso:                         {rotulo_en: 'Lasso', familia: linear,      marcador: 'P', linha: '--', ordem: 7}
+  elasticnet:                    {rotulo_en: 'ElasticNet', familia: linear,      marcador: '<', linha: '--', ordem: 8}
+  random_forest:                 {rotulo_en: 'Random forest', familia: arvore,      marcador: '*', linha: '-.', ordem: 9}
+  extra_trees:                   {rotulo_en: 'Extra trees', familia: arvore,      marcador: '>', linha: '-.', ordem: 10}
+  xgboost:                       {rotulo_en: 'XGBoost', familia: arvore,      marcador: 'h', linha: '-.', ordem: 11}
+  lightgbm:                      {rotulo_en: 'LightGBM', familia: arvore,      marcador: 'p', linha: '-.', ordem: 12}
+  catboost:                      {rotulo_en: 'CatBoost', familia: arvore,      marcador: 'd', linha: '-.', ordem: 13}
+  hist_gradient_boosting:        {rotulo_en: 'Hist. grad. boosting', familia: arvore,      marcador: '8', linha: '-.', ordem: 14}
+
+# Os quatro benchmarks do S01 SÃO modelos e herdam a identidade acima. Repetir
+# cor aqui criaria duas fontes para a mesma entidade.
+benchmarks:
+  herdam_de: modelos
+  lista: [retorno_zero, media_historica_train_global,
+          media_historica_train_por_fii, ifix_lag_h]
+
+blocos:
+  C: {cor: '#0072B2', marcador: 'o', ordem: 1, rotulo_en: 'Quotes'}
+  P: {cor: '#009E73', marcador: 's', ordem: 2, rotulo_en: 'Distributions'}
+  D: {cor: '#D55E00', marcador: '^', ordem: 3, rotulo_en: 'Financial statements'}
+  A: {cor: '#CC79A7', marcador: 'D', ordem: 4, rotulo_en: 'Assets'}
+  I: {cor: '#E69F00', marcador: 'v', ordem: 5, rotulo_en: 'Properties'}
+  M: {cor: '#56B4E9', marcador: 'P', ordem: 6, rotulo_en: 'Macroeconomic'}
+
+termos_mse:
+  termo_nivel:      {cor: '#0072B2', ordem: 1, rotulo_en: 'Level'}
+  termo_dispersao:  {cor: '#E69F00', ordem: 2, rotulo_en: 'Dispersion'}
+  termo_correlacao: {cor: '#009E73', ordem: 3, rotulo_en: 'Correlation'}
+
+valores_de_k:
+  10: {cor: '#0072B2', linha: '-',  ordem: 1}
+  20: {cor: '#D55E00', linha: '--', ordem: 2}
+  50: {cor: '#009E73', linha: '-.', ordem: 3}
+
+sinais:
+  POSITIVO: {cor: '#009E73', ordem: 1, rotulo_en: 'Positive'}
+  ZERO:     {cor: '#F0E442', ordem: 2, rotulo_en: 'Zero'}
+  NEGATIVO: {cor: '#D55E00', ordem: 3, rotulo_en: 'Negative'}
+
+decisoes:
+  referencia_melhor: {cor: '#000000', ordem: 1, rotulo_en: 'Benchmark better'}
+  sem_evidencia:     {cor: '#999999', ordem: 2, rotulo_en: 'No evidence'}
+  RANKIC_POSITIVO:   {cor: '#009E73', ordem: 1, rotulo_en: 'Positive RankIC'}
+  SEM_EVIDENCIA:     {cor: '#999999', ordem: 2, rotulo_en: 'No evidence'}
+
+tipografia:
+  # Derivada do template da revista: \documentclass[times,final]{elsarticle}.
+  # Computer Modern NÃO é a família deste artigo.
+  familia: Times (txfonts)
+  math_package: txfonts
+  mathptmx: DESCARTADO — glifos matemáticos divergem do artigo (CMMI10 vs rtxmi)
+  text_usetex: true
+  fallback_mathtext: PROIBIDO
+  tick_pt: 18
+  axis_label_pt: 20
+  legend_pt: 18
+  annotation_pt: 18
+  panel_letter_pt: 22
+  minimo_pt: 18
+  maximo_pt: 22
+
+geometria:
+  painel_polegadas: [7.2299, 5.0]
+  status: CONGELADA
+  medida_em: 'textwidth do template = 522.50787 pt TeX'
+  fator_de_escala_em_width_textwidth: 1.0
+  razao: 'com 18 pt de mínimo, painel menor tornaria o texto ilegível ou obrigaria reescala'
+  aviso: >-
+    NÃO declarar como dimensão editorial final. O Guide for Authors do
+    Knowledge-Based Systems pode impor largura máxima diferente, e nesse caso a
+    regeneração é puramente editorial.
+
+targets:
+  retorno_total: {rotulo_en: 'Total return', ordem: 1, linha: '-'}
+  retorno_preco: {rotulo_en: 'Price return', ordem: 2, linha: '--'}
+
+idioma:
+  variante: American English
+  razao: 'a ESWA proíbe misturar americano e britânico; a variante é fixada aqui'
+
+eixos:
+  unidades_entre_colchetes: true
+  exemplos: ['Horizon [weeks]', 'Share of MSE [%]', 'Jaccard index [-]']

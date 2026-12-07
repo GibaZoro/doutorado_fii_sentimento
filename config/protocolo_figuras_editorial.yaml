@@ -1,0 +1,325 @@
+# =============================================================================
+# PROTOCOLO EDITORIAL DE FIGURAS — norma PERMANENTE do projeto
+#
+# Consumido por 20-Fase 5 e por qualquer gerador de figuras futuro. NÃO altera
+# resultado científico, figdata, tabdata, claims nem a ETAPA 7.
+#
+# FIG-C01  nenhuma figura é FINAL se violar qualquer item deste protocolo
+# FIG-C02  figura preexistente que viole o protocolo é REGENERADA; correção
+#          cosmética manual do PDF não é solução canônica
+# =============================================================================
+
+protocolo:
+  nome: figuras_editorial
+  aberto_em: '2026-09-10'
+  natureza: NORMA_PERMANENTE
+  consumido_por: [20-Fase 5, qualquer gerador de figuras futuro]
+  altera_resultado_cientifico: false
+  reaproveitar_figura_preexistente_sem_conferir: false
+
+regras:
+  01_formato:
+    saida: PDF VETORIAL com fontes incorporadas
+    resolucao_rasterizada: >-
+      PDF vetorial NÃO possui dpi global. O requisito é: se existir QUALQUER
+      camada rasterizada, ela deve ter no mínimo 300 dpi NO TAMANHO FINAL DE
+      PUBLICAÇÃO. Validar "300 dpi do PDF" seria tecnicamente incorreto.
+    fontes_incorporadas: obrigatório
+  02_titulo:
+    titulo_dentro_da_figura: PROIBIDO
+    onde_vai: '\caption{} do LaTeX'
+  03_idioma:
+    texto_grafico: inglês científico
+    capitalizacao: consistente com o artigo
+  04_multipainel:
+    um_arquivo_por_painel: obrigatório
+    composicao: no .tex, por \subfigure
+  05_legenda_em_multipainel:
+    legenda_grafica_comum: apenas no PRIMEIRO painel
+    demais_paineis: não repetem
+  06_texto_explicativo:
+    explicacao_discursiva_dentro_da_figura: PROIBIDO
+    onde_vai: corpo do artigo e/ou \caption{}
+  07_cor:
+    regra: >-
+      toda associação semântica de cor a objeto, modelo, categoria ou conceito
+      permanece IDÊNTICA em todas as figuras do artigo
+    fonte_unica: config/identidade_visual_figuras.yaml
+    escolha_local_por_script: PROIBIDO
+  08_marcador:
+    regra: >-
+      todo marcador atribuído a um modelo permanece IDÊNTICO em todas as
+      figuras. Se um modelo usa círculo na primeira, usa círculo até o fim.
+    fonte_unica: config/identidade_visual_figuras.yaml
+  09_tipografia:
+    uniformidade: letras, números, símbolos matemáticos e unidades com tamanho
+                  visualmente uniforme
+  10_tamanho_de_fonte:
+    minimo_pt: 18
+    maximo_pt: 22
+    consequencia_de_desenho: >-
+      18 pt exige figura fisicamente grande. O tamanho de painel adotado é
+      7,2 x 5,0 polegadas, para que 18-22 pt seja legível sem reescala.
+  11_simbolos_matematicos:
+    mecanismo: o MESMO LaTeX empregado no artigo
+    unidades_em_rotulo_de_eixo: entre colchetes, ex. '[weeks]', '[%]', '[BRL]'
+    STATUS_NESTE_AMBIENTE: SATISFEITO
+    resolvido_por: FIG-I01, alternativa (a), autorizada em 10/09/2026
+  12_paleta:
+    nome: Okabe-Ito
+    razao: segura para daltonismo e recomendada para publicação científica
+    hexadecimais_fixados_uma_vez: config/identidade_visual_figuras.yaml
+
+travas:
+  FIG-C01:
+    regra: nenhuma figura é considerada FINAL se violar qualquer item do protocolo
+    consequencia: figura gerada com o item 11 pendente é PROVISORIA, não final
+  FIG-C02:
+    regra: figura preexistente que viole o protocolo deve ser REGENERADA
+    correcao_cosmetica_manual_do_pdf: PROIBIDA
+    figuras_preexistentes_no_projeto: 0 (outputs/figures/ não existe)
+  FIG-C03:
+    status: FECHADO
+    regra: 'matplotlib.rcParams["text.usetex"] deve ser True'
+    se_latex_nao_operacional: FAIL
+    proibido:
+      - fallback para mathtext
+      - geração silenciosa com usetex=False
+    razao: >-
+      um fallback silencioso produziria figura com notação divergente do
+      manuscrito e nada no artefato denunciaria a troca
+
+# -----------------------------------------------------------------------------
+# FIG-I01 — HABILITAR RENDERIZAÇÃO LATEX
+# -----------------------------------------------------------------------------
+FIG_I01:
+  status: FECHADO
+  quando: '2026-09-10'
+  alternativa_escolhida: (a) instalar LaTeX local no controller
+  autorizada_por: orientador
+  instalado:
+    autorizado_inicialmente: [texlive-latex-base, dvipng, cm-super]
+    acrescentado_apos_o_teste_acusar_ausencia:
+      texlive-fonts-recommended: 'psnfss -> mathptmx.sty, exigido pela família Times'
+      texlive-latex-extra: 'type1cm.sty, exigido pelo preâmbulo interno do matplotlib'
+    distribuicao_completa_instalada: false
+  teste_minimo:
+    pdflatex_disponivel: true
+    latex_disponivel: true
+    dvipng_disponivel: true
+    usetex_funcional: true
+    simbolos_renderizados_pelo_latex: true
+    texto_rasterizado: false
+    fontes_incorporadas: '4 de 4 objetos FontFile'
+    fontes_no_pdf_de_teste: [NimbusRomNo9L-Regu, NimbusRomNo9L-ReguItal,
+                             CMMI10, StandardSymL]
+  latex_engine: pdfTeX
+  latex_version: '3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)'
+  matplotlib_version: '3.11.1'
+
+# -----------------------------------------------------------------------------
+# REVISTA-ALVO — CORRIGIDA EM 10/09/2026
+# -----------------------------------------------------------------------------
+revista_alvo:
+  atual: Expert Systems with Applications
+  issn: 0957-4174
+  anterior: Knowledge-Based Systems
+  por_que_mudou: >-
+    a KBS vinha de \journal{} dentro de um template Overleaf herdado. O material
+    normativo agora presente é o Guide for Authors da ESWA. Não é o nome dentro
+    de um template antigo que decide a revista.
+  fonte_normativa: 'ARTIGO_GLACIANO/Guide_Expert Systems with Applications_ISSN 0957-4174.pdf'
+  exigencias_da_KBS_reutilizadas: nenhuma
+
+# -----------------------------------------------------------------------------
+# EXIGÊNCIAS EXTRAÍDAS DO GUIDE DA ESWA, com a página de origem
+# -----------------------------------------------------------------------------
+eswa:
+  formatos_graficos:
+    vetorial: [EPS, PDF]
+    requisito: 'Embed the font or save text as graphics'
+    fonte: 'p. 10, tabela Formats'
+  resolucao_raster:
+    fotografias: '300 dpi — min. largura coluna simples 1063 px; página inteira 2244 px'
+    line_drawings_bitmap: '1000 dpi — 3543 px coluna simples; 7480 px página inteira'
+    fonte: 'p. 10, tabela Formats'
+  largura_derivada_da_resolucao:
+    coluna_simples_in: 3.543
+    pagina_inteira_in: 7.48
+    derivacao: '1063/300 e 2244/300; a ESWA não publica a largura em polegadas'
+    observacao: >-
+      derivada, não citada literalmente. Confirmar contra o template da ESWA
+      quando ele estiver disponível.
+  nao_submeter:
+    itens:
+      - arquivos de resolução baixa demais
+      - 'artwork where text is disproportionately small compared to the image size'
+      - 'multiple images or graphs combined into one file'
+    fonte: 'p. 10-11'
+  captions:
+    regra: 'brief title NOT displayed on the figure itself, mais descrição'
+    todo_simbolo_ou_abreviacao_explicado: true
+    fonte: 'p. 10, Captions'
+  arquivos:
+    cada_imagem_em_arquivo_separado: true
+    nomenclatura: 'Figure_1, Figure_2 etc.'
+    fonte: 'p. 10'
+  cor:
+    regra: 'ensure color images are accessible, including those with impaired color vision'
+    fonte: 'p. 11, Color artwork'
+  tabelas:
+    texto_editavel_nao_imagem: true
+    evitar: [regras verticais, sombreamento nas células]
+    captions_junto: true
+    notas_abaixo_do_corpo: true
+    usar_com_parcimonia_sem_duplicar_resultados: true
+    fonte: 'p. 9-10, Tables'
+  matematica:
+    equacoes_como_texto_editavel_nao_imagem: true
+    variaveis_em_italico: true
+    solidus_para_fracoes_pequenas: true
+    equacoes_destacadas_numeradas_consecutivamente: true
+    fonte: 'p. 9, Math formulae'
+  texto:
+    abstract_max_palavras: 250
+    keywords: '1 a 7'
+    highlights: '3 a 5 bullets, máximo 85 caracteres cada, arquivo separado com "highlights" no nome'
+    secoes_numeradas: '1, 1.1, 1.1.1; o abstract NÃO entra na numeração'
+    referencias: 'APA 7th, alfabética e depois cronológica'
+    limite_de_palavras_ou_paginas: NAO_ESPECIFICADO
+    numero_maximo_de_figuras_ou_tabelas: NAO_ESPECIFICADO
+    fonte: 'p. 9, 13, 14'
+  revisao:
+    tipo: double anonymized
+    consequencia: 'title page e manuscrito anonimizado são ARQUIVOS SEPARADOS'
+    fonte: 'p. 9'
+  dados_e_ia:
+    research_data: 'Option C — depositar em repositório, citar e ligar, OU explicar por que não'
+    data_statement: obrigatório na submissão
+    declaracao_de_ia_generativa: >-
+      obrigatória se ferramentas de IA foram usadas na preparação do manuscrito;
+      seção própria antes das referências
+    ia_em_figuras: >-
+      PERMITIDA para visualizações "directly derived from underlying data using
+      reproducible analytical, computational, or statistical methods" — que é
+      exatamente o nosso caso — com divulgação
+    fonte: 'p. 5-6, 11, 12'
+  latex:
+    template_recomendado: 'LaTeX template da Elsevier'
+    pdf_nao_e_fonte_valida: true
+    duas_colunas: 'permitido apenas em submissões LaTeX'
+    fonte: 'p. 8'
+
+# -----------------------------------------------------------------------------
+# TIPOGRAFIA E GEOMETRIA — MEDIDAS NO TEMPLATE, NÃO PRESUMIDAS
+# -----------------------------------------------------------------------------
+template:
+  status: DISPONIVEL
+  template_ESWA: DISPONIVEL
+  medima_sty: TEMPLATE_VALIDO_DO_FLUXO
+  bloqueio_por_falta_de_template: REMOVIDO
+  CORRECAO_DE_METODO: >-
+    concluir "medima.sty é de Medical Image Analysis, logo o template da ESWA
+    não está presente" foi um erro de inferência: partiu da SEMÂNTICA DO NOME do
+    arquivo. Um pacote editorial pode conservar nome histórico ou ser reutilizado
+    num bundle Elsevier. O critério é o pacote efetivamente fornecido e o
+    COMPORTAMENTO NA COMPILAÇÃO — nada mais.
+  o_nome_do_sty_nao_define_a_revista: true
+  revista_definida_por: decisão editorial do projeto
+  arquivos: [elsarticle.cls, medima.sty]
+  documentclass: '\documentclass[times,final]{elsarticle}'
+  journal_a_corrigir_na_redacao: 'de Knowledge-Based Systems para Expert Systems with Applications'
+  subfigure_disponivel: true
+
+  medido_por_sondagem:
+    metodo: >-
+      pdflatex sobre o PRÓPRIO template (01_Artigo_Glaciano.tex), com \typeout
+      inserido logo após \begin{document}. Não é documento artificial.
+    compilacao_do_template_real: 'OK, 3 páginas, 98.462 bytes'
+    log_confirma: '13 ocorrências de /txfonts/ e 2 de txfonts; fontes URW Times (utm*) e Helvetica (uhv*) embutidas'
+    textwidth_pt_tex: 522.50787
+    textwidth_in: 7.2299
+    columnwidth_pt_tex: 522.50787
+    colunas: 1
+    prova_de_coluna_unica: 'columnwidth == textwidth'
+    paperwidth_pt_tex: 597.50787
+    papel: 'A4 (210 mm)'
+    textheight_pt_tex: 691.67715
+    font_family_interna: txr
+    font_size_base_pt: 10
+
+  familia_efetiva:
+    pacote: txfonts
+    como_foi_descoberto: >-
+      elsarticle.cls, linha 75: \DeclareOption{times} carrega txfonts quando
+      txfonts.sty existe, e só cai em `times` como alternativa. txfonts está
+      instalado, logo a família efetiva do artigo é txr, não ptm.
+    CORRECAO_IMPORTANTE: >-
+      mathptmx e txfonts são AMBOS compatíveis com Times no texto, mas têm
+      GLIFOS MATEMÁTICOS DIFERENTES. Com mathptmx o PDF de teste trazia CMMI10,
+      o italic matemático do Computer Modern; com txfonts traz rtxmi, o do TX.
+      Usar mathptmx violaria o item 11, que exige o MESMO mecanismo do artigo.
+    preambulo_matplotlib: '\usepackage{txfonts}'
+    mathptmx: DESCARTADO
+    validado_em: '2026-09-10'
+    fontes_no_pdf_de_teste: [NimbusRomNo9L-Regu, NimbusRomNo9L-ReguItal, rtxmi]
+    fontes_incorporadas: '3 de 3'
+    texto_rasterizado: false
+
+geometria:
+  status: CONGELADA
+  largura_do_painel_in: 7.2299
+  razao: >-
+    IGUAL a \textwidth. Com \includegraphics[width=\textwidth] o fator de
+    escala é exatamente 1,0 e 18 pt na figura são 18 pt na página. Qualquer
+    outra largura reescalaria o texto e poderia sair da faixa 18-22 pt.
+  altura_do_painel_in: 5.0
+  pagina_inteira_eswa_in: 7.48
+  cabe: true
+
+  CONSEQUENCIA_PARA_MULTIPAINEL:
+    problema: >-
+      dois painéis lado a lado ocupam ~0,48\textwidth cada; o fator de escala
+      cai para 0,48 e 18 pt viram 8,6 pt. Isso violaria o item 10 e a proibição
+      da ESWA de "text disproportionately small compared to the image size".
+    solucao: >-
+      a F1 empilha F1a e F1b VERTICALMENTE, cada um a \textwidth, dentro do
+      mesmo \subfigure. Escala 1,0 nos dois.
+    lado_a_lado: PROIBIDO enquanto o mínimo for 18 pt
+
+# -----------------------------------------------------------------------------
+# CONGELADO × PENDENTE
+# -----------------------------------------------------------------------------
+congelado_agora:
+  - Okabe-Ito e identidade fixa de cores
+  - marcadores fixos por modelo
+  - text.usetex True e proibição de mathtext
+  - fontes 18-22 pt
+  - um arquivo por painel
+  - ausência de título in-plot
+  - ausência de texto explicativo in-plot
+  - unidades entre colchetes
+  - saída em PDF vetorial com fontes incorporadas
+  - familia txfonts, medida no template
+  - largura de painel 7.2299 in, igual a textwidth
+  - F1 empilhada verticalmente
+
+pendente:
+  variante_de_ingles: 'American ou British, a fixar — a ESWA proíbe misturar'
+  line_width: NAO_ESPECIFICADO_PELA_ESWA
+
+bloqueio_atual:
+  gerar_20_Fase_5: LIBERADO
+  o_que_falta: nenhum requisito técnico
+  observacao: >-
+    infraestrutura LaTeX, Guide for Authors e template estão todos resolvidos
+
+manifesto_de_cada_figura_deve_registrar:
+  - latex_renderer
+  - latex_engine
+  - latex_version
+  - matplotlib_version
+  - font_family
+  - font_sizes
+  - arquivo_de_identidade_visual
+  - hash_do_figdata

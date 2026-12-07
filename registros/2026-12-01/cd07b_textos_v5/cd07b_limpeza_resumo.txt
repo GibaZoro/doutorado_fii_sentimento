@@ -1,0 +1,29 @@
+CD07b_limpeza_v1 1.0.3 (L3_P1a_P2a) - 2026-12-01T22:16:28+00:00 - 42315 paginas em 67 s
+ancoras aceitas pelo diagnostico (4): acionista_estrategia, orion_carteira, infomoney_programa, chamada_mais_sobre
+P1a: 1067 paginas do principal passam para o escopo secundario; principal: 38668 na v4 -> 37601 na v5
+P2a: paginas com ancora 446; com remocao 442; na trava 4; linhas removidas: cauda 390, chamada 78; caracteres 94470 de 108458063 do principal (0.09%); linhas protegidas mantidas dentro do corte 0
+campos do texto recalculados: 442 paginas com sha256 novo; marca F4a em 0 paginas na v4 e 0 na v5
+P1a, cobertura por codigo no formato de FII: 1424 codigos no principal da v4; 166 perdem paginas; 3 ficam sem pagina no principal (lista em cd07b_p1a_cobertura_codigos.csv)
+series de um unico FII (lista da v3): 2 linhas protegidas
+
+Por fonte (so as que mudam):
+  acionista: para secundario 0; com remocao 1; trava 0 de 1; linhas 2/0; 0.0% dos caracteres
+  capitalizo: para secundario 391; com remocao 0; trava 0 de 0; linhas 0/0; 0.0% dos caracteres
+  daytradebrasil: para secundario 676; com remocao 0; trava 0 de 0; linhas 0/0; 0.0% dos caracteres
+  infomoney: para secundario 0; com remocao 84; trava 4 de 88; linhas 108/0; 0.19% dos caracteres
+  monitordomercado: para secundario 0; com remocao 78; trava 0 de 78; linhas 0/78; 0.3% dos caracteres
+  orionresearch: para secundario 0; com remocao 279; trava 0 de 279; linhas 280/0; 2.73% dos caracteres
+
+V-E2e:
+  mesmas_paginas: ok (42315 v4; 42315 v5)
+  texto_v5_e_v4_menos_as_linhas_removidas: ok (0 paginas com diferenca)
+  aviso_legal_e_cotacoes_ficam: ok (0 linhas protegidas removidas)
+  so_ancoras_aceitas: ok (0 linhas por ancora nao aceita; aceitas: acionista_estrategia, chamada_mais_sobre, infomoney_programa, orion_carteira)
+  so_no_principal_depois_da_p1a: ok (0 linhas fora do principal)
+  trava_ate_um_terco_por_fonte: ok (nenhuma fonte acima de 1/3)
+  sha256_e_tamanho_do_texto_v5: ok (0 paginas com sha256 ou tamanho errado; 0 paginas sem remocao com sha256 diferente do da v4)
+  escopo_so_muda_pela_p1a: ok (1067 paginas para secundario; 0 mudancas fora da P1a; 0 que deveriam mudar)
+  series_de_um_fii_ficam: ok (0 linhas de serie de um unico FII removidas; lista da v3 com 2 linhas)
+  travas_respeitadas: ok (0 paginas na trava com texto alterado; 0 paginas alteradas com corte acima de 35% ou menos de 200 caracteres)
+  cobertura_nenhuma_ancora_aceita_sobra: ok (0 paginas do principal, fora da trava, ainda com ancora aceita)
+V-E2e: APROVADA

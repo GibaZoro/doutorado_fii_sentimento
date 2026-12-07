@@ -1,0 +1,59 @@
+{
+  "gerado_utc": "2026-12-03T18:51:34+00:00",
+  "inputs_sha256": {
+    "amostra_manifesto": "74d16c613cddb175ad1bf9cfa07ff7631a458032526dc9cbc71f61a952b0ff98",
+    "cd05_v3_auditoria_rotulada_20261203_155111.csv": "71caa31edcca622eeb297c161bcd660af1042a76528be7d8dc87e63b7763d9ba"
+  },
+  "outputs_sha256": {
+    "cd05_v3_auditoria_rotulada.csv": "71caa31edcca622eeb297c161bcd660af1042a76528be7d8dc87e63b7763d9ba",
+    "cd05_v3_avaliacao.json": "51cbfb9c6b43d91638114227804873dbba08b9f7690ef1a57fa19057b9bfd47a",
+    "cd05_v3_avaliacao_resumo.txt": "32e2b7787a8b443712c7bc1d2ce272641b879a95caaa79362380d3345ba20a0f"
+  },
+  "resultado": {
+    "v8l": {
+      "aprovado": true,
+      "criterio_prop_min": 0.9,
+      "ic95_wilson": [
+        0.8865,
+        1.0
+      ],
+      "k": 30,
+      "n": 30,
+      "prop": 1.0,
+      "rotulos": {
+        "OK": 30
+      }
+    },
+    "v9l": {
+      "aprovado": true,
+      "criterio_prop_min": 0.9,
+      "ic95_wilson": [
+        0.7868,
+        0.9815
+      ],
+      "k": 28,
+      "n": 30,
+      "prop": 0.9333,
+      "rotulos": {
+        "ARQUIVO_TROCADO": 1,
+        "DOCUMENTO_DIFERENTE": 2,
+        "MESMO_DOCUMENTO": 27
+      },
+      "rotulos_por_ligacao": {
+        "REAPRESENTACAO_CHAVE_UNICA": {
+          "ARQUIVO_TROCADO": 1,
+          "DOCUMENTO_DIFERENTE": 2,
+          "MESMO_DOCUMENTO": 26
+        },
+        "REAPRESENTACAO_VERSAO_INATIVA": {
+          "MESMO_DOCUMENTO": 1
+        }
+      }
+    }
+  },
+  "revisao_script": "1.0.1",
+  "script": {
+    "sha256": "ce4c0c6451bbcef82fcf989a011edf7957616afa6de63cfab9a84a39bc6978be"
+  },
+  "versao_metodologica": "CD05_v3"
+}

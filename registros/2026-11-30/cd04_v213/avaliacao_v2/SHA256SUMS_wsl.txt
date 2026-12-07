@@ -1,0 +1,3 @@
+a17985b2f0e0d796eda59f269edf752c7356836a0868310d12faecc2577586da  ./cd04_avaliacao_manifesto.json
+bcad3f7da51987d27bec5f1df40c2e729cdb33a5c4b583386f19a8b3bb70cdc5  ./cd04_avaliacao_v2_v4.json
+6a750477493e00faf8f127b437023dff037ec861cc555ceaff877ff0ca3d5c0f  ./cd04_auditoria_v2_rotulada.csv

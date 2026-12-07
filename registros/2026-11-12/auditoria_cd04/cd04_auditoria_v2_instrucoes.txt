@@ -1,0 +1,17 @@
+AUDITORIA V2 DO CD04 - como rotular
+
+Para cada linha de cd04_auditoria_v2.csv, abra a imagem indicada na coluna "imagem"
+(pasta auditoria_v2/) e compare com a coluna "texto_extraido". Escreva UM rotulo na
+coluna "rotulo" (exatamente como abaixo) e, se quiser, um comentario em "observacao".
+Considere apenas o texto do corpo da pagina: logotipos, marcas d'agua, carimbos e
+texto dentro de imagens decorativas nao contam.
+
+COMPLETO                   todo o texto do corpo aparece, em ordem legivel
+FALTA_TEXTO                parte do texto do corpo nao aparece
+ORDEM_TROCADA              o texto aparece, mas em ordem que atrapalha a leitura
+LIXO                       o texto extraido e ilegivel (simbolos, letras trocadas)
+PAGINA_SEM_TEXTO_EXTRAIDO  a pagina tem texto de corpo visivel (ex.: escaneada), mas quase nada foi extraido
+PAGINA_SEM_TEXTO           a pagina nao tem texto de corpo (so imagem, grafico sem texto ou em branco)
+
+Nao altere as outras colunas. Ao terminar, salve como CSV UTF-8 e rode:
+  python scripts/cd04_extrair_texto_fnet.py --estagio avaliar --auditoria <caminho do csv> [--write]

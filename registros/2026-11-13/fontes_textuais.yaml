@@ -1,0 +1,37 @@
+# Fontes textuais do doutorado.
+# Nenhuma fonte real é inventada aqui. Adicione somente fontes cuja licença/acesso,
+# endpoint e timestamp de publicação tenham sido verificados.
+#
+# Formatos implementados pelo script 24 (CD02 v1.1):
+#   local_csv, local_jsonl, local_parquet, rss
+#
+# Histórico:
+#   13/11/2026 - fonte fnet_cd04_v2 ativada (proposta CD05 aprovada, decisão S4-A):
+#                o CD02 recebe todos os documentos D1 da cd04_v2; a seleção para
+#                sentimento fica nas tabelas do CD05 (data/text_corpus/registry/cd05_v1).
+#                Versão anterior (fontes: []) arquivada em archive/CD02_CFG_R01_20261113/.
+#
+# Exemplo (desativado):
+# fontes:
+#   - id: exemplo_csv
+#     ativo: false
+#     tipo: noticias
+#     adapter: local_csv
+#     path: data/text_corpus/raw/exemplo.csv
+#     column_map:
+#       title: titulo
+#       text: texto
+#       published_at: publicado_em
+#       available_at: disponivel_em
+#       url: url
+#
+fontes:
+  - id: fnet_cd04_v2
+    ativo: true
+    tipo: relatorios
+    adapter: local_parquet
+    path: data/text_corpus/registry/cd04_v2/cd04_entrada_cd02.parquet
+    language: pt
+    available_equals_published: false
+    availability_evidence: "FNET dataEntrega registrada pelo CD03 (cd03_v1); evidencia por linha"
+    license_note: "Documentos regulatorios publicos do Fundos.Net (B3/CVM)"

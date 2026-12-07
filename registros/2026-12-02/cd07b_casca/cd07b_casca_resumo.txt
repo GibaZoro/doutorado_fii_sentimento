@@ -1,0 +1,6 @@
+CD07b paginas-casca 1.0.0 - avaliar (S5; preparacao 2472bcacb446)
+  nao_noticia: 18 grupos, 80 paginas
+  noticia: 48 grupos, 98 paginas
+  incerto: 2 grupos, 4 paginas
+Saem do dataset de sentimento (nao e noticia): 80 paginas
+  por fonte: acionista 74, infomoney 6

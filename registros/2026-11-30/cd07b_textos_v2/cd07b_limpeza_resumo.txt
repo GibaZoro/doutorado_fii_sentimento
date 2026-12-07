@@ -1,0 +1,41 @@
+CD07b_limpeza_v1 1.0.0 - limpeza M1 - 2026-11-30T16:40:37+00:00 - 42315 paginas com texto - 3.2 min
+
+Por fonte (regra = M1a nas 5 fontes; molde = M2a; titulo = M3a; video = M4a):
+  fonte | paginas | regra aplicada | sem conteudo | varios conteudos | remocao grande | extracao vazia | molde: limite, linhas distintas, paginas, chars (mediana) | titulos trocados (H1; H1 repetido) | com video | chars mediana v1 -> v2 | curtas v1 -> v2 | vazias | F4a v1 -> v2
+  acionista | 2731 | - | - | - | - | - | 28, 31, 539, 209840 (256) | 0 (0; 0) | 46 | 1976 -> 1936 | 7 -> 97 | 19 | 0 -> 0
+  borainvestir | 202 | - | - | - | - | - | 5, 23, 176, 68213 (245.0) | 12 (202; 0) | 62 | 4790.0 -> 4350.0 | 0 -> 2 | 0 | 0 -> 0
+  bpmoney | 411 | - | - | - | - | - | 5, 2, 23, 720 (31) | 3 (411; 0) | 0 | 2187 -> 2186 | 0 -> 0 | 0 | 0 -> 0
+  capitalist | 166 | - | - | - | - | - | 5, 1, 79, 2133 (27) | 0 (166; 0) | 166 | 2494.5 -> 2484.0 | 0 -> 0 | 0 | 0 -> 0
+  capitalizo | 815 | 815 | 0 | 0 | 158 | 0 | 9, 142, 762, 690822 (753.0) | 0 (813; 0) | 424 | 4531 -> 3152 | 0 -> 0 | 0 | 0 -> 0
+  clicagoias | 184 | - | - | - | - | - | 5, 3, 182, 4186 (23.0) | 0 (184; 0) | 0 | 362.0 -> 338.0 | 1 -> 5 | 0 | 0 -> 0
+  clubefiinews | 1484 | - | - | - | - | - | 14, 19, 545, 77793 (24) | 0 (1482; 0) | 19 | 1823.0 -> 1727.5 | 0 -> 0 | 0 | 0 -> 0
+  daytradebrasil | 2882 | 2744 | 0 | 0 | 0 | 138 | 29, 41, 312, 259869 (853.0) | 3 (2882; 0) | 2206 | 879.0 -> 806.0 | 96 -> 533 | 0 | 0 -> 0
+  empiricus | 559 | - | - | - | - | - | 6, 29, 209, 41523 (114) | 3 (559; 0) | 559 | 3570 -> 3496 | 0 -> 0 | 0 | 0 -> 0
+  exame | 453 | - | - | - | - | - | 5, 11, 99, 9659 (20) | 2 (453; 0) | 0 | 3654 -> 3625 | 0 -> 0 | 0 | 0 -> 0
+  fiis | 11148 | - | - | - | - | - | 112, 7, 1518, 92346 (55.0) | 6741 (11143; 0) | 252 | 2507.0 -> 2500.0 | 0 -> 0 | 0 | 0 -> 0
+  forbes | 125 | - | - | - | - | - | 5, 11, 124, 25400 (124.0) | 0 (125; 0) | 16 | 4137 -> 3946 | 0 -> 0 | 0 | 0 -> 0
+  fundsexplorer | 1476 | - | - | - | - | - | 15, 0, 0, 0 (0) | 1068 (1476; 0) | 3 | 2409.0 -> 2409.0 | 0 -> 0 | 0 | 0 -> 0
+  guiadoinvestidor | 191 | - | - | - | - | - | 5, 7, 12, 14259 (1464.0) | 0 (191; 0) | 0 | 2500 -> 2500 | 0 -> 0 | 0 | 0 -> 0
+  infomoney | 3304 | - | - | - | - | - | 33, 579, 2767, 1631278 (120) | 4 (3299; 0) | 1828 | 3263.5 -> 3133.0 | 0 -> 5 | 0 | 0 -> 0
+  investidor10 | 1098 | 1098 | 0 | 0 | 0 | 0 | 10, 113, 832, 615281 (884.0) | 0 (1097; 0) | 0 | 4819.0 -> 1970.5 | 0 -> 130 | 83 | 0 -> 0
+  investnews | 252 | 244 | 8 | 0 | 139 | 0 | 5, 11, 57, 21679 (208) | 73 (252; 0) | 110 | 2195.5 -> 1973.0 | 0 -> 3 | 0 | 0 -> 0
+  mercadohoje | 305 | - | - | - | - | - | 5, 25, 287, 176563 (578) | 1 (305; 0) | 0 | 5234 -> 4690 | 0 -> 0 | 0 | 254 -> 0
+  moneytimes | 3858 | - | - | - | - | - | 39, 27, 1488, 308758 (133.0) | 121 (3855; 0) | 808 | 2201.5 -> 2120.0 | 0 -> 0 | 0 | 0 -> 0
+  monitordomercado | 236 | - | - | - | - | - | 5, 17, 162, 21887 (124.0) | 1 (236; 0) | 20 | 1554.5 -> 1436.0 | 1 -> 1 | 0 | 0 -> 0
+  neofeed | 100 | - | - | - | - | - | 5, 0, 0, 0 (0) | 0 (100; 0) | 17 | 4160.5 -> 4160.5 | 0 -> 0 | 0 | 0 -> 0
+  nordesteinvesting | 648 | - | - | - | - | - | 7, 1, 9, 207 (23) | 8 (648; 0) | 0 | 2353.0 -> 2353.0 | 0 -> 0 | 0 | 0 -> 0
+  nordinvestimentos | 431 | - | - | - | - | - | 5, 21, 417, 71869 (148) | 190 (424; 0) | 35 | 4010 -> 3861 | 1 -> 4 | 0 | 0 -> 0
+  orionresearch | 967 | 967 | 0 | 2 | 0 | 0 | 10, 7, 66, 12284 (65.0) | 907 (967; 0) | 14 | 2405 -> 2265 | 0 -> 0 | 0 | 0 -> 0
+  statusinvest | 1896 | - | - | - | - | - | 15, 0, 0, 0 (0) | 1321 (1896; 0) | 3 | 2342.0 -> 2342.0 | 0 -> 0 | 0 | 0 -> 0
+  suno | 6393 | - | - | - | - | - | 62, 43, 2264, 508197 (159.5) | 3650 (6389; 0) | 118 | 2652 -> 2588 | 0 -> 0 | 0 | 0 -> 0
+
+Total: {'paginas': 42315, 'regra_aplicada': 5868, 'regra_sem_conteudo': 8, 'regra_remocao_grande': 297, 'regra_extracao_vazia': 138, 'paginas_com_molde': 12929, 'molde_chars_removidos': 4864766, 'titulos_trocados': 14108, 'com_video': 6706, 'curtas_v1': 106, 'curtas_v2': 780, 'vazias_v2': 102, 'f4a_marcadas_v1': 254, 'f4a_marcadas_v2': 0}
+
+V-E2 (conferencias automaticas; limiar 100%):
+  paginas_lidas_sem_erro: 42315 de 42315 ok
+  original_do_warc_igual_v1: 42315 de 42315 ok
+  ve2a_sem_regra_texto_v2_igual_v1_menos_molde: 36447 de 36447 ok (fontes sem regra de site e paginas das 5 fontes sem regra aplicada)
+  ve2b_reextracao_sem_regra_igual_v1_texto: 6014 de 6014 ok (capitalizo, daytradebrasil, investidor10, investnews, orionresearch)
+  ve2b_reextracao_sem_regra_igual_v1_titulo: 6014 de 6014 ok
+  extracao_deterministica_amostra: 50 de 50 ok (semente 20261139)
+V-E2: APROVADA

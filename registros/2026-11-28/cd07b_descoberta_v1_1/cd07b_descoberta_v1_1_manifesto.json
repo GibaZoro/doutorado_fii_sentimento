@@ -1,0 +1,44 @@
+{
+  "versao": "CD07b_A_descoberta_v1_1",
+  "criado_em": "2026-11-28",
+  "lista": "cd07b_lista_fontes_v1_1.yaml",
+  "aprovacoes": {
+    "E1_F8_leitura_F6": "ok, 28/11/2026 10h04",
+    "G1a_G2a": "ok, 28/11/2026 11h48"
+  },
+  "entradas": {
+    "registry/cd07b_descoberta_v1/cd07b_lista_fontes_v1.yaml": "129812d5720c9af82f2428c508a410312ae55193beb08975aba1fe39f1570f03",
+    "registry/cd07b_descoberta_v1/cd07b_decisoes_por_host_v1.csv": "d57bc0e61b746bffc1ad3465cb40dbde9b6515179c82d188def8a33ec445bd49",
+    "registry/cd07b_descoberta_v1/cd07b_descoberta_v1_manifesto.json": "417b9f5c33be6f7bbfe6d54d24c5245ab919c2e996c2d9b8ef65e574c2e2b2a7",
+    "diagnosticos/cd07b_r4c_v1/cd07b_r4c_manifesto.json": "8eb500890d25fd62db4a3a2a8ac3613179b8756c2beb9c5dde9bb84cfda5227b",
+    "diagnosticos/cd07b_r4c_v1_c2/cd07b_r4c_c2_manifesto.json": "a52d6ecce090d54bb054afd088009c5d1bfc1b159f79ee4d4a0675c8ba22c507"
+  },
+  "regras": {
+    "C7": "pelo menos 100 itens de FII na janela por contagem exata, ou 200 por estimativa",
+    "F6": "conferencia das URLs sorteadas, aceita com pelo menos 80%; conteudo educativo e paginas de dados nao contam (julgamento de um so juiz)",
+    "G1a": "C2 passa se pelo menos 1 das 3 noticias abertas nao tiver paywall; C6 passa se tiverem data",
+    "G2a": "estimativa entre 100 e 199 no fim da rodada unica sai por C7 nao confirmado",
+    "rodada_unica": "sem contagem ao fim da rodada, o site sai como nao recuperado (C6)"
+  },
+  "contagens": {
+    "hosts_diagnosticados": 117,
+    "incluir": 23,
+    "excluir": 94,
+    "excluir_por_criterio": {
+      "C5": 32,
+      "C7": 46,
+      "nao_recuperado": 10,
+      "C1": 3,
+      "C2": 2,
+      "duplicado": 1
+    },
+    "fontes_noticias": 26,
+    "n_c7_incluidos_soma": 38338
+  },
+  "arquivos": {
+    "cd07b_A_F6_conferencia_v1_1.csv": "8d82eca82cb097fe90778f234bc598e21c649496d1adffa2208763b1c26849fb",
+    "cd07b_decisoes_por_host_v1_1.csv": "b7d679c142a9198ef367363fe0fadfff583ce3d2063b5b4146cfcb5848e25fca",
+    "cd07b_fluxo_v1_1.md": "eeaeabebcd2785872f3759d6f3665768c13c28f20b8b5880f382b31db85c4f61",
+    "cd07b_lista_fontes_v1_1.yaml": "55cf040f56ab0262c0587fa44d79b3ef730047601b010b1a867efb85326c52f4"
+  }
+}

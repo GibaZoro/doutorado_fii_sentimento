@@ -1,0 +1,4 @@
+fonte,dominio,robots_status,crawl_delay_s,intervalo_usado_s,pedidos,status_http,parada,itens_indice,itens_relevantes,itens_com_fii,itens_setoriais,data_publicacao_min,data_publicacao_max,datas_por_origem,bytes_baixados
+suno,www.suno.com.br,200,,5.0,591,"{""200"": 590, ""404"": 1}",,6673,6673,5001,1672,2018-09-26,2026-11-26,"{""api_wp"": 4731, ""sitemap_lastmod"": 1940, ""sitemap_news"": 2}",71401521
+infomoney,www.infomoney.com.br,200,,5.0,235,"{""200"": 235}",,3460,3460,775,2685,2006-02-22,2026-11-26,"{""api_wp"": 3194, ""sitemap_lastmod"": 266}",71624572
+moneytimes,www.moneytimes.com.br,200,,5.0,476,"{""200"": 475, ""404"": 1}",,4065,4065,519,3546,2017-02-03,2026-11-26,"{""api_wp"": 4065}",39965983

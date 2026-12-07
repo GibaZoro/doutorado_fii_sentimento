@@ -1,0 +1,17 @@
+{
+ "etapa": "S5 avaliar",
+ "versao": "1.0.0",
+ "script_sha256": "c22aa44f8dd3c31a9e8d82f96f8fe93c0bdc0e7c9431dd15534321563f30e1ff",
+ "criado_em_utc": "2026-12-02T22:01:00+00:00",
+ "regra_decisao": "so os grupos nao_noticia saem do dataset de sentimento; noticia e incerto ficam",
+ "rotulos_sha256": "2b1c7fef8a2cf61fbff51609e37316629fc4c7174283356f407775154dc3f339",
+ "amostra_sha256": "2472bcacb446ccecdda7e62f86162a97c09ef73419fc729d588d3b208803a951",
+ "candidatos_manifesto_sha256": "979654baad20415cabf7dcbb1a0f29ab2cf43454bae2ff789009c667b3b16fe5",
+ "paginas_nao_noticia": 80,
+ "observacoes_so_no_wsl": true,
+ "outputs_sha256": {
+  "cd07b_casca_paginas.csv": "1cc2c18c20adae37bdd017aa92fe47429ac8b9fbf5fd8b5a49d6e1328aae9089",
+  "cd07b_casca_respostas.csv": "38076f2e8d714d320c3aec512f7608b2b36a2af842c4db386dcdd322a9f5e220",
+  "cd07b_casca_resumo.txt": "4f4ea8a19dcd26a0a32b2342b710ee7781e34486936b42c2026563b05e0a2861"
+ }
+}

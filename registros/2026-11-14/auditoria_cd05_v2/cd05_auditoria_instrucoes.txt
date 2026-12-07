@@ -1,0 +1,18 @@
+AUDITORIA DO CD05 v2 - rodada 2 da V8 (pergunta B) - como rotular
+
+Cada linha traz uma unidade (frase) com a unidade anterior e a seguinte do mesmo documento. Preencha so a
+coluna "rotulo" (e, se quiser, "observacao"). Nao altere as outras colunas.
+As perguntas A e C (V6, V7 e V9) foram feitas na v1 (cd05_v1_auditoria) e nao sao refeitas.
+
+PERGUNTA B - A unidade em destaque e uma frase inteira? (instrucao revisada, aprovada em 14/11/2026)
+  FRASE_INTEIRA   frase completa, com sentido proprio, do corpo do texto ou de item de lista; inclui aviso
+                  legal escrito como frase (ex.: "A rentabilidade divulgada nao e liquida de impostos.").
+  FRASE_CORTADA   falta um pedaco no inicio ou no fim (a frase continua na unidade vizinha).
+  FRASES_GRUDADAS duas ou mais frases que deveriam estar separadas, ou texto de colunas/tabela misturado.
+  NAO_E_FRASE     titulo ou cabecalho; texto repetido na margem das paginas; nota de rodape ou fonte
+                  ("Fonte: ..."); nome solto (empresa, fundo); item de lista sem frase (ex.: "Aval dos
+                  socios;"); rotulo seguido de valor; linha de tabela; numero solto.
+  Criterio pre-registrado: proporcao de FRASE_INTEIRA >= 0,90 sobre todas as unidades auditadas.
+
+Ao terminar, salve como CSV e rode:
+  python scripts/cd05_selecionar_segmentar_fnet.py --estagio avaliar --auditoria <csv> [--write]

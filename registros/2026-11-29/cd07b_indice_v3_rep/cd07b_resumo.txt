@@ -1,0 +1,18 @@
+CD07b_v1 1.1.0 - fase 1 (indice de manchetes) - 2026-11-29T04:17:25+00:00
+duracao: 0.19 h
+
+[acionista] pedidos 14; status {200: 3, 301: 1}; robots 200; intervalo 5 s; parada: 10 timeouts ou falhas de rede seguidos
+  sitemap posts: 1 filhos lidos (0 mensais na janela; 0 fora); 1000 URLs; 988 de artigo; 17 relevantes; 10 timeouts ou falhas de rede seguidos
+  indice: 17 URLs; relevantes 17; com FII 7; datas de publicacao por ano: {}
+  origem das datas: {'sitemap_lastmod': 17}
+
+FNET: ok; painel: ok
+FIIs com ao menos 1 noticia no indice: 6 de 346
+FIIs que atingem a meta de 200 documentos (indice + FNET): 8 de 346
+noticias por FII no indice: mediana 0; maximo 2
+V-N1 preliminar (so manchetes, data de publicacao declarada): 0 de 346 FIIs com noticia em >= 25% das semanas elegiveis
+
+V-A4 (so relatada, V-A4a): itens de FII coletados na janela x contagem C7 da lista v1:
+  acionista: coletados 17 (sem data 0); lista 3253 (estimativa); razao 0.005; estimativa_sem_ic95; ABAIXO DE 100
+
+Portao G1: ver cd07b_cobertura_fii.csv, cd07b_fontes_resumo.csv e cd07b_validacoes.csv antes da fase 2.

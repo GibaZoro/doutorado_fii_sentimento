@@ -1,0 +1,68 @@
+MESTRADO  : scripts 00–23
+
+1. Sequência do mestrado — 00 até 23
+
+Título operacional sugerido:
+Previsão explicável multi-horizonte de retornos em FIIs brasileiros com painel semanal auditável
+
+Contribuição científica:
+painel auditável + previsão fora da amostra + ablação informacional + explicabilidade SHAP.
+
+
+| Nº | Script                                       | Procedimento                                                                             | Ambiente |
+| -: | -------------------------------------------- | ---------------------------------------------------------------------------------------- | -------- |
+| 00 | `00_criar_estrutura_projeto.py`              | Criar diretórios, manifestos, configuração e README inicial                              | Local    |
+| 01 | `01_coletar_dados_okanebox.py`               | Coletar dados brutos de FIIs: cotas, dividendos, demonstrativos e ativos                 | Local    |
+| 02 | `02_validar_dados_brutos.py`                 | Validar estrutura, datas, duplicatas, campos ausentes e cobertura bruta                  | Local    |
+| 03 | `03_construir_painel_semanal_amplo.py`       | Construir painel semanal amplo com fechamento `W-FRI`                                    | Local    |
+| 04 | `04_auditar_painel_amplo.py`                 | Auditar cobertura, missing, stale fill, extremos e elegibilidade                         | Local    |
+| 05 | `05_construir_painel_mercado_minimo.py`      | Definir universo operacional mínimo de FIIs elegíveis                                    | Local    |
+| 06 | `06_integrar_macro_financeiro.py`            | Integrar SELIC, CDI, IPCA, IFIX, Ibovespa, dólar, juros e taxa real                      | Local    |
+| 07 | `07_gerar_features_temporais.py`             | Criar lags, médias móveis, volatilidade, momentum, ranks e regimes simples               | Local    |
+| 08 | `08_definir_targets_horizontes.py`           | Definir targets de retorno, retorno total, risco, yield e ranking                        | Local    |
+| 09 | `09_criar_splits_walk_forward.py`            | Criar janelas walk-forward com embargo por horizonte                                     | Local    |
+| 10 | `10_preprocessar_modelagem.py`               | Aplicar imputação, winsorização, padronização e bloqueio de vazamento                    | Local    |
+| 11 | `11_treinar_linhas_referencia.py`            | Treinar linhas de referência: retorno zero, médias, IFIX, OLS, Ridge, Lasso e ElasticNet | Local    |
+| 12 | `12_treinar_modelos_arvores.py`              | Treinar RF, ExtraTrees, XGBoost, LightGBM, CatBoost e HistGradientBoosting               | Colab    |
+| 13 | `13_avaliar_previsoes_oos.py`                | Avaliar MAE, MSE, RMSE, (R^2_{OOS}), acurácia direcional e RankIC                        | Local    |
+| 14 | `14_testar_ablation_blocos.py`               | Avaliar ganho incremental de mercado, dividendos, demonstrativos, ativos e macroeconomia | Colab    |
+| 15 | `15_explicabilidade_shap.py`                 | Calcular SHAP global, temporal, por horizonte e por classe de carteira                   | Colab    |
+| 16 | `16_estabilidade_explicativa.py`             | Calcular Jaccard, correlação de rankings SHAP e estabilidade de sinal                    | Local    |
+| 17 | `17_testes_estatisticos_previsao.py`         | Aplicar Diebold-Mariano, Newey-West e bootstrap para previsão                            | Local    |
+| 18 | `18_consolidar_figdata_mestrado.py`          | Consolidar dados finais de figuras do mestrado em `outputs/figdata/`                     | Local    |
+| 19 | `19_consolidar_tabdata_mestrado.py`          | Consolidar dados finais de tabelas do mestrado em `outputs/tabdata/`                     | Local    |
+| 20 | `20_gerar_figuras_pdf_mestrado.py`           | Gerar figuras PDF vetoriais lendo somente `outputs/figdata/`                             | Local    |
+| 21 | `21_gerar_tabelas_tex_mestrado.py`           | Gerar tabelas `.tex` lendo somente `outputs/tabdata/`                                    | Local    |
+| 22 | `22_relatorio_reprodutibilidade_mestrado.py` | Gerar hashes, versões, parâmetros, árvore de arquivos e relatório                        | Local    |
+| 23 | `23_montar_pacote_artigo_mestrado.py`        | Montar pacote final do artigo de mestrado e repositório                                  | Local    |
+
+
+Cenários do mestrado
+R0-M — Linhas de referência
+Entradas: mercado + dividendos básicos.
+Modelos: retorno zero, médias históricas, IFIX, modelos lineares.
+Finalidade: estabelecer comparação mínima forte.
+
+R1-M — Previsão completa sem texto
+Entradas: mercado + dividendos + demonstrativos + ativos + macroeconomia.
+Modelos: árvores e boosting.
+Finalidade: testar ganho preditivo fora da amostra.
+
+R2-M — Explicabilidade e estabilidade
+Entradas: modelos finalistas de R1-M.
+Método: SHAP + estabilidade temporal.
+Finalidade: avaliar coerência explicativa por janela e horizonte.
+
+S-M — Sensibilidades
+S1: sem macroeconomia.
+S2: sem demonstrativos.
+S3: sem composição patrimonial.
+S4: horizontes alternativos.
+S5: universo operacional alternativo.
+
+
+Resultado publicável do mestrado
+
+O mestrado termina com um artigo sobre:
+painel semanal auditável + previsão multi-horizonte + ablação informacional + explicabilidade estável em FII.
+O mestrado não entra em alocação dinâmica de carteiras. Isto preserva força científica para o doutorado.

@@ -1,0 +1,20 @@
+AUDITORIA V2' DO CD04 v3 (escala 346) - mesmas definicoes da rodada 2 do piloto (12/11/2026)
+
+Abra auditoria_v2.html (na mesma pasta das imagens auditoria_v2/) ou use a planilha cd04_auditoria_v2.csv.
+Cada pagina vem de um documento de um FII novo (fora dos 20 do piloto).
+
+Texto visivel = tudo o que uma pessoa leria na pagina: titulos, paragrafos, topicos, tabelas,
+rotulos e legendas de graficos. So nao contam logotipos, marcas d'agua, carimbos, assinaturas
+e o numero da pagina.
+
+COMPLETO                   todo o texto visivel aparece no texto extraido (espacos e quebras de linha nao importam)
+FALTA_TEXTO                aparece parte do texto visivel, mas falta algum trecho
+ORDEM_TROCADA              todo o texto aparece, mas a ordem atrapalha a leitura
+LIXO                       no lugar do texto visivel aparecem simbolos ou letras trocadas
+PAGINA_SEM_TEXTO_EXTRAIDO  a pagina tem texto visivel, mas o texto extraido esta vazio ou quase vazio
+PAGINA_SEM_TEXTO           a pagina nao tem NENHUM texto visivel alem de logotipo, numero, carimbo ou assinatura
+
+Criterios fixados antes (J3a): V2' COMPLETO >= 0,80 nas 30 paginas sorteadas (intervalo de Wilson informado);
+V4' revocacao das marcas de qualidade >= 0,90 nas 60 paginas.
+Ao terminar, baixe o CSV rotulado e rode:
+  python scripts/cd04_extrair_texto_fnet.py --estagio avaliar --escala346 --auditoria <csv> [--write]

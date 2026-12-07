@@ -1,0 +1,19 @@
+CD07b_A_diag_r4 1.0.4 - diagnostico r4 dos portais candidatos (2026-11-28T12:39:45+00:00)
+hosts: 19 em 18 grupos; trabalhadores 6; intervalo 6 s por grupo
+pedidos: 123; bytes: 5338797; duracao: 0.22 h; user-agent: doutorado-fii-corpus/1.0 (contato so no WARC; no manifesto, o sha256)
+
+C2: nao_verificado 18, sim_por_noticias 1
+C3: nao_republicacao_menos_de_20_titulos 1, nao_verificado 18
+C5: host_inacessivel 4, host_inexistente 14, sim 1
+C6: nao_verificado 18, sim 1
+C7: nao 1, nao_verificado 18
+C8: nao_verificado 18, sim 1
+
+passam provisoriamente em C2, C5 e C7 (0): 
+C7 indeterminado (0): 
+C3 provavel republicacao ou agregador: 
+redirecionam para outro dominio: 
+paradas: analisa.genialinvestimentos.com.br: analisa.genialinvestimentos.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; ativonabolsa.com.br: ativonabolsa.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; blog.genialinvestimentos.com.br: blog.genialinvestimentos.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; comoinvestir.thecap.com.br: comoinvestir.thecap.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; diversificainvestimentos.com.br: diversificainvestimentos.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; ehtrend.com.br: ehtrend.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; exame.abril.com.br: exame.abril.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; hubinvestor.com.br: hubinvestor.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; investidordefuturo.com.br: investidordefuturo.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; investimentosnapratica.com.br: investimentosnapratica.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; investplus.com.br: investplus.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; lucandonabolsa.com.br: lucandonabolsa.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; maisumextra.com.br: maisumextra.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; marketinsider.com.br: marketinsider.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; milionarioz.com.br: milionarioz.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; necton.com.br: necton.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; ticker11.com.br: ticker11.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total; tlon.com.br: tlon.com.br: robots.txt inacessivel (sem rede ou erro): tratado como proibicao total
+
+antigo exame.abril.com.br evidencia_1: http://exame.abril.com.br/mercados/cotacoes-bovespa/fundos/ABCP11 -> host_inacessivel (robots.txt: falha de rede) => historico no dominio atual: indeterminado
+antigo exame.abril.com.br evidencia_2: http://exame.abril.com.br/mercados/cotacoes-bovespa/fundos/BBRC11 -> host_inacessivel (robots.txt: falha de rede) => historico no dominio atual: indeterminado

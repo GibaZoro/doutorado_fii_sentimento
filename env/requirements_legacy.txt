@@ -1,0 +1,39 @@
+# env/requirements.txt — Mestrado Glaciano · ambiente LOCAL (CPU: Mac e nos Avell)
+#
+# Resolvido em 2026-09-01 no avell1, venv ~/.venvs/glaciano, Python 3.12.3.
+#
+# Os scripts 00-02c NAO dependem deste arquivo: rodam com stdlib pura, de
+# proposito, para que coleta e reconciliacao funcionem em qualquer maquina sem
+# venv. Inclusive o leitor de config.yaml e proprio do projeto — por isso PyYAML
+# nao aparece aqui. As versoes abaixo passam a ser exigidas a partir do 03.
+#
+#   pandas, pyarrow      03-10   painel, features, targets, splits, matrizes
+#   numpy, scipy         03-17   numerico e RankIC
+#   scikit-learn         11      linhas de referencia
+#   statsmodels          17      Newey-West e Diebold-Mariano
+#   matplotlib           20      figuras (le somente outputs/figdata/)
+#   optuna               12      busca de hiperparametros (TPE)
+#   xgboost lightgbm     12      boosting; lightgbm SEMPRE em CPU deterministico
+#   catboost             12      boosting; CPU, porque a GPU e nao deterministica
+#
+# AMBIENTE HIBRIDO do 12, decidido em 04/09/2026: cinco familias no Avell1 em CPU
+# e o XGBoost no Colab em CUDA. A GTX 950M do Avell1 e SM 50 e o XGBoost 3.4.1 nao
+# e compilado para essa arquitetura. As versoes abaixo sao as EFETIVAS do Avell1 e
+# devem ser reproduzidas no runtime remoto; se alguma nao puder ser instalada la,
+# PARE e reporte - nao troque versao em silencio para o notebook rodar.
+#
+# Ambiente efetivo do Avell1 em 2026-09-04: python 3.12.3
+
+matplotlib==3.11.1
+numpy==2.5.2
+pandas==3.0.5
+pyarrow==25.0.1
+scikit-learn==1.9.0
+scipy==1.18.1
+statsmodels==0.15.0
+
+# Fase 2 - script 12
+optuna==5.0.0
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10

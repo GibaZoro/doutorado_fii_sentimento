@@ -1,0 +1,9 @@
+CD07b duplicatas 1.1.0 - avaliar (auditoria cega S4b; amostra 8c36449bf1a7); regra: so entre fontes diferentes
+Criterio pre-registrado: precisao >= 0,90 em cada faixa a partir do limiar; incerto conta como nao (conservador); se 0,5 falhar, o limiar sobe para 0,7.
+  0,3-0,5: 18 de 20 sim (0,900; Wilson 0,699 a 0,972); nao 2; incerto 0; sem os incertos 0,900
+  0,5-0,7: 17 de 20 sim (0,850; Wilson 0,640 a 0,948); nao 3; incerto 0; sem os incertos 0,850 - NAO passa
+  >=0,7: 20 de 20 sim (1,000; Wilson 0,839 a 1,000); nao 0; incerto 0; sem os incertos 1,000 - passa
+S4b: LIMIAR 0,7 VALIDADO.
+  escopo principal: 665 de 37.601 paginas marcadas como quase duplicata (1,77%); o sinal conta so as originais
+  escopo secundario: 0 de 1.067 paginas marcadas como quase duplicata (0,00%); o sinal conta so as originais
+  escopo video: 0 de 2.630 paginas marcadas como quase duplicata (0,00%); o sinal conta so as originais

@@ -1,0 +1,10 @@
+su_tag_p1 status=200 tipo=text/html;charset=UTF-8 bytes=109705 redir=
+su_tag_p2 status=200 tipo=text/html;charset=UTF-8 bytes=111009 redir=
+su_api_tag status=200 tipo=application/json; charset=UTF-8 bytes=138 redir=
+im_api_tag status=200 tipo=application/json; charset=UTF-8 bytes=127 redir=
+im_api_posts status=200 tipo=application/json; charset=UTF-8 bytes=35840 redir=
+im_api_antigos status=200 tipo=application/json; charset=UTF-8 bytes=3447 redir=
+im_msm_2019_05 status=200 tipo=text/xml; charset=UTF-8 bytes=149574 redir=
+im_tudo_sobre_p2 status=200 tipo=text/html; charset=UTF-8 bytes=380890 redir=
+mt_api_tag status=200 tipo=application/json; charset=UTF-8 bytes=126 redir=
+mt_api_posts status=200 tipo=application/json; charset=UTF-8 bytes=38776 redir=

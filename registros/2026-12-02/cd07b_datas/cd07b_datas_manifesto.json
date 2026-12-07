@@ -1,0 +1,353 @@
+{
+ "etapa": "CD07b datas (E1)",
+ "versao": "1.0.2",
+ "sha256_script": "84416a29a2867adca032abc963dd6695ed5cc1f32d75e4dea2d461a99a483ba5",
+ "quando": "2026-12-03T13:49:09-03:00",
+ "decisoes": {
+  "V1a_V2a_V3a": "02/12/2026 07h46",
+  "U1_e_B": "02/12/2026 09h13"
+ },
+ "parametros": {
+  "janela_dias": 7,
+  "atualizada_h": 24,
+  "min_grupo": 20,
+  "noticias_por_pagina": 1,
+  "max_incompletas": 20
+ },
+ "classes": {
+  "confirma": 11359,
+  "tardia": 18577,
+  "sem_evidencia": 7665,
+  "incompleta": 0
+ },
+ "conferencia_vn3": {
+  "comparadas": 191,
+  "iguais": 191,
+  "diferentes": 0,
+  "depois_do_horizonte": 0,
+  "fora_da_populacao": 9,
+  "incompletas": 0,
+  "sha256_vn3": "8b4fbfad7e97be4e1569d5b413dcc74327bd960627db98f9bc7ff0ab26c79cd4"
+ },
+ "entrada": {
+  "meta_v5": "data/text_corpus/staging/cd07b_textos_v5/cd07b_textos_meta.csv",
+  "sha256_meta_v5": "032f5479400ee3b287f95ed174b11385f2ccb56605eb677a71b56dbcde912b3f",
+  "coleta": {
+   "versao": "1.0.2",
+   "fim": "2026-12-03T13:36:34-03:00",
+   "noticias": 37601,
+   "incompletas": 0,
+   "pedidos": {
+    "rede": 4,
+    "cache": 1295,
+    "falhas": 0,
+    "429": 0,
+    "bytes_rede": 223545
+   },
+   "robots_status": 404,
+   "wayback": "https://web.archive.org",
+   "intervalo_s": 5.0,
+   "paralelo": 3,
+   "sha256_meta_v5": "032f5479400ee3b287f95ed174b11385f2ccb56605eb677a71b56dbcde912b3f",
+   "sha256_config": "d56ffd3b48c6c896153f2354c28ca3d2f1f1828f8ba2f47dabcadd67ce70e6e6",
+   "horizonte_indice_paginado": "20261203041813",
+   "plano": [
+    {
+     "prefixo": "borainvestir.b3.com.br/tipos-de-investimentos/",
+     "noticias": 120,
+     "paginas": 2,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "bpmoney.com.br/mercado/",
+     "noticias": 311,
+     "paginas": 6,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "bpmoney.com.br/negocios/",
+     "noticias": 62,
+     "paginas": 4,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clicagoias.com.br/negocios/",
+     "noticias": 184,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/entrevistas/",
+     "noticias": 59,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/hibrido/",
+     "noticias": 188,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/lajes-corporativas/",
+     "noticias": 172,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/logisticos-industriais/",
+     "noticias": 269,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/mercado/",
+     "noticias": 346,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/mercado-imobiliario/",
+     "noticias": 24,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/outros/",
+     "noticias": 28,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/recebiveis-imobiliarios/",
+     "noticias": 57,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/shopping-centers/",
+     "noticias": 121,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "empiricus.com.br/artigos/",
+     "noticias": 532,
+     "paginas": 6,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "exame.com/invest/",
+     "noticias": 328,
+     "paginas": 37,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "exame.com/mercado-imobiliario/",
+     "noticias": 76,
+     "paginas": 4,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "fiis.com.br/noticias/",
+     "noticias": 11148,
+     "paginas": 7,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "forbes.com.br/forbes-money/",
+     "noticias": 106,
+     "paginas": 18,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "fundsexplorer.com.br/noticias/",
+     "noticias": 1476,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "guiadoinvestidor.com.br/mercado/",
+     "noticias": 70,
+     "paginas": 3,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "guiadoinvestidor.com.br/noticias/",
+     "noticias": 106,
+     "paginas": 6,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "infomoney.com.br/mercados/",
+     "noticias": 621,
+     "paginas": 215,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "infomoney.com.br/minhas-financas/",
+     "noticias": 29,
+     "paginas": 52,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "infomoney.com.br/negocios/",
+     "noticias": 28,
+     "paginas": 30,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "infomoney.com.br/onde-investir/",
+     "noticias": 2563,
+     "paginas": 49,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "infomoney.com.br/politica/",
+     "noticias": 20,
+     "paginas": 53,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "investidor10.com.br/noticias/",
+     "noticias": 977,
+     "paginas": 6,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "investnews.com.br/financas/",
+     "noticias": 200,
+     "paginas": 8,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "mercadohoje.uai.com.br/2024/",
+     "noticias": 76,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "mercadohoje.uai.com.br/2025/",
+     "noticias": 86,
+     "paginas": 2,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "mercadohoje.uai.com.br/2026/",
+     "noticias": 129,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "monitordomercado.com.br/noticias/",
+     "noticias": 233,
+     "paginas": 24,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "neofeed.com.br/negocios/",
+     "noticias": 62,
+     "paginas": 4,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "nordinvestimentos.com.br/blog/",
+     "noticias": 416,
+     "paginas": 5,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "orionresearch.com.br/noticias/",
+     "noticias": 958,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "statusinvest.com.br/noticias/",
+     "noticias": 1433,
+     "paginas": 1,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "suno.com.br/noticias/",
+     "noticias": 6184,
+     "paginas": 40,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "acionista.com.br/",
+     "noticias": 2731,
+     "paginas": 39,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "borainvestir.b3.com.br/",
+     "noticias": 39,
+     "paginas": 12,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "bpmoney.com.br/",
+     "noticias": 38,
+     "paginas": 59,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "capitalist.com.br/",
+     "noticias": 166,
+     "paginas": 94,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "clubefiinews.com.br/",
+     "noticias": 81,
+     "paginas": 2,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "exame.com/",
+     "noticias": 49,
+     "paginas": 512,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "infomoney.com.br/",
+     "noticias": 36,
+     "paginas": 1290,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "investnews.com.br/",
+     "noticias": 52,
+     "paginas": 98,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "moneytimes.com.br/",
+     "noticias": 3858,
+     "paginas": 265,
+     "modo": "prefixo"
+    },
+    {
+     "prefixo": "neofeed.com.br/",
+     "noticias": 38,
+     "paginas": 59,
+     "modo": "exato"
+    },
+    {
+     "prefixo": "nordesteinvesting.com.br/",
+     "noticias": 648,
+     "paginas": 8,
+     "modo": "prefixo"
+    }
+   ],
+   "noticias_modo_exato_fora_dos_prefixos": 67
+  }
+ },
+ "sha256": {
+  "cd07b_datas.csv": "7e07ce94ebff11f656f4285456f9aa897b4ab0ad54a399270a406136052bd6a9",
+  "cd07b_datas_por_fonte.csv": "3618f728004d9d29d37bdcf94008758bae05a818ff844992df4ab40862ab5df4",
+  "cd07b_datas_por_ano.csv": "2496ac8740946ba74a0c651ab808900b0ac9fd4ac7c23d7c3ec627fbad43577d",
+  "cd07b_datas_resumo.txt": "ecef2f1c4971feaa4f3fa426fb9ecaed03d946517d7db320a62ee00f3bace5f1"
+ }
+}

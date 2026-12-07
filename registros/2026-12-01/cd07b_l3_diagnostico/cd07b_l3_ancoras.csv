@@ -1,0 +1,15 @@
+tipo,fontes,paginas,frac_cauda,mediana_pct,p90_pct,paginas_trava,criterio_i,criterio_ii,aceita,motivo
+cauda,acionista,2601,0.0065,78.65,89.58,2584,0,0,0,menos de 90% dos acertos nos ultimos 40% do texto; mediana do corte acima de 20%
+cauda,acionista,1566,0.8091,28.26,46.43,473,0,0,0,menos de 90% dos acertos nos ultimos 40% do texto; mediana do corte acima de 20%
+cauda,acionista,99,0.9293,23.99,38.32,21,1,0,0,mediana do corte acima de 20%
+cauda,acionista,1,1.0,12.26,12.26,0,1,1,1,
+cauda,orionresearch,279,1.0,9.02,12.35,0,1,1,1,
+cauda,clubefiinews,45,0.7556,13.07,63.39,11,0,1,0,menos de 90% dos acertos nos ultimos 40% do texto
+cauda,infomoney,11,0.1818,77.92,90.42,9,0,0,0,menos de 90% dos acertos nos ultimos 40% do texto; mediana do corte acima de 20%
+cauda,infomoney,88,0.9545,6.83,17.21,4,1,1,1,
+cauda,nordinvestimentos,1,1.0,32.85,32.85,0,1,0,0,mediana do corte acima de 20%
+linha,todas,2601,0.0065,0.67,1.13,0,0,1,0,menos de 90% dos acertos nos ultimos 40% do texto
+linha,todas,78,1.0,1.15,1.65,0,1,1,1,
+linha,todas,0,0.0,0.0,0.0,0,0,0,0,sem acertos
+linha,todas,0,0.0,0.0,0.0,0,0,0,0,sem acertos
+linha,todas,2,0.5,1.8,2.4,0,0,1,0,menos de 90% dos acertos nos ultimos 40% do texto

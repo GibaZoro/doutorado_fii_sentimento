@@ -1,0 +1,152 @@
+projeto:
+  nome: doutorado_gilberto
+  desenho: DESENHO_DOUTORADO_GILBERTO.txt
+  modo_reproducao: reprodutibilidade_metodologica
+  legado_00_23: preservar
+  namespace_legado: glaciano
+  namespace_doutorado: gilberto
+execucao:
+  seed_base: 20261008
+  timezone: America/Sao_Paulo
+  gpu_preferida: cuda
+  falhar_sem_cuda_quando_gpu_exigida: true
+texto:
+  fontes_config: config/fontes_textuais.yaml
+  aliases_fii: config/aliases_fii.csv
+  idioma_principal: pt
+  lag_min_semanas: 1
+  regra_anti_vazamento: agregar_por_semana_de_disponibilidade_e_defasar_ao_menos_uma_semana
+  exigir_available_at: true
+  descartar_sem_available_at_na_integracao: true
+sentimento:
+  model_id: null
+  classes:
+    positivo: null
+    neutro: null
+    negativo: null
+  batch_size: null
+  max_length: null
+  device: cuda
+  decisao_pendente: escolher_e_congelar_modelo_e_mapeamento_de_classes_antes_da_execucao_cientifica
+modelos_temporais:
+  econometricos:
+    arima:
+      ativo: true
+      selecao: validation
+      ordens_candidatas: null
+      incluir_constante: true
+    arimax:
+      ativo: true
+      selecao: validation
+      ordens_candidatas: null
+      exog_features: null
+  profundos:
+    ativos:
+    - mlp_temporal
+    - lstm
+    - tcn
+    sequence_length: null
+    epochs: null
+    batch_size: null
+    learning_rate: null
+    hidden_dim: null
+    patience: null
+    decisao_pendente: congelar_hiperparametros_ou_grade_de_validacao
+  minimo_observacoes_por_fii: null
+  refit_asof: true
+  usar_resultados_realizados_apos_disponibilidade: true
+  nota_refit_asof: em t, target de origem s só entra se s+h <= t
+meta_selecao:
+  familias_candidatas:
+  - xgboost
+  - catboost
+  - lightgbm
+  fonte_desempenho: validation
+  usar_test_na_selecao: false
+  k_shap: null
+  minimo_recorrencia: null
+  minimo_estabilidade_jaccard: null
+  minimo_ganho_validacao: null
+  regra_combinacao: null
+  decisao_pendente: congelar_limites_e_regra_antes_de_gerar_lista_final
+  permutation_scope: within_week
+  permutation_repeats: null
+  seed: 20261008
+  produzir_diagnostico_com_limites_pendentes: true
+retreino_finalistas:
+  familias: null
+  reutilizar_hiperparametros_legado: null
+  retunar_no_painel_enriquecido: null
+  decisao_pendente: escolher_uma_das_duas_politicas_sem_consultar_test
+  n_trials_optuna: null
+  agregacao_modelos: null
+  cenarios:
+  - R1D
+  - S1_sem_sentimento
+  - S2_sem_meta_selecao
+portfolio:
+  target_coluna: null
+  horizon_weeks: null
+  estrategia_objetivo: null
+  aversao_risco: null
+  peso_maximo_ativo: null
+  turnover_maximo: null
+  custo_bps: null
+  participacao_max_volume: null
+  notional_brl: null
+  permitir_short: false
+  benchmark: null
+  decisao_pendente: congelar_parametros_de_alocacao_antes_da_avaliacao_oos
+  rebalance_every_weeks: null
+  minimo_ativos: null
+  solver: CLARABEL
+  sensibilidades:
+    custos_bps: null
+    participacao_max_volume: null
+    turnover_maximo: null
+risco:
+  lookback_weeks: null
+  minimo_observacoes: null
+  shrinkage: ledoit_wolf
+  metodo_portfolio: null  # escolher antes de avaliar o TEST: ledoit_wolf/downside/garch_corr_shrink
+  downside_threshold: 0.0
+  cvar_alpha: null
+  garch:
+    ativo: true
+    p: 1
+    q: 1
+    mean: Constant
+    dist: normal
+  decisao_pendente: congelar_janela_minimo_e_alpha_cvar
+  metodos:
+  - ledoit_wolf
+  - downside
+  - garch_corr_shrink
+  correlacao_garch: ledoit_wolf
+  retorno_coluna: CPULT
+inferencia_portfolio:
+  benchmark: null
+  alpha: 0.05
+  nivel_confianca: 0.95
+  bootstrap_replicacoes: null
+  spa_replicacoes: null
+  nw_lag: automatico_com_piso_horizonte
+  decisao_pendente: congelar_benchmark_e_numero_de_replicacoes
+  lateralidade: bilateral
+  spa_studentize: true
+regimes:
+  serie_markov: IFIX
+  k_regimes: null
+  switching_variance: true
+  regimes_economicos_explicitos: null
+  decisao_pendente: definir_numero_de_regimes_e_regras_explicitas_sem_olhar_resultados_de_carteira
+  markov_ex_post: true
+  regras_csv: null
+publicacao:
+  artigo_2: alocacao_dinamica_explicavel_com_sentimento_selecao_metaexplicavel_custos_liquidez_e_regimes
+  artigo_3_opcional: valor_incremental_do_sentimento_e_estabilidade_explicativa
+  figuras_doutorado:
+  - portfolio_cumulative
+  - metricas_economicas
+  - meta_selecao
+  - regimes

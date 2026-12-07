@@ -1,0 +1,2 @@
+1eb7db1dfbbb54d985f3951b654d499464251f800d5469fbfaa421b4c62d9e4a  cd05_v3_auditoria_instrucoes.txt
+74d16c613cddb175ad1bf9cfa07ff7631a458032526dc9cbc71f61a952b0ff98  cd05_v3_auditoria_manifesto.json

@@ -1,0 +1,184 @@
+{
+  "ambiente": {
+    "plataforma": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "cd01_sha256": {
+    "cd01_cadastro_fiis.parquet": "54e42771700981995c6fbc685776b241074db241ecc370812edb86939d030816",
+    "cd01_denominacoes_fiis.parquet": "09249f81a78b8246d557bb06c8b0f16617209cc458af6eec184ac13e1fa7f95f"
+  },
+  "coletor_cd07b_sha256": "062a3fb4db6e9e891f139290f86d5503f37ff30d9c650501eadca626abc5eab8",
+  "contato_sha256": "100cbed55e2a1507836002c283e69dceee6290ca93c30ba1a3dc8458992a44a9",
+  "entradas_sha256": {
+    "diag_r4_amostra_urls.csv": "3312e6f5a2507b6d10720d0c1712efdd4d005e469e9add1268f905c536ab2819",
+    "diag_r4_capturas.csv": "fda719c863a4e95e05e11da1491dc7fbd989f803969a55b5c4862258732065a5",
+    "diag_r4_hosts.csv": "a61b60402c361c3c83765537d8ffe6ee04bb0b5867c1a3d6ebb048fa8e042aab",
+    "lista_v1": "129812d5720c9af82f2428c508a410312ae55193beb08975aba1fe39f1570f03",
+    "manifesto_r4": "4bba66b926bc1644a70f3bcf69085891072cfe9e47868f5a485eeb846541817d"
+  },
+  "fim_utc": "2026-11-28T14:22:52+00:00",
+  "grupos": {
+    "acionista.com.br": [
+      "acionista.com.br"
+    ],
+    "bloomberglinea.com.br": [
+      "bloomberglinea.com.br"
+    ],
+    "caminhoparariqueza.com.br": [
+      "caminhoparariqueza.com.br"
+    ],
+    "capitalaberto.com.br": [
+      "capitalaberto.com.br"
+    ],
+    "clicagoias.com.br": [
+      "clicagoias.com.br"
+    ],
+    "cnnbrasil.com.br": [
+      "cnnbrasil.com.br"
+    ],
+    "estadao.com.br": [
+      "economia.estadao.com.br"
+    ],
+    "fiibrasil.com": [
+      "fiibrasil.com"
+    ],
+    "fiibrasil.com.br": [
+      "fiibrasil.com.br"
+    ],
+    "globo.com": [
+      "valor.globo.com",
+      "valorinveste.globo.com"
+    ],
+    "inteligenciafinanceira.com.br": [
+      "inteligenciafinanceira.com.br"
+    ],
+    "investidor10.com.br": [
+      "investidor10.com.br"
+    ],
+    "investidorinstitucional.com.br": [
+      "investidorinstitucional.com.br"
+    ],
+    "istoedinheiro.com.br": [
+      "istoedinheiro.com.br"
+    ],
+    "rac.com.br": [
+      "correio.rac.com.br"
+    ],
+    "statusinvest.com.br": [
+      "statusinvest.com.br"
+    ],
+    "trademarketbrasil.com.br": [
+      "trademarketbrasil.com.br"
+    ],
+    "traders.com.br": [
+      "tc.com.br"
+    ],
+    "uol.com.br": [
+      "folha.uol.com.br"
+    ],
+    "uqbar.com.br": [
+      "uqbar.com.br"
+    ],
+    "valor.com.br": [
+      "valor.com.br"
+    ]
+  },
+  "inicio_utc": "2026-11-28T14:12:52+00:00",
+  "modo": "rodada_unica_d1a",
+  "n_hosts": 22,
+  "n_pedidos": 502,
+  "outputs_sha256": {
+    "r4c_amostra_urls.csv": "7cb1023447a6d11ee2e664e811c0faad4674fb0ea9550cf57ba6d3fa3d4fb79e",
+    "r4c_capturas.csv": "3c7c4cbb68c756743a7373f43ca528154039d2c155c2156744a7da454e3c3787",
+    "r4c_hosts.csv": "e6ca6fedf2a8bbdab160b4f4612315b0678af3cec22c776b4d2094c6cf64be60",
+    "r4c_noticias.csv": "128e7552c188fbb54dab9e530f352d85b768e4c801ddd36c2e209c5f2bd56623",
+    "r4c_resumo.txt": "ff45cbe05e0d23c70e04ae4695c68dd4c5760e9dc1dfa75756270e2521a00cbc",
+    "r4c_sitemaps.csv": "c1238c61c821df27ccc8fccf51eaeeb22d9235b497b0126627cbe91ba581e4d5",
+    "warc/acionista.com.br.warc.gz": "3bda4a7d029aa1aa94ab1e5b9fad5e9a415d8b446c16aed66fac6dde6f94b1f7",
+    "warc/bloomberglinea.com.br.warc.gz": "ef3f5a90c8d4db4c95ce1561ff0c91860e164ade67f60723efc1a2484a4a0418",
+    "warc/caminhoparariqueza.com.br.warc.gz": "6c2815cd67f57226adc6279d428555313a98d45373c8c014de4dd2db88d72653",
+    "warc/capitalaberto.com.br.warc.gz": "a838367ebd623cb9ccff6b034030be96d04631c0af895c78f0bf6f671fd13bcb",
+    "warc/clicagoias.com.br.warc.gz": "5479fa9f16615226129d345d1ad1857c9c51a0f6f181c81a995c9f35cab725c4",
+    "warc/cnnbrasil.com.br.warc.gz": "be352419d8aa49b99732715c9bb367ca35f80f7384dde2190c084e5c60d63269",
+    "warc/estadao.com.br.warc.gz": "f71d59c1c6f5d645582f1cb6c399340f51490ff733fcb0c8f72ec1e962e60345",
+    "warc/fiibrasil.com.br.warc.gz": "0de83cf2f64832ed6362dda504a513aebe887761f5b3f46c6475d2d409246d17",
+    "warc/fiibrasil.com.warc.gz": "fbdd327e9ef563f35ec3a7afbf142a9347da8dfa6d79a328d86717372459b9ce",
+    "warc/globo.com.warc.gz": "8bbecf8eed0e6e426ddbfce283571efdf675c1b0cf97727837b9f41b147eb06e",
+    "warc/inteligenciafinanceira.com.br.warc.gz": "ed497c322cef673b95f68ec7c5ae691d277fa62c0e57b68d790e36ac37695441",
+    "warc/investidor10.com.br.warc.gz": "7454536057f63c1fb4224e480e38274587c10173d479b512be990d7db04c57f7",
+    "warc/investidorinstitucional.com.br.warc.gz": "bd53b19b89546b763b7c247705fdd542957711e09e617928206d60a662d6c6ed",
+    "warc/istoedinheiro.com.br.warc.gz": "038b762abd54d25f10dca7d6b647cd9db8f4eb171b6984b7f77ead212752935c",
+    "warc/rac.com.br.warc.gz": "bd17b62d8d3888705377b3191f1ed66c6fa8fe099be953264dc55aeb6b95356f",
+    "warc/statusinvest.com.br.warc.gz": "da4e6b8dc5c9fcb946b08ad58a0c003b6f580d40e9e5188ed2899d19e220b9b8",
+    "warc/trademarketbrasil.com.br.warc.gz": "e423df2057871249acfc4988e0a41040a15fa48642a35ffeeb65f2213145bdc2",
+    "warc/traders.com.br.warc.gz": "8ac52176708536b121e664df8d592f8ab450d2c92bb0ea2fc4b46a34f0d735bc",
+    "warc/uol.com.br.warc.gz": "af97a26a925af4c21e2bf60d5b2659ed146644bf812c7b86e5f50b30cd905380",
+    "warc/uqbar.com.br.warc.gz": "94481a18de071b6ec68cabcac0a60fcd913305d25bcc1f8ab54c089c26a52d3c",
+    "warc/valor.com.br.warc.gz": "306a550f084bf4656ba73e8fefadc83c491808a172c6b7fc3be8c37e204ff62d"
+  },
+  "planos": {
+    "acionista.com.br": "noticias3",
+    "bloomberglinea.com.br": "sitemaps",
+    "caminhoparariqueza.com.br": "sitemaps",
+    "capitalaberto.com.br": "sitemaps",
+    "clicagoias.com.br": "api_tipo_exata",
+    "cnnbrasil.com.br": "sitemaps",
+    "correio.rac.com.br": "sitemaps",
+    "economia.estadao.com.br": "sitemaps",
+    "fiibrasil.com": "api_categoria_exata",
+    "fiibrasil.com.br": "listagem_exata",
+    "folha.uol.com.br": "sitemaps",
+    "inteligenciafinanceira.com.br": "sitemaps",
+    "investidor10.com.br": "sitemaps",
+    "investidorinstitucional.com.br": "api_amostra30",
+    "istoedinheiro.com.br": "sitemaps",
+    "statusinvest.com.br": "noticias3",
+    "tc.com.br": "r4",
+    "trademarketbrasil.com.br": "api_amostra30",
+    "uqbar.com.br": "sitemaps",
+    "valor.com.br": "segue",
+    "valor.globo.com": "sitemaps",
+    "valorinveste.globo.com": "sitemaps"
+  },
+  "r4_sha256": "afec14ea7f743d4b54d2efccfe624e5b4bb0d28401a8c80caf9463321fddfc93",
+  "regras_fixadas": {
+    "alvo_amostra_fii": 30,
+    "filho_com_data_fora_da_janela": "fica de fora",
+    "intervalo_s_por_grupo": 6.0,
+    "janela_api": [
+      "2010-01-03T23:59:59",
+      "2026-08-11T00:00:00"
+    ],
+    "janela_mes": [
+      [
+        2010,
+        1
+      ],
+      [
+        2026,
+        8
+      ]
+    ],
+    "lista_fixa_sitemaps": [
+      "/sitemap.xml",
+      "/sitemap_index.xml",
+      "/sitemap-index.xml",
+      "/wp-sitemap.xml",
+      "/news-sitemap.xml",
+      "/sitemap-news.xml",
+      "/post-sitemap.xml"
+    ],
+    "max_filhos_sitemap": 50,
+    "max_paginas_amostra": 60,
+    "max_paginas_exata": 120,
+    "max_pedidos_host": 200,
+    "netos_por_indice": 3,
+    "niveis_sitemap": 2,
+    "noticias_abertas": 3,
+    "semente": 20261128
+  },
+  "revisao_script": "1.0.0",
+  "script_sha256": "fc309ff5936aff2013b2012fc78781197464da8efc09ad3fa4c4edebe32925cb",
+  "user_agent_token": "doutorado-fii-corpus",
+  "versao": "CD07b_A_diag_r4c"
+}

@@ -1,0 +1,42 @@
+CD07b_v1 1.1.0 - fase 1 (indice de manchetes) - 2026-11-29T03:00:52+00:00
+duracao: 3.47 h
+
+[clicagoias] pedidos 44; status {200: 44}; robots 200; intervalo 5 s; parada: nao
+  api api_tipo_posts: tag tipo:posts (contagem None); X-WP-Total inicio 4293, fim 4293; 43 paginas; 4293 ids distintos; 0 fora do dominio; 0 fora do padrao de artigo; parou por ultima_pagina
+    itens lidos 4293; com termo de FII ou ticker 184
+  indice: 184 URLs; relevantes 184; com FII 57; datas de publicacao por ano: {'2024': 184}
+  origem das datas: {'api_wp': 184}
+[acionista] pedidos 259; status {200: 79, 301: 1}; robots 200; intervalo 5 s; parada: 10 timeouts ou falhas de rede seguidos
+  sitemap posts: 77 filhos lidos (0 mensais na janela; 0 fora); 77000 URLs; 76364 de artigo; 2714 relevantes; 10 timeouts ou falhas de rede seguidos
+  indice: 2714 URLs; relevantes 2714; com FII 1478; datas de publicacao por ano: {}
+  origem das datas: {'sitemap_lastmod': 2714}
+[statusinvest] pedidos 10; status {200: 10}; robots 200; intervalo 5 s; parada: nao
+  sitemap noticias_indice: 4 filhos lidos (0 mensais na janela; 0 fora); 3237 URLs; 3220 de artigo; 1897 relevantes; 
+  sitemap noticias_posts: 0 filhos lidos (0 mensais na janela; 0 fora); 718 URLs; 704 de artigo; 299 relevantes; 
+  sitemap noticias_posts2: 0 filhos lidos (0 mensais na janela; 0 fora); 1000 URLs; 998 de artigo; 532 relevantes; 
+  sitemap noticias_posts3: 0 filhos lidos (0 mensais na janela; 0 fora); 1000 URLs; 999 de artigo; 680 relevantes; 
+  sitemap noticias_posts4: 0 filhos lidos (0 mensais na janela; 0 fora); 519 URLs; 519 de artigo; 386 relevantes; 
+  indice: 1896 URLs; relevantes 1896; com FII 1552; datas de publicacao por ano: {}
+  origem das datas: {'sitemap_lastmod': 1896}
+[investidor10] pedidos 3; status {200: 3}; robots 200; intervalo 5 s; parada: nao
+  sitemap noticias: 0 filhos lidos (0 mensais na janela; 0 fora); 22988 URLs; 22753 de artigo; 1104 relevantes; 
+  sitemap noticias_recentes: 0 filhos lidos (0 mensais na janela; 0 fora); 32 URLs; 32 de artigo; 3 relevantes; 
+  indice: 1102 URLs; relevantes 1102; com FII 342; datas de publicacao por ano: {'2026': 3}
+  origem das datas: {'sitemap_lastmod': 1099, 'sitemap_news': 3}
+
+FNET: ok; painel: ok
+FIIs com ao menos 1 noticia no indice: 227 de 346
+FIIs que atingem a meta de 200 documentos (indice + FNET): 8 de 346
+noticias por FII no indice: mediana 2; maximo 159
+V-N1 preliminar (so manchetes, data de publicacao declarada): 0 de 346 FIIs com noticia em >= 25% das semanas elegiveis
+
+Validacoes V-N9 (limiares fixados antes do --write):
+  V-N9a clicagoias/api_tipo_posts: 4293 de 4293 (1.0); aprovada: 1
+
+V-A4 (so relatada, V-A4a): itens de FII coletados na janela x contagem C7 da lista v1:
+  clicagoias: coletados 184 (sem data 0); lista 184 (exata); razao 1.0; dentro_de_5%
+  acionista: coletados 2714 (sem data 0); lista 3253 (estimativa); razao 0.834; estimativa_sem_ic95
+  statusinvest: coletados 1433 (sem data 0); lista 9486 (estimativa); razao 0.151; estimativa_sem_ic95
+  investidor10: coletados 978 (sem data 0); lista 1137 (exata); razao 0.86; fora_de_5%
+
+Portao G1: ver cd07b_cobertura_fii.csv, cd07b_fontes_resumo.csv e cd07b_validacoes.csv antes da fase 2.

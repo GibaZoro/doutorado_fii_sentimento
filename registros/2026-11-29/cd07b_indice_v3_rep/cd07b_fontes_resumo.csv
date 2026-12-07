@@ -1,0 +1,2 @@
+"fonte","dominio","robots_status","crawl_delay_s","intervalo_usado_s","pedidos","status_http","parada","itens_indice","itens_relevantes","itens_com_fii","itens_setoriais","data_publicacao_min","data_publicacao_max","datas_por_origem","bytes_baixados","apis"
+"acionista","acionista.com.br","200","","5.0","14","{""200"": 3, ""301"": 1}","10 timeouts ou falhas de rede seguidos","17","17","7","10","","","{""sitemap_lastmod"": 17}","185384","[]"

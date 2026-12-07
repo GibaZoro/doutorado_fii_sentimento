@@ -1,0 +1,19 @@
+moldura,host,veiculo,fonte_m3,url_fonte,evidencia,obs
+M3,valor.globo.com,Valor Econômico,santos2023finbertptbr,https://pcs.usp.br/pcspf/wp-content/uploads/sites/8/2022/12/Banner_PCS3860_COOP_2022_Grupo_C12.pdf,"banner do projeto do FinBERT-PT-BR: portais Valor Econômico, InfoMoney e Exame",
+M3,infomoney.com.br,InfoMoney,santos2023finbertptbr,https://pcs.usp.br/pcspf/wp-content/uploads/sites/8/2022/12/Banner_PCS3860_COOP_2022_Grupo_C12.pdf,idem,
+M3,exame.com,Exame,santos2023finbertptbr,https://pcs.usp.br/pcspf/wp-content/uploads/sites/8/2022/12/Banner_PCS3860_COOP_2022_Grupo_C12.pdf,idem,
+M3,infomoney.com.br,InfoMoney,lucasalmda2025ptnews,https://huggingface.co/datasets/lucasalmda/pt-br-financial-news-sentiment,"titulos e descricoes de InfoMoney, Valor e Exame (conferido em 15/11)",
+M3,valor.globo.com,Valor,lucasalmda2025ptnews,https://huggingface.co/datasets/lucasalmda/pt-br-financial-news-sentiment,idem,
+M3,exame.com,Exame,lucasalmda2025ptnews,https://huggingface.co/datasets/lucasalmda/pt-br-financial-news-sentiment,idem,
+M3,g1.globo.com,G1,carosia2022replicacao,https://repositorioslatinoamericanos.uchile.cl/handle/2250/5363096,"pacote de replicacao da tese de Carosia: noticias nao rotuladas de 2010-2020 de G1, Folha de Sao Paulo e Estadao",o texto de carosia2021investment nao foi conferido
+M3,folha.uol.com.br,Folha de São Paulo,carosia2022replicacao,https://repositorioslatinoamericanos.uchile.cl/handle/2250/5363096,idem,
+M3,estadao.com.br,Estadão,carosia2022replicacao,https://repositorioslatinoamericanos.uchile.cl/handle/2250/5363096,idem,
+M3,infomoney.com.br,InfoMoney,souza2026sectorlexicons,https://aclanthology.org/2026.stil-1.35.pdf,"secao 3.1: InfoMoney, Economia UOL, Investing, Valor Investe e Valor Economico (via GNews API)",achado durante a M3; nao estava na lista da proposta
+M3,economia.uol.com.br,Economia UOL,souza2026sectorlexicons,https://aclanthology.org/2026.stil-1.35.pdf,idem,idem
+M3,br.investing.com,Investing,souza2026sectorlexicons,https://aclanthology.org/2026.stil-1.35.pdf,"idem; host da edicao brasileira, a conferir na triagem",idem
+M3,valorinveste.globo.com,Valor Investe,souza2026sectorlexicons,https://aclanthology.org/2026.stil-1.35.pdf,idem,idem
+M3,valor.globo.com,Valor Econômico,souza2026sectorlexicons,https://aclanthology.org/2026.stil-1.35.pdf,idem,idem
+M3,suno.com.br,Suno Notícias,links do orientador (N8h),https://www.suno.com.br/noticias/tags/fundos-imobiliarios-fiis/,link enviado em 20/11,
+M3,infomoney.com.br,InfoMoney,links do orientador (N8h),,link enviado em 20/11,
+M3,moneytimes.com.br,Money Times,links do orientador (N8h),,link enviado em 20/11,
+M3,clubefii.com.br,Clube FII,links do orientador (N8h),,link enviado em 20/11 (area de comunicados),

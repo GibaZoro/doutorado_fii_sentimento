@@ -1,0 +1,10 @@
+Datas 1.0.2 - E1 para o escopo principal da v5 (V1a e opcao B: so a E1)
+Noticias: 37601; coleta terminada em 2026-12-03T13:36:34-03:00; horizonte do indice paginado: 20261203041813
+Classes: confirma 11359 (30.2%), tardia 18577 (49.4%), sem evidencia 7665 (20.4%), incompleta 0
+Com evidencia (entram na analise principal): 29936 (79.6%)
+T - data declarada: mediana 18.7 d, p10 0.0 d, p90 384.3 d
+Evidencia mais de 1 dia antes da data declarada: 65
+Atualizadas mais de 24 h depois da publicacao (U1): 3226
+Modo da E1: prefixo 37244, exato 357
+Conferencia com a V-N3' (191 noticias da amostra na populacao): iguais 191, diferentes 0, explicadas pelo horizonte do indice 0
+Pedidos da coleta: {'rede': 4, 'cache': 1295, 'falhas': 0, '429': 0, 'bytes_rede': 223545}

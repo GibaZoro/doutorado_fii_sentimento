@@ -1,0 +1,6 @@
+# Para desfazer o passo 1 da fase 2 da CD07b, se algo falhar depois da instalacao:
+# volta o charset-normalizer para a versao que estava no .venv_gilberto em 27/11/2026.
+# sha256 conferidos com o PyPI em 29/11/2026.
+charset-normalizer==3.5.2 \
+    --hash=sha256:3d31298449090ab8d47b7b1b2a555ff73cac7ed438a08b7ac160980c7ebed649 \
+    --hash=sha256:b6b751274acb69d77b3323d6b7dbaa3c7fdfc1eb829b7eb61d262f32e1af9685

@@ -1,0 +1,13 @@
+CD07b paginas-casca 1.0.0 - preparar (S5; so leitura)
+Regra: escopo principal; pares da mesma fonte com Jaccard sem trocar digitos >= 0,95; grupos com 2 ou mais paginas
+Grupos: 68; paginas: 182 de 37.601 do principal
+  acionista: 24 grupos, 93 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 40.5
+  infomoney: 22 grupos, 44 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 370
+  fundsexplorer: 10 grupos, 21 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 367.5
+  nordesteinvesting: 5 grupos, 10 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 371
+  moneytimes: 2 grupos, 4 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 567
+  monitordomercado: 2 grupos, 4 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 207.5
+  nordinvestimentos: 1 grupos, 2 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 1011
+  statusinvest: 1 grupos, 2 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 541
+  suno: 1 grupos, 2 paginas; tamanho do texto (mediana dos grupos, em 5-shingles): 810
+Paginas por grupo: 21: 1 grupos, 8: 2 grupos, 5: 2 grupos, 4: 2 grupos, 3: 5 grupos, 2: 56 grupos

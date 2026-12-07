@@ -1,0 +1,9 @@
+# Ambiente-alvo do doutorado. Instale primeiro requirements_legacy.txt em Python 3.12.x.
+# As dependências abaixo são adicionais às do núcleo 00-23.
+PyYAML>=6.0,<7
+psutil>=5.9,<8
+arch>=7,<9
+transformers>=4.45,<6
+torch>=2.4,<3
+cvxpy>=1.5,<2
+feedparser>=6.0,<7

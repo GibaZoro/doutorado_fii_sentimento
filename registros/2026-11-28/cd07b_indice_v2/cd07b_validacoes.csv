@@ -1,0 +1,20 @@
+validacao,fonte,item,n,n_ok,proporcao,limiar,aprovada
+V-N9a,fiis,api_tipo_news,12938,12938,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,daytradebrasil,api_termos_fii:categories,2882,2882,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,fundsexplorer,api_tipo_news,1800,1800,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,orionresearch,api_termos_fii:tags,967,967,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,capitalizo,api_termos_fii:tags,779,779,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,capitalizo,api_termos_fii:categories,520,520,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,investnews,api_tipo_posts,33895,33895,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,nordesteinvesting,api_termos_fii:tags,3,3,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,nordesteinvesting,api_termos_fii:categories,647,647,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,exame,api_termos_fii:tags,615,615,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,bpmoney,api_termos_fii:tags,411,411,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,mercadohoje,api_termos_fii:tags,303,303,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,mercadohoje,api_termos_fii:categories,8,8,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,guiadoinvestidor,api_termos_fii:tags,191,191,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,capitalist,api_termos_fii:tags,87,87,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,capitalist,api_termos_fii:categories,134,134,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,forbes,api_termos_fii:tags,125,125,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,neofeed,api_termos_fii:tags,100,100,1.0,ids distintos >= X-WP-Total do inicio,1
+V-N9a,neofeed,api_termos_fii:categories,1,1,1.0,ids distintos >= X-WP-Total do inicio,1

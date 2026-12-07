@@ -1,0 +1,14 @@
+{
+  "amostra_manifesto": "a33f34befea46b273b6b75ab0373fe76c1528e6d42f2bb804fc8d528f69d9c26",
+  "aprovado": true,
+  "etapa": "avaliar-vn2",
+  "gerado_utc": "2026-12-04T01:01:21+00:00",
+  "observacoes_so_no_wsl": true,
+  "outputs_sha256": {
+    "cd25_vn2_avaliacao.json": "38be86734237835c66d077c8c73b910e9539d74a8038ddf6db64cdbeef08be0b",
+    "cd25_vn2_avaliacao_resumo.txt": "0b8666729b1882d0d9d4c5c4c2e7bbdad581f539a06800d6f9f826cb6aacf633",
+    "cd25_vn2_rotulada.csv": "317ab1383e4c54df105f0e0bac3f53fe2ce746c86cafaa95d6f951c694b383a0"
+  },
+  "revisao_script": "1.1.0",
+  "rotulos_sha256": "317ab1383e4c54df105f0e0bac3f53fe2ce746c86cafaa95d6f951c694b383a0"
+}

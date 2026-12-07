@@ -1,0 +1,27 @@
+# CD07b, fase 2 (revisao 1.2.0 do coletor): extracao de texto e data das paginas.
+# Proposta aprovada em 29/11/2026, 8h56 ("ok"); E3b da CD07b v2 (20/11). Python 3.12, Linux x86_64.
+# Resolvido contra o .venv_gilberto de 27/11 (freeze_depois.txt do DuckDB): entram 9 pacotes novos e
+# o charset-normalizer passa de 3.5.2 para 3.5.3 (o trafilatura 2.4.0 pede >= 3.5.3).
+# lxml 6.1.3, python-dateutil 4.0.0 e tzdata 2026.6 ja estao no ambiente, na versao pedida, e nao mudam.
+# sha256 conferidos com o PyPI em 29/11/2026.
+trafilatura==2.4.0 \
+    --hash=sha256:49dec72fb60d8bc0bb393a8b447706b511593fe88cfb1fd10d47e35ea2e2bf77
+htmldate==1.11.0 \
+    --hash=sha256:2a5a0d80cce38d3f986a64bb9ab64ba03e5953159b38fd78a841492131ead348
+courlan==1.5.0 \
+    --hash=sha256:a5b121409f864e6ddf39a026ebafabf59c64511d11b336ae30ad4034bbd42b77
+dateparser==1.5.1 \
+    --hash=sha256:1d312d2dbc3cddd61fe96d336af733b54bd01d7beb5657a432c7d1c2a144a5c8
+regex==2026.11.25 \
+    --hash=sha256:d3c40add70ae031f1b4922f30c4ecdc32db3adaa80f4c1ea1129fe1f43e881df
+pytz==2026.6 \
+    --hash=sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3
+tzlocal==5.4.5 \
+    --hash=sha256:ecab534f6d65d9deb4c4ea52c121ab6dd5958e9b878e71dcb102578269752454
+urllib3==2.8.0 \
+    --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3
+certifi==2026.11.20 \
+    --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+charset-normalizer==3.5.3 \
+    --hash=sha256:e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6 \
+    --hash=sha256:96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132

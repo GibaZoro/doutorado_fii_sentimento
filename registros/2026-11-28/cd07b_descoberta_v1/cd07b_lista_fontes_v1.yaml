@@ -1,0 +1,413 @@
+# CD07b-A - lista de fontes v1 (congelada em 28/11/2026).
+# Gerada de diagnosticos/cd07b_r4_v1 e diagnosticos/cd07b_r4_v1_repeticao (sha256 no manifesto), com as regras C1 a C8 e F4 a F8.
+# 'aguardando_classificacao': passa por uma unica rodada do diagnostico complementar (D1a); o que entrar vira a lista v1.1.
+versao_lista: 1
+data: '2026-11-28'
+aprovacoes:
+  proposta_cd07b_a: ok, 27/11/2026 14h43
+  regras_F4_a_F6: ok, 27/11/2026 22h40
+  regra_F7: ok, 27/11/2026 23h07
+  E1_F8_leitura_F6: ok, 28/11/2026 10h04
+janela:
+- '2010-01-04'
+- '2026-08-10'
+regra_C7: pelo menos 100 itens de FII na janela por contagem exata, ou 200 por estimativa; 100 a 199 por estimativa fica aguardando
+fontes_existentes:
+- www.suno.com.br
+- www.infomoney.com.br
+- www.moneytimes.com.br
+incluidas:
+- host: fiis.com.br
+  n_c7: 10655
+  metodo_c7: estimativa_api_amostra
+  observacao: C7 so com o tipo news (10.655); o tipo article e educativo
+- host: daytradebrasil.com.br
+  n_c7: 2882
+  metodo_c7: api_wp
+  observacao: posts de video com descricao curta (lives, hashtags)
+- host: monitordomercado.com.br
+  n_c7: 2787
+  metodo_c7: estimativa_sitemap_amostra_17_de_112
+  observacao: muitas notas padronizadas de inicio de negociacao na B3; API do WordPress vetada no robots.txt, listagem pelo sitemap
+- host: fundsexplorer.com.br
+  n_c7: 1338
+  metodo_c7: estimativa_api_amostra
+  observacao: C7 so com o tipo news (1.338); emissoes e fichas sao dados
+- host: orionresearch.com.br
+  n_c7: 967
+  metodo_c7: api_wp
+  observacao: 'texto das paginas abertas nao extraido no diagnostico (0 caracteres): conferir na fase 2'
+- host: capitalizo.com.br
+  n_c7: 779
+  metodo_c7: api_wp
+  observacao: os 19 titulos recentes com tag de FII sao resumos diarios do Ibovespa; nenhum cita FII no titulo
+- host: investnews.com.br
+  n_c7: 689
+  metodo_c7: estimativa_api_amostra
+  observacao: C7 so com o tipo post (689, IC95% 317 a 1.480); paginas de cotacao fora
+- host: nordesteinvesting.com.br
+  n_c7: 647
+  metodo_c7: api_wp
+  observacao: 'pouco texto extraido nas paginas abertas (cerca de 110 caracteres): conferir na fase 2'
+- host: exame.com
+  n_c7: 615
+  metodo_c7: api_wp
+  observacao: 'texto das paginas abertas nao extraido no diagnostico (0 caracteres): conferir na fase 2; historico desde 2010'
+- host: empiricus.com.br
+  n_c7: 548
+  metodo_c7: estimativa_sitemap_amostra_20_de_22
+  observacao: API do WordPress vetada no robots.txt, listagem pelo sitemap; F6 28 de 30
+- host: nordinvestimentos.com.br
+  n_c7: 495
+  metodo_c7: sitemap_exato_urlset
+  observacao: blog de analise; C3 conferido pelos enderecos (sitemap sem titulos)
+- host: bpmoney.com.br
+  n_c7: 411
+  metodo_c7: api_wp
+  observacao: 'tag de FII inclui itens fora do tema (ex.: patrimonio de candidato)'
+- host: clubefiinews.com.br
+  n_c7: 410
+  metodo_c7: sitemap_exato_urlset
+  observacao: portal de noticias do Clube FII; C3 conferido pelos enderecos (sitemap sem titulos)
+- host: mercadohoje.uai.com.br
+  n_c7: 303
+  metodo_c7: api_wp
+  observacao: cerca de 228 dos 303 itens sao o boletim diario 'Fundos imobiliarios hoje'
+- host: borainvestir.b3.com.br
+  n_c7: 202
+  metodo_c7: sitemap_exato_filhos
+  observacao: portal de conteudo da B3; C3 conferido pelos enderecos (sitemap sem titulos)
+- host: guiadoinvestidor.com.br
+  n_c7: 191
+  metodo_c7: api_wp
+  observacao: ''
+- host: capitalist.com.br
+  n_c7: 134
+  metodo_c7: api_wp
+  observacao: titulos recentes da categoria FII tratam de aluguel e imoveis em geral; 6 de 20 citam FII
+- host: forbes.com.br
+  n_c7: 125
+  metodo_c7: api_wp
+  observacao: ''
+- host: neofeed.com.br
+  n_c7: 100
+  metodo_c7: api_wp
+  observacao: ''
+aguardando_classificacao:
+- host: valor.com.br
+  grupo: I1:dominio_antigo
+  motivo: redireciona para o mesmo artigo em valor.globo.com (F5); segue a decisao do valor.globo.com
+  plano_d1a: segue a decisao do valor.globo.com (mesmo artigo, F5)
+- host: bloomberglinea.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: caminhoparariqueza.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: capitalaberto.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: correio.rac.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: economia.estadao.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: folha.uol.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: inteligenciafinanceira.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: investidor10.com.br
+  grupo: I1:sem_contagem
+  motivo: 'sitemap 200 na previa (1.381 estimados) e 404 no --write; regra de 27/11: indeterminado'
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: uqbar.com.br
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: valor.globo.com
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: valorinveste.globo.com
+  grupo: I1:sem_contagem
+  motivo: nenhum meio do r4 deu a contagem (API, sitemap ou listagem)
+  plano_d1a: sitemaps aninhados (2 niveis, ate 50 filhos) e lista fixa de nomes de sitemap; API quando houver
+- host: clicagoias.com.br
+  grupo: I2:estimativa_100_199
+  motivo: 147 estimados (F6 10 de 10; IC95% Wilson 80 a 265)
+  plano_d1a: 'contagem exata pela API: todos os posts do tipo na janela'
+- host: cnnbrasil.com.br
+  grupo: I2:estimativa_100_199
+  motivo: 109 estimados pelo sitemap (20 de 547 arquivos); F6 3 de 4
+  plano_d1a: sitemap com ate 50 arquivos filhos
+- host: fiibrasil.com.br
+  grupo: I2:estimativa_100_199
+  motivo: 104 pela paginacao da listagem
+  plano_d1a: contagem exata pela listagem paginada
+- host: istoedinheiro.com.br
+  grupo: I3:F4
+  motivo: 'contagem da API invalida pela F4: 10 de 10 itens datados fora da janela, 962.475 itens'
+  plano_d1a: sitemaps (a API ignorou os filtros, F4)
+- host: fiibrasil.com
+  grupo: I3:contagem_ajustada
+  motivo: 'categoria com 608 posts na janela, mas so 5% com endereco de noticia: 30 apos o ajuste'
+  plano_d1a: contagem exata da categoria (608 posts na janela), com o filtro de endereco de noticia
+- host: investidorinstitucional.com.br
+  grupo: I3:paywall_e_F6
+  motivo: paywall nas 3 noticias abertas; estimativa de 214 com 3 itens; F6 nao aceita
+  plano_d1a: amostra de ate 30 itens de FII; C7 so com noticias abertas
+- host: acionista.com.br
+  grupo: I4:C2_C6_nao_verificados
+  motivo: volume claro (3.253 estimados, F6 30 de 30), mas o limite de 60 pedidos chegou antes de abrir as noticias
+  plano_d1a: abrir 3 noticias (C2 e C6)
+- host: statusinvest.com.br
+  grupo: I4:C2_C6_nao_verificados
+  motivo: volume claro (9.486 estimados, F6 30 de 30), mas as paginas abertas eram listas de segmento, sem data
+  plano_d1a: abrir 3 noticias (C2 e C6)
+- host: tc.com.br
+  grupo: I5:redireciona
+  motivo: redireciona para traders.com.br, que nao foi diagnosticado
+  plano_d1a: diagnostico completo do traders.com.br
+- host: trademarketbrasil.com.br
+  grupo: I6:amostra_pequena
+  motivo: 843 estimados com 5 itens (IC95% 362 a 1.929), 2 duplicados; posts de video com pouco texto
+  plano_d1a: amostra de ate 30 itens de FII
+excluidas:
+- host: 1bilhao.com.br
+  criterio: C1
+  motivo: 'o dominio passou a outro site: wa.me'
+- host: mercadonews.com.br
+  criterio: C1
+  motivo: 'o dominio passou a outro site: concursosmaster.com.br'
+- host: osmelhoresinvestimentos.com.br
+  criterio: C1
+  motivo: 'o dominio passou a outro site: raioxpreditivoacademy.com.br'
+- host: br.advfn.com
+  criterio: C2
+  motivo: acesso recusado (403) na API, no sitemap e na secao
+- host: analisa.genialinvestimentos.com.br
+  criterio: C5
+  motivo: 'host_inacessivel: DNS ok, sem resposta em https e http'
+- host: ativonabolsa.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: blog.genialinvestimentos.com.br
+  criterio: C5
+  motivo: 'host_inacessivel: DNS ok, sem resposta em https e http'
+- host: cmcapital.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: comoinvestir.thecap.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: conteudos.xpi.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: diversificainvestimentos.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: economia.uol.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: ehtrend.com.br
+  criterio: C5
+  motivo: dns_sem_endereco (DNS -5)
+- host: einvestidor.estadao.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: estadao.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: exame.abril.com.br
+  criterio: C5
+  motivo: dns_sem_endereco (DNS -5)
+- host: hubinvestor.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: imoveis.estadao.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: investidordefuturo.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: investimentosnapratica.com.br
+  criterio: C5
+  motivo: dns_sem_endereco (DNS -5)
+- host: investplus.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: itau.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: lucandonabolsa.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: maisumextra.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: marketinsider.com.br
+  criterio: C5
+  motivo: dns_sem_endereco (DNS -5)
+- host: master.clear.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: milionarioz.com.br
+  criterio: C5
+  motivo: host_inexistente (DNS -2)
+- host: necton.com.br
+  criterio: C5
+  motivo: 'host_inacessivel: DNS ok, sem resposta em https e http'
+- host: oespecialista.safra.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: parmais.com.br
+  criterio: C5
+  motivo: robots.txt recusado (522), tratado como proibicao total (E7a)
+- host: riconnect.rico.com.vc
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: rodrigocolombo.com.br
+  criterio: C5
+  motivo: robots.txt recusado (526), tratado como proibicao total (E7a)
+- host: spacemoney.com.br
+  criterio: C5
+  motivo: robots.txt veta os caminhos necessarios
+- host: ticker11.com.br
+  criterio: C5
+  motivo: dns_sem_resposta (DNS -3)
+- host: tlon.com.br
+  criterio: C5
+  motivo: 'host_inacessivel: DNS ok, sem resposta em https e http'
+- host: willianrdg.com.br
+  criterio: C5
+  motivo: robots.txt recusado (403), tratado como proibicao total (E7a)
+- host: ademi.org.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_urlset)
+- host: amgcapital.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: analisedeacoes.com
+  criterio: C7
+  motivo: 15 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: analistas.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: andrebona.com.br
+  criterio: C7
+  motivo: 57 itens de FII na janela, abaixo de 100 (api_wp_tax_ajustado)
+- host: anexus.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: blog.toroinvestimentos.com.br
+  criterio: C7
+  motivo: 26 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: bmcnews.com.br
+  criterio: C7
+  motivo: 99 itens de FII na janela, abaixo de 100 (api_wp)
+- host: br.investing.com
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_amostra_20_de_52)
+- host: circulodevalor.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: clubedovalor.com.br
+  criterio: C7
+  motivo: 50 itens de FII na janela, abaixo de 100 (api_wp_tax_ajustado)
+- host: clubefii.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_amostra_20_de_29)
+- host: desmistificandofii.com.br
+  criterio: C7
+  motivo: 1 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: diariodepernambuco.com.br
+  criterio: C7
+  motivo: 46 itens de FII na janela, abaixo de 100 (sitemap_amostra_20_de_918)
+- host: diariodonordeste.verdesmares.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: etfsbrasil.com.br
+  criterio: C7
+  motivo: 5 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: euqueroinvestir.com
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: fiifacil.com.br
+  criterio: C7
+  motivo: 74 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: g1.globo.com
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: guardardinheiro.com.br
+  criterio: C7
+  motivo: 15 itens de FII na janela, abaixo de 100 (sitemap_amostra_17_de_26)
+- host: investidoresbrasil.com.br
+  criterio: C7
+  motivo: 89 itens de FII na janela, abaixo de 100 (api_wp)
+- host: investimentosenoticias.com.br
+  criterio: C7
+  motivo: 6 itens de FII na janela, abaixo de 100 (api_wp_tax_ajustado)
+- host: investmax.com.br
+  criterio: C7
+  motivo: 4 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: levanteideias.com.br
+  criterio: C7
+  motivo: 13 itens de FII na janela, abaixo de 100 (api_wp)
+- host: maisretorno.com
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_amostra_19_de_41)
+- host: monitormercantil.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: omentorfinanceiro.com.br
+  criterio: C7
+  motivo: 7 itens de FII na janela, abaixo de 100 (api_wp_tax_ajustado)
+- host: planejar.org.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_urlset)
+- host: portalrenda.com.br
+  criterio: C7
+  motivo: 25 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: poupardinheiro.com.br
+  criterio: C7
+  motivo: 31 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: quantumfinance.com.br
+  criterio: C7
+  motivo: 37 itens de FII na janela, abaixo de 100 (api_wp)
+- host: renovainvest.com.br
+  criterio: C7
+  motivo: 95 itens de FII na janela, abaixo de 100 (api_amostra)
+- host: rexperts.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_urlset)
+- host: siila.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: site.guiainvest.com.br
+  criterio: C7
+  motivo: 7 itens de FII na janela, abaixo de 100 (api_wp)
+- host: stgestao.com.br
+  criterio: C7
+  motivo: 1 itens de FII na janela, abaixo de 100 (api_wp)
+- host: tradenews.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_urlset)
+- host: varos.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_filhos)
+- host: yubb.com.br
+  criterio: C7
+  motivo: 0 itens de FII na janela, abaixo de 100 (sitemap_exato_urlset)
+- host: sunoresearch.com.br
+  criterio: duplicado
+  motivo: redireciona para suno.com.br, fonte ja incluida; artigos antigos caem na pagina geral (historico perdido)

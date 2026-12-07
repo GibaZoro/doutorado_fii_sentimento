@@ -1,0 +1,43 @@
+{
+ "script": "copia_seguranca.py",
+ "versao": "1.0.0",
+ "sha256_script": "90efab969bfeda69426599ebc2fec192fa29300be1a69737d6c44a49cfbc89a5",
+ "tipo": "completa",
+ "escopo": "projeto",
+ "origem": "/home/gilberto_junior/projetos/Doutorado_Gilberto",
+ "destino": "/mnt/d/Arquivos Gilberto/doutorado_backup/20261201_121417_completa",
+ "copia_anterior": null,
+ "inicio": "2026-12-01T12:14:17-03:00",
+ "fim": "2026-12-01T15:23:15-03:00",
+ "status": "concluida",
+ "arquivos_na_origem": 202176,
+ "bytes_na_origem": 89001604480,
+ "arquivos_copiados": 202176,
+ "bytes_copiados": 89001604480,
+ "arquivos_de_copias_anteriores": 0,
+ "alterados_sem_mudar_data": [],
+ "conferencia_da_origem_no_incremental": null,
+ "removidos_desde_a_anterior": 0,
+ "falhas": 0,
+ "em_uso": 0,
+ "sem_copia": 0,
+ "links_simbolicos": 6,
+ "ignorados": 0,
+ "fora_da_copia": [
+  ".venv_gilberto",
+  ".venv_glaciano",
+  "__pycache__",
+  "copia"
+ ],
+ "registros_conferidos": 1319,
+ "registros_divergentes": 6,
+ "python": "3.12.3",
+ "sha256": {
+  "catalogo.csv": "da2576ca0bc000877a6ec6f39ebb96b86ed148d8ad0569d2a03f9593bcc37bb7",
+  "SHA256SUMS": "3a99eba66104b5964d9b013e83f194d3cf7fd3a752abeb4d4052216444bdbb3f",
+  "links.csv": "b32ae5adc0b407bcf5763ae4ba58240577e3b55767228b4825df91a9fc54d618",
+  "removidos.csv": "e892da781f0e4ec1e5ab2b9cf5dbe114dae309fc11560d157838104a2bc24fab",
+  "falhas.csv": "028a021c3db5f1d479b43ed07d1bd3392fbadbe4e6341c3947b9c623562a8d9d",
+  "registros_divergentes.csv": "bec29699fb6682bf15e80f9a1502f4bc7abebbed346e788997dcd03ba21b6786"
+ }
+}

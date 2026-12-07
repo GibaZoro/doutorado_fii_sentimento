@@ -1,0 +1,389 @@
+host,molduras,m1_n_urls,m1_n_termo,m1_n_ticker,m1_n_coletas,m2_n_consultas,decisao,criterio,motivo,regra
+1bilhao.com.br,M1,68,65,7,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+acionista.com.br,M1;M2,73,53,31,7,5,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+ademi.org.br,M1,24,19,6,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+amgcapital.com.br,M1,23,23,0,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+analisa.genialinvestimentos.com.br,M1;M2,140,138,18,4,3,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+analisedeacoes.com,M2,,,,,7,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+analistas.com.br,M1,54,31,40,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+andrebona.com.br,M1,38,31,9,7,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+anexus.com.br,M1,63,20,49,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+ativonabolsa.com.br,M1,28,8,25,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+blog.genialinvestimentos.com.br,M1,45,44,6,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+blog.toroinvestimentos.com.br,M1,23,21,2,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+bloomberglinea.com.br,M2,,,,,3,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+bmcnews.com.br,M2,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+borainvestir.b3.com.br,M1;M2,36,36,0,3,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+bpmoney.com.br,M1;M2,34,20,21,5,4,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+br.advfn.com,M2,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+br.investing.com,M2;M3,,,,,3,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+caminhoparariqueza.com.br,M1,27,26,6,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+capitalaberto.com.br,M2,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+capitalist.com.br,M1,21,17,4,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+capitalizo.com.br,M1,30,25,7,7,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+circulodevalor.com.br,M1,122,113,25,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+clicagoias.com.br,M1,26,22,8,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+clubedovalor.com.br,M1,62,35,27,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+clubefii.com.br,M1;M2;M3,1093,1093,514,6,12,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+clubefiinews.com.br,M1,74,17,59,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+cmcapital.com.br,M1,23,21,4,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+cnnbrasil.com.br,M1;M2,20,20,0,5,10,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+comoinvestir.thecap.com.br,M1,76,58,28,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+conteudos.xpi.com.br,M1;M2,836,832,227,6,2,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+correio.rac.com.br,M4,,,,,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+daytradebrasil.com.br,M1,112,109,17,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+desmistificandofii.com.br,M1,119,42,77,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+diariodepernambuco.com.br,M2;M4,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+diariodonordeste.verdesmares.com.br,M4,,,,,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+diversificainvestimentos.com.br,M1,24,24,0,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+economia.estadao.com.br,M1,52,52,0,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+economia.uol.com.br,M1;M3,112,103,11,11,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+ehtrend.com.br,M1,26,9,22,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+einvestidor.estadao.com.br,M1;M4,106,96,24,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+empiricus.com.br,M1;M2,189,160,86,7,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+estadao.com.br,M3,,,,,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+etfsbrasil.com.br,M1,160,160,109,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+euqueroinvestir.com,M2,,,,,2,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+exame.abril.com.br,M1,60,50,10,7,,diagnostico,"C1,C4","domínio antigo de veículo da lista (Exame, Valor, Suno), com artigos de FII; o diagnóstico vê se o histórico está no domínio atual",manual
+exame.com,M2;M3,,,,,8,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+fiibrasil.com,M2,,,,,6,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+fiibrasil.com.br,M1,284,277,173,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+fiifacil.com.br,M1,78,36,46,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+fiis.com.br,M1;M2,2013,778,1707,6,16,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+folha.uol.com.br,M1;M3;M4,51,51,0,7,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+forbes.com.br,M2,,,,,4,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+fundsexplorer.com.br,M1;M2,999,33,975,8,3,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+g1.globo.com,M3,,,,,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+guardardinheiro.com.br,M1,445,445,307,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+guiadoinvestidor.com.br,M1;M2,79,40,40,5,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+hubinvestor.com.br,M1,74,23,59,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+imoveis.estadao.com.br,M1,38,38,2,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+inteligenciafinanceira.com.br,M1,67,64,3,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investidor10.com.br,M1;M2,361,353,233,5,9,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investidordefuturo.com.br,M1,61,61,0,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investidoresbrasil.com.br,M1,58,54,7,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investidorinstitucional.com.br,M1,29,29,0,8,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investimentosenoticias.com.br,M1,89,89,2,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investimentosnapratica.com.br,M1,46,43,3,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investmax.com.br,M1,58,56,4,7,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investnews.com.br,M1;M2,190,87,123,5,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+investplus.com.br,M1,128,128,0,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+istoedinheiro.com.br,M2,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+itau.com.br,M2,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+levanteideias.com.br,M1,36,36,0,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+lucandonabolsa.com.br,M1,37,11,32,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+maisretorno.com,M2,,,,,10,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+maisumextra.com.br,M1,20,11,12,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+marketinsider.com.br,M1,31,28,4,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+master.clear.com.br,M1,33,33,0,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+mercadohoje.uai.com.br,M1,70,60,12,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+mercadonews.com.br,M1,37,37,0,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+milionarioz.com.br,M1,37,27,15,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+monitordomercado.com.br,M2,,,,,2,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+monitormercantil.com.br,M2,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+necton.com.br,M1,28,28,0,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+neofeed.com.br,M2,,,,,1,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+nordesteinvesting.com.br,M1,34,19,18,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+nordinvestimentos.com.br,M1,62,26,42,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+oespecialista.safra.com.br,M1;M2,25,19,6,1,2,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+omentorfinanceiro.com.br,M1,237,235,2,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+orionresearch.com.br,M1,100,11,91,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+osmelhoresinvestimentos.com.br,M1,92,81,77,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+parmais.com.br,M1,35,35,4,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+planejar.org.br,M1,46,46,0,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+portalrenda.com.br,M1,32,32,2,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+poupardinheiro.com.br,M1,20,20,4,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+quantumfinance.com.br,M1,28,28,0,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+renovainvest.com.br,M1,57,51,16,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+rexperts.com.br,M1,21,20,1,6,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+riconnect.rico.com.vc,M2,,,,,3,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+rodrigocolombo.com.br,M1,40,20,23,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+siila.com.br,M1,97,65,38,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+site.guiainvest.com.br,M1,49,35,16,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+spacemoney.com.br,M1,134,128,29,5,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+statusinvest.com.br,M1;M2,361,346,180,6,6,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+stgestao.com.br,M1,27,25,11,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+sunoresearch.com.br,M1,57,50,8,4,,diagnostico,"C1,C4","domínio antigo de veículo da lista (Exame, Valor, Suno), com artigos de FII; o diagnóstico vê se o histórico está no domínio atual",manual
+tc.com.br,M1,60,52,14,2,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+ticker11.com.br,M1,22,16,7,1,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+tlon.com.br,M1,479,479,30,7,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+trademarketbrasil.com.br,M1,34,34,4,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+tradenews.com.br,M1,25,22,6,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+uqbar.com.br,M1,454,429,29,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+valor.com.br,M1,48,48,0,6,,diagnostico,"C1,C4","domínio antigo de veículo da lista (Exame, Valor, Suno), com artigos de FII; o diagnóstico vê se o histórico está no domínio atual",manual
+valor.globo.com,M3;M4,,,,,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+valorinveste.globo.com,M3,,,,,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+varos.com.br,M1,34,27,7,3,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+willianrdg.com.br,M1,23,23,0,7,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+yubb.com.br,M1,201,201,93,4,,diagnostico,"C1,C4","veículo brasileiro com notícias, artigos ou análises sobre FII nas URLs; não é fórum nem só dados",manual
+24noticias.sapo.pt,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+abcdoabc.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+accedacris.ulpgc.es,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+adweek.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+aecweb.com.br,M1,25,25,0,4,,exclui,C1,"falso positivo de termo ('wifii', marcas Sanifix/GE iFIX); nada sobre FII",manual
+agfight.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+agnusdeiloja.com.br,M1,21,21,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+agorarn.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+aquarius.com.br,M1,27,27,0,6,,exclui,C1,"falso positivo de termo ('wifii', marcas Sanifix/GE iFIX); nada sobre FII",manual
+archdaily.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+arena.rtp.pt,M2,,,,,2,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+artcocojoias.com.br,M1,20,20,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+artcruz.com.br,M1,125,125,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+artesacrarenovacao.com.br,M1,29,29,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+artesacrarenovacao.commercesuite.com.br,M1,29,29,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+artesanatocosta.com.br,M1,73,73,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+atitude1.com.br,M1,40,25,15,2,,exclui,C1,"rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial",manual
+avemaria.g12.br,M1,64,64,0,3,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+b3.com.br,M1;M2,30,28,2,7,1,exclui,C1,"páginas institucionais, de produto ou de captação (corretora, banco, bolsa), sem seção editorial nas URLs",manual
+ba.gov.br,M2,,,,,5,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+bancointer.com.br,M1,37,37,6,3,,exclui,C1,"páginas institucionais, de produto ou de captação (corretora, banco, bolsa), sem seção editorial nas URLs",manual
+band.com.br,M2,,,,,11,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+barrettmedia.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+bdta.abcd.usp.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+bertolaccini.com.br,M1,23,23,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+betanialojacatolica.com.br,M1,21,21,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+bgrasset.com.br,M1,31,15,23,2,,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+biraartigosreligiosos.com.br,M1,42,42,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+bndes.gov.br,M1,31,31,0,6,,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+bnewssaopaulo.com.br,M2,,,,,2,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+bookfair.com.br,M1,84,84,0,1,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+ca.investing.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+camara.leg.br,M2,,,,,1,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+camilojoalheiros.com.br,M1,24,24,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+canstockphoto.com.br,M1,28,28,0,9,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+cantodapaz.com.br,M1,23,23,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+casadamae.com.br,M1,55,55,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+casadamaeaparecida.com.br,M1,21,21,0,1,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+casadeartigosreligiosos.com.br,M1,45,45,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+cei.g12.br,M1,42,42,0,1,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+celebracaoparamentos.com.br,M1,24,24,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+chart.fundsexplorer.com.br,M1,28,0,28,1,,exclui,C1,"subdomínio técnico (homologação, desenvolvimento ou gráfico) de outro host da lista; não é veículo à parte",manual
+cjf.jus.br,M2,,,,,5,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+cleofas.com.br,M1,26,26,0,8,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+clerobrasil.com.br,M1,26,26,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+clientes.b3.com.br,M2,,,,,2,exclui,C1,"páginas institucionais, de produto ou de captação (corretora, banco, bolsa), sem seção editorial nas URLs",manual
+climate.ec.europa.eu,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+clunl.fcsh.unl.pt,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+cmc.com.br,M1,87,87,0,3,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+cocarbrasilacessorios.com.br,M1,92,92,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+colegioanaliafranco.com.br,M1,38,38,0,6,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+colegioequipe.g12.br,M1,846,846,0,7,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+comfebrasil.com.br,M1,27,27,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+cordis.com.br,M1,63,63,0,8,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+creativejoias.com.br,M1,22,22,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+crucifx.com.br,M1,35,35,0,1,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+csbrj.org.br,M1,35,35,0,2,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+cutelariafiveladeouro.com.br,M1,55,55,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+dados.cvm.gov.br,M1,72,72,0,4,,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+daniatacado.com.br,M1,28,28,0,1,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+datacenterdynamics.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+datto.com.br,M1,23,9,15,2,,exclui,C1,"rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial",manual
+dev.fiis.com.br,M1,54,0,54,1,,exclui,C1,"subdomínio técnico (homologação, desenvolvimento ou gráfico) de outro host da lista; não é veículo à parte",manual
+dinheirovivo.dn.pt,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+docplayer.com.br,M1,60,58,7,6,,exclui,C1,"repositório ou servidor de arquivos (PDF, apresentações, datasets), sem seção editorial",manual
+dol.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+drjoias.com.br,M1,107,107,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+econ.puc-rio.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+edisciplinas.usp.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+elcaribe.com.do,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+elo7.com.br,M1,88,88,0,9,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+emporiomoderno.com.br,M1,74,74,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+en.wikipedia.com,M2,,,,,2,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+es.gov.br,M2,,,,,12,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+espn.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+espndeportes.espn.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+faq.netcombo.com.br,M1,33,33,0,2,,exclui,C1,"falso positivo de termo ('wifii', marcas Sanifix/GE iFIX); nada sobre FII",manual
+fct.unl.pt,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+febijus.com.br,M1,22,22,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+fightful.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+finance.yahoo.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+fisiculturismo.com.br,M1,37,37,0,10,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+fnet.bmfbovespa.com.br,M2,,,,,1,exclui,C1,"o próprio FNET, já usado como fonte oficial de documentos; não é veículo de notícias",manual
+folhabv.com.br,M2,,,,,2,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+fotmob.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+fradonne.com.br,M1,26,26,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+garimpodeouro.com.br,M1,73,73,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+genialinvestimentos.com.br,M1,566,566,206,6,,exclui,C1,"páginas institucionais, de produto ou de captação (corretora, banco, bolsa), sem seção editorial nas URLs",manual
+gladysreligiosos.com.br,M1,103,103,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+gloove.com.br,M1,52,34,20,1,,exclui,C1,"rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial",manual
+gmg-wplg-prod.cdn.arcpublishing.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+goldsites.com.br,M1,37,26,11,2,,exclui,C1,"rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial",manual
+gov.br,M2,,,,,10,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+grandesnomesdapropaganda.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+ground.news,M2,,,,,3,exclui,C1,agregador de links de outros veículos; não publica notícias próprias,manual
+homolog.maisretorno.com,M2,,,,,6,exclui,C1,"subdomínio técnico (homologação, desenvolvimento ou gráfico) de outro host da lista; não é veículo à parte",manual
+horusacabamentos.com.br,M1,23,23,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+hp.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+huggingface.co,M2,,,,,3,exclui,C1,"repositório ou servidor de arquivos (PDF, apresentações, datasets), sem seção editorial",manual
+imagemfolheados.com.br,M1,39,39,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+inf.ufrgs.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+inl.int,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+istoe.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+itatiaia.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+itforum.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+izifix.com.br,M1,37,37,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+jajoias.com.br,M1,49,49,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+jenios.com.br,M1,23,23,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+joiasbrasil.com.br,M1,146,146,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+joiasgold.com.br,M1,21,21,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+joiasnossasenhora.com.br,M1,71,71,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+jornalgrandebahia.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+kinea.com.br,M1,30,23,20,7,,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+kr.investing.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+lapideseternas.com.br,M1,20,20,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+ldpresentes.com.br,M1,38,38,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+learn.microsoft.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+legis.senado.leg.br,M2,,,,,1,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+lista.mercadolivre.com.br,M1,29,29,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+livrarialoyola.com.br,M1,44,44,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+local10.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+loja.sophiefundicao.com.br,M1,38,38,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lojasantaterezinha.com.br,M1,124,124,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lojasrenner.com.br,M1,23,23,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lojaterracotta.com.br,M1,34,34,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lorenzojoias.com.br,M1,100,100,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lp.suno.com.br,M1,30,12,18,5,,exclui,C1,"páginas institucionais, de produto ou de captação (corretora, banco, bolsa), sem seção editorial nas URLs",manual
+lp.sunoresearch.com.br,M1,25,18,7,2,,exclui,C1,"páginas institucionais, de produto ou de captação (corretora, banco, bolsa), sem seção editorial nas URLs",manual
+luizcarrara.com.br,M1,48,48,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lumencatolica.com.br,M1,64,64,0,8,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lunnajoias.produto.rakuten.com.br,M1,39,39,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+lvartigosreligiosos.com.br,M1,139,139,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+macmagazine.com.br,M1,83,83,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+macmagazine.uol.com.br,M1,25,25,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+magnatosbijoux.com.br,M1,24,24,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+marceneiroexpresso.com.br,M1,34,34,0,8,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+metropoles.com,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+migalhas.uol.com.br,M1,35,35,0,1,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+mindassets.cloud.itau.com.br,M2,,,,,1,exclui,C1,"repositório ou servidor de arquivos (PDF, apresentações, datasets), sem seção editorial",manual
+monteblanco.com.br,M1,119,119,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+morana.com.br,M1,42,42,0,3,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+mstg.sherdog.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+museudeartesacra.org.br,M1,24,24,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+namidia.fapesp.br,M2,,,,,20,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+nbcnews.na,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+nei.com.br,M1,50,50,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+neriahjoias.com.br,M1,25,25,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+news.google.com,M2,,,,,7,exclui,C1,agregador de links de outros veículos; não publica notícias próprias,manual
+news.samsung.com,M2,,,,,4,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+newsroom.intel.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+next-fight.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+noticias3d.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+novajerusalempx.com.br,M1,30,30,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+novalumen.com.br,M1,68,68,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+oabrs.org.br,M2,,,,,12,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+offer.thisoldhouse.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+oficinadanet.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+oliberal.com,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+openoffice-org.staged.apache.org,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+opresenterural.com.br,M2,,,,,3,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+orain.eus,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+ourinvest.com.br,M1,93,93,0,5,,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+panrotas.com.br,M2,,,,,6,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+pantheon.ufrj.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+parana.pr.gov.br,M2,,,,,1,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+paulopes.com.br,M1,125,125,0,10,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+pedramistica.com.br,M1,27,27,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+pepot.com.br,M1,29,29,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+petbr.com.br,M1,25,0,25,1,,exclui,C1,"ticker casou com nome de arquivo ou pasta do site (clin11.asp, blog11); nada sobre FII",manual
+petbrasil.com.br,M1,25,0,25,1,,exclui,C1,"ticker casou com nome de arquivo ou pasta do site (clin11.asp, blog11); nada sobre FII",manual
+podcasts.apple.com,M2,,,,,2,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+poli-integra.poli.usp.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+portal.trt3.jus.br,M2,,,,,1,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+portaln10.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+prnewswire.com,M2,,,,,1,exclui,C1,distribuidor de comunicados de imprensa; não é texto editorial,manual
+produto.mercadolivre.com.br,M1,31,31,0,8,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+pt.euronews.com,M2,,,,,2,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+pulvitec.com.br,M1,21,21,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+qhd.com.br,M1,83,45,44,2,,exclui,C1,"rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial",manual
+rbrasset.com.br,M1,42,25,17,6,,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+rdjoias.com.br,M1,29,29,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+realestate.patria.com,M2,,,,,1,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+repositorio.ifsc.edu.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+repositorio.pucsp.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+revistafitos.far.fiocruz.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+richardjoias.com.br,M1,20,20,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+riobravo.com.br,M1;M2,51,50,1,5,1,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+rnp.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+romacrucifixos.com.br,M1,88,88,0,1,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+roofingcontractor.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+rosarionet.com.br,M1,23,23,0,1,,exclui,C1,falso positivo do termo 'fii-' em 'efii' (Ensino Fundamental II); escola ou livraria escolar,manual
+santacrisbiju.com.br,M1,56,56,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+sarajoias.com.br,M1,21,21,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+sbm.org.br,M2,,,,,1,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+senado.leg.br,M2,,,,,10,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+senalnews.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+shopalianca.com.br,M1,22,22,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+showmetech.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+showsite.com.br,M1,77,39,47,2,,exclui,C1,"rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial",manual
+site-novo-homolog.genialinvestimentos.com.br,M1,57,57,20,1,,exclui,C1,"subdomínio técnico (homologação, desenvolvimento ou gráfico) de outro host da lista; não é veículo à parte",manual
+sitedesp.com.br,M1,22,14,12,2,,exclui,C1,"rede de sites com os mesmos textos replicados (mesmos títulos com sufixos -2, -3...) em 7 hosts, misturados a temas sem relação; não é veículo editorial",manual
+sites.exeter.ac.uk,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+sjoartigosreligiosos.com.br,M1,84,84,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+slideshare.net,M2,,,,,1,exclui,C1,"repositório ou servidor de arquivos (PDF, apresentações, datasets), sem seção editorial",manual
+startups.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+tagteam.harvard.edu,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+tapology.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+ted.europa.eu,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+terradaprata.com.br,M1,134,134,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+terramystica.com.br,M1,20,20,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+tinna.com.br,M1,22,22,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+tipranks.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+tnh1.com.br,M2,,,,,1,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+treinoemfoco.com.br,M1,22,22,0,6,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+trf1.jus.br,M2,,,,,1,exclui,C1,órgão público ou entidade de classe; páginas sem relação com notícia de FII,manual
+tribunaonline.com.br,M2,,,,,2,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+trx.com.br,M1,108,6,102,4,,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+tudojoias.com.br,M1,22,22,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+tvtnews.com.br,M2,,,,,2,exclui,C1,veículo ou site brasileiro sem nenhuma URL sobre FII (resultado de busca por ticker sem relação com o fundo),manual
+ufc.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+ufrgs.br,M2,,,,,4,exclui,C1,"acadêmico ou institucional de pesquisa (teses, repositórios, boletins); não é veículo de notícias de FII",manual
+uk.investing.com,M2,,,,,2,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+universoreligioso.com.br,M1,35,35,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+valorainvest.com.br,M1,23,12,17,7,,exclui,C1,"site de gestora ou administradora sobre os próprios fundos (voz do gestor, já coberta pelo FNET); não é veículo editorial",manual
+vaticanus.com.br,M1,87,87,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+velasnovaluz.com.br,M1,45,45,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+vindvedshop.com.br,M1,35,35,0,4,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+viomundo.com.br,M1,160,160,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+virazom.com.br,M1,38,0,38,4,,exclui,C1,"ticker casou com nome de arquivo ou pasta do site (clin11.asp, blog11); nada sobre FII",manual
+waufen.com.br,M1,48,48,0,7,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+waz.com.br,M1,30,30,0,5,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+wikipedia.org,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+wikiwand.com,M2,,,,,1,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+wix.com,M2,,,,,3,exclui,C1,"fora do Brasil ou não voltado ao Brasil (outro país ou outra língua), ou sem relação com FII",manual
+ww69.itau.com.br,M2,,,,,1,exclui,C1,"repositório ou servidor de arquivos (PDF, apresentações, datasets), sem seção editorial",manual
+zonalivrelogistica.futurasistemas.com.br,M1,39,39,0,2,,exclui,C1,"falso positivo do termo 'ifix' dentro de outra palavra (crucifixo, iFixit, multifix etc.); nada sobre FII",automatica_ifix
+analitica.auvp.com.br,M1,130,9,124,2,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+br.linkedin.com,M2,,,,,1,exclui,C4,rede social ou ideias de usuários,manual
+brapi.dev,M2,,,,,7,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+brasilct.com.br,M1,127,127,67,1,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+bullrun.com.br,M1,90,0,90,2,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+cbonds.com,M2,,,,,1,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+cbonds.com.tr,M2,,,,,1,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+cbonds.es,M2,,,,,1,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+conecta.suno.com.br,M1,276,194,97,4,,exclui,C4,fórum ou perguntas e respostas de usuários (com páginas de dados no scanfii),manual
+dividendosfiis.com.br,M1,29,29,15,2,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+fundamentos.capitalizo.com.br,M1,73,1,72,1,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+google.com,M2,,,,,12,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+gurufocus.com,M2,,,,,5,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+hgbrasil.com,M2,,,,,5,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+in.tradingview.com,M2,,,,,10,exclui,C4,rede social ou ideias de usuários,manual
+investimentos.com.br,M2,,,,,1,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+ivalor.com.br,M1,124,124,66,4,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+marketlog.com,M2,,,,,2,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+meusdividendos.com,M2,,,,,5,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+poupi.com.br,M1,89,89,52,5,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+rendafii.com.br,M1,78,0,78,3,,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+respostas.suno.com.br,M1,168,119,56,1,,exclui,C4,fórum ou perguntas e respostas de usuários (com páginas de dados no scanfii),manual
+respostas.sunoresearch.com.br,M1,162,142,27,3,,exclui,C4,fórum ou perguntas e respostas de usuários (com páginas de dados no scanfii),manual
+scanfii.com.br,M1,89,16,83,2,,exclui,C4,fórum ou perguntas e respostas de usuários (com páginas de dados no scanfii),manual
+sgp.gurufocus.com,M2,,,,,2,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+simplywall.st,M2,,,,,4,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+snowball-analytics.com,M2,,,,,1,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+stockanalysis.com,M2,,,,,2,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+stockevents.app,M2,,,,,8,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+tradingview.com,M2,,,,,5,exclui,C4,rede social ou ideias de usuários,manual
+twelvedata.com,M2,,,,,2,exclui,C4,"só páginas de dados (cotação ou ficha), de serviço estrangeiro",manual
+visnoinvest.com.br,M2,,,,,6,exclui,C4,"só páginas de dados (cotação, ficha ou API por ticker), sem seção editorial nas URLs",manual
+infomoney.com.br,M1;M2;M3;M4,825,753,336,12,1,ja_fonte,,fonte já incluída na fase 1 (cd07b_indice_v1),manual
+moneytimes.com.br,M1;M2;M3,595,470,167,8,1,ja_fonte,,fonte já incluída na fase 1 (cd07b_indice_v1),manual
+suno.com.br,M1;M2;M3,816,620,573,5,18,ja_fonte,,fonte já incluída na fase 1 (cd07b_indice_v1),manual

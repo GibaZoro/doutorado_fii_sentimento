@@ -1,0 +1,16 @@
+# segunda trava: tipos que nunca entram neste repositório
+*.warc*
+*.pdf
+*.parquet
+*.html
+*.htm
+*.xlsx
+*.docx
+*.log
+*.jsonl
+*.corpo
+*.pyc
+__pycache__/
+.venv*/
+*.gz
+*.zip

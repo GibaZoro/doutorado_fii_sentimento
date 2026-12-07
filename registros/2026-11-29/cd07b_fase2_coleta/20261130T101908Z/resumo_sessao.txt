@@ -1,0 +1,10 @@
+CD07b_v1 1.2.0 - fase 2, coletar - sessao 20261130T101908Z
+duracao: 0.03 h; interrompida: nao
+
+[exame.com] passada 2: 4 de 4 paginas; {'falha': 4}; parada: nao
+[investidor10.com.br] passada 2: 1 de 1 paginas; {'falha': 1}; parada: nao
+
+nesta sessao: {'falha': 5}
+situacao acumulada das 42484 paginas do plano: {'externo': 2, 'falha': 5, 'ok': 42315, 'redirecionamentos_demais': 40, 'removida': 122}
+  exame.com: 4 paginas abertas; passada 3 liberada em 30/11 19:21 (horario de Brasilia)
+  investidor10.com.br: 1 paginas abertas; passada 3 liberada em 30/11 19:19 (horario de Brasilia)

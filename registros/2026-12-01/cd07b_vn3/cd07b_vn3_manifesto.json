@@ -1,0 +1,73 @@
+{
+ "etapa": "V-N3'",
+ "versao": "1.0.0",
+ "sha256_script": "e6c7f6bfbbe5031dbe069dbb47e565e4f6c2fe9d7ea4239e957860c3a06501b4",
+ "quando": "2026-12-02T07:02:50-03:00",
+ "criterio": {
+  "p_min": 0.9,
+  "wilson_min": 0.85,
+  "janela_dias": 7
+ },
+ "resultado": {
+  "confirma": 63,
+  "com_evidencia": 162,
+  "p": 0.3888888888888889,
+  "wilson": [
+   0.3172230206390702,
+   0.4657021884371308
+  ],
+  "aprovada": false,
+  "classes": {
+   "confirma": 63,
+   "tardia": 99,
+   "sem_evidencia": 38,
+   "incompleto": 0
+  }
+ },
+ "entrada": {
+  "amostra_manifesto": {
+   "etapa": "V-N3' sorteio",
+   "versao": "1.0.0",
+   "sha256_script": "e6c7f6bfbbe5031dbe069dbb47e565e4f6c2fe9d7ea4239e957860c3a06501b4",
+   "semente": 20261202,
+   "n_total": 200,
+   "minimo_por_fonte": 3,
+   "quando": "2026-12-01T13:57:14-03:00",
+   "entrada": {
+    "meta_v4": "data/text_corpus/staging/cd07b_textos_v4/cd07b_textos_meta.csv",
+    "sha256_meta_v4": "43052edf1c81fdfa5f636f5a11b94943268e6e9d0be73b3103077a168f35fb6e"
+   },
+   "populacao": 38668,
+   "estratos": 181,
+   "estratos_com_sorteio": 100,
+   "sha256": {
+    "cd07b_vn3_amostra.csv": "97283f629bbf4d966773894fba7bbc48745116074780fffa83d44c5fbeb809e9",
+    "cd07b_vn3_alocacao.csv": "db73768b6b2ea30a4368d97bfaad2b3a5c1adea44a8affd4d522b3fa2c486290"
+   }
+  },
+  "coleta": {
+   "versao": "1.0.0",
+   "fim": "2026-12-02T06:58:54-03:00",
+   "noticias": 200,
+   "incompletos": 0,
+   "pedidos": {
+    "rede": 15,
+    "cache": 642,
+    "falhas": 0,
+    "429": 0
+   },
+   "robots_status": 404,
+   "web_permitido": true,
+   "sha256_config": "d56ffd3b48c6c896153f2354c28ca3d2f1f1828f8ba2f47dabcadd67ce70e6e6",
+   "sha256_parquet_titulos": "a415621d268c5bacafd6fa5163adf79dc0d6efe886dcf4c03b03b0ae5cb9b219",
+   "sha256_amostra": "97283f629bbf4d966773894fba7bbc48745116074780fffa83d44c5fbeb809e9",
+   "wayback": "https://web.archive.org",
+   "intervalo_s": 5.0
+  }
+ },
+ "sha256": {
+  "cd07b_vn3.csv": "8b4fbfad7e97be4e1569d5b413dcc74327bd960627db98f9bc7ff0ab26c79cd4",
+  "cd07b_vn3_por_fonte.csv": "0c0a1bfc8a2f4fc7c98ea3f6d5e5bf5912c4e9fed54b7b78c6274e6b1fb72952",
+  "cd07b_vn3_resumo.txt": "c6e553aecc8a685024d53517cee30e6b4e14efb16c713457e8799bdb015f111e"
+ }
+}

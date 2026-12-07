@@ -1,0 +1,14 @@
+# Proposta CD - dependencias textuais, FASE A (piloto FNET). Data: 2026-11-11.
+# NAO INSTALAR antes do dry-run e da aprovacao. Faixas (nao pinos): as versoes
+# exatas resolvidas no dry-run serao fixadas em um arquivo de lock.
+# A coleta HTTP continua com urllib (biblioteca padrao), como no 02c.
+pdfplumber>=0.11,<1        # extracao de texto de PDF (traz pdfminer.six, pypdfium2, Pillow)
+pypdf>=5,<8                # verificacao independente: paginas, camada de texto, metadados do PDF
+beautifulsoup4>=4.12,<5    # HTML devolvido pelo exibirDocumento do FNET
+lxml>=5,<8                 # parser HTML/XML usado pelo beautifulsoup4
+
+# FASE B (noticias) - NAO instalar agora; depende da decisao sobre direitos:
+#   trafilatura   (extracao do corpo de noticias em HTML)
+#   warcio        (leitura de WARC do CC-NEWS / Wayback)
+#   feedparser    (ja previsto em env/requirements_doutorado.txt)
+# OCR (PDFs digitalizados) - adiado: so se o piloto mostrar volume relevante sem camada de texto.

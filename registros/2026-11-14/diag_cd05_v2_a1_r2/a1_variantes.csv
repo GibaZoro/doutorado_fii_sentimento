@@ -1,0 +1,11 @@
+regra,coluna,unidades_retiradas,chars_retirados,docs_afetados,narrativa_unidades_g1g2,narrativa_chars_g1g2,docs_principais_sem_narrativa,frac_chars_base_v1
+"A1 aprovada (>= 3 paginas, sem posicao)",m_aprovada,18456,1064231,500,130049,20826883,80,0.0474
+"posicao k=1, sem cobertura",m_pos_k1,2055,171156,179,136531,21455901,80,0.0076
+"posicao k=2, sem cobertura",m_pos_k2,3979,315825,189,134732,21313170,80,0.0141
+"posicao k=3, sem cobertura",m_pos_k3,5841,476002,237,133088,21158376,80,0.0212
+"posicao k=4, sem cobertura",m_pos_k4,7614,577215,268,132370,21091786,80,0.0257
+"cobertura, sem posicao",m_cob,7847,540864,154,132654,21149588,80,0.0241
+posicao k=1 + cobertura,m_pos_k1_cob,1658,127853,97,136859,21497792,80,0.0057
+posicao k=2 + cobertura,m_pos_k2_cob,3283,249849,107,135234,21375796,80,0.0111
+posicao k=3 + cobertura,m_pos_k3_cob,4960,394903,123,133677,21232862,80,0.0176
+posicao k=4 + cobertura (Lin/dedoc),m_pos_k4_cob,6411,473600,126,133088,21183193,80,0.0211

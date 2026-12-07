@@ -1,0 +1,5 @@
+fonte,dominio,robots_status,crawl_delay_s,intervalo_usado_s,pedidos,status_http,parada,itens_indice,itens_relevantes,itens_com_fii,itens_setoriais,data_publicacao_min,data_publicacao_max,datas_por_origem,bytes_baixados
+clicagoias,clicagoias.com.br,200,,5.0,44,"{""200"": 44}",,184,184,57,127,2024-06-06,2024-10-17,"{""api_wp"": 184}",1769112
+acionista,acionista.com.br,200,,5.0,259,"{""200"": 79, ""301"": 1}",10 timeouts ou falhas de rede seguidos,2714,2714,1478,1236,,,"{""sitemap_lastmod"": 2714}",14049451
+statusinvest,statusinvest.com.br,200,,5.0,10,"{""200"": 10}",,1896,1896,1552,344,,,"{""sitemap_lastmod"": 1896}",2051379
+investidor10,investidor10.com.br,200,,5.0,3,"{""200"": 3}",,1102,1102,342,760,2026-11-27,2026-11-27,"{""sitemap_lastmod"": 1099, ""sitemap_news"": 3}",6381584
