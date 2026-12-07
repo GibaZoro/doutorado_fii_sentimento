@@ -30,7 +30,7 @@ O resumo geral de tudo está no arquivo de estado (`estado_corpus_textual.md`), 
 - **PDFs e textos do FNET (cerca de 60 GB):** são documentos públicos da CVM, grandes demais para o GitHub. Disponíveis sob pedido.
 - **Colunas de texto das tabelas:** foram retiradas na cópia; a coluna `acao` do `MANIFESTO_EXPORT.tsv` diz quais.
 - **Kits de rotulagem, rótulos em andamento e a chave do sorteio do padrão-ouro:** ficam de fora até o fim da rotulagem, para manter o cegamento dos dois anotadores.
-- **Também ficam de fora:** arquivos maiores que 5 MB, logs, planilhas, páginas HTML, modelos treinados e ambientes virtuais.
+- **Também ficam de fora:** logs, planilhas, páginas HTML, modelos treinados e ambientes virtuais. O limite por arquivo é o do GitHub (100 MB).
 
 ## Modelos candidatos (em discussão)
 
@@ -45,4 +45,4 @@ Além deles, o pipeline clássico de Brandão et al. (2025), com os quatro está
 
 ## Como este repositório é gerado
 
-A pasta é montada pelo script `exportar_github.py` (versão 1.0.1), que copia só o que está numa lista permitida e barra textos de notícias, e-mails, senhas e arquivos grandes. Para atualizar, o script é rodado de novo e o resultado é enviado.
+A pasta é montada pelo script `exportar_github.py` (versão 1.0.2), que copia só o que está numa lista permitida e barra textos de notícias, e-mails, senhas e arquivos grandes. Para atualizar, o script é rodado de novo e o resultado é enviado.
